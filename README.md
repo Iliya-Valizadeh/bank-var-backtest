@@ -1,50 +1,80 @@
 # bank-var-backtest
 
-Daily [value at risk](docs/glossary.md#value-at-risk-var) for a book of six Canadian bank stocks, backtested against the losses that followed.
+Daily [value at risk](docs/glossary.md#value-at-risk-var) for a book of six Canadian bank stocks, with and without a Canada bond, backtested against the losses that followed.
 
 ## In plain words
 
 Banks must guess how much they could lose tomorrow on a bad day. This repo makes that
-guess three simple ways for a book of six big Canadian bank stocks, once a day from
-2012 to 2026. Then it counts how often the real loss was worse than the guess, and
-asks whether that happened more often than the guess promised.
+guess four ways, once a day from 2012 to 2026, for two books: six big Canadian bank
+stocks, and the same stocks with a Canada government bond. Then it counts how often
+the real loss was worse than the guess, and checks whether those bad days came too
+often or bunched together.
 
 ## Try it
 
 ```bash
 make setup
 make demo     # simulated returns, no downloads and no keys
-make report   # fetches prices from Yahoo Finance and rebuilds every number below
+make report   # fetches prices and yields and rebuilds every number below
 ```
 
 ## Result
 
-Each model gives a one-day 99% [value at risk (VaR)](docs/glossary.md#value-at-risk-var)
-from only the days before. All three are scored on the same 3,744 trading days, from
-2012-01-03 to 2026-12-01. If a model is right, about 37.4
-[exception](docs/glossary.md#exception) days are expected.
+Each model gives a one-day 99% [VaR](docs/glossary.md#value-at-risk-var) and a 97.5%
+[expected shortfall (ES)](docs/glossary.md#expected-shortfall-es) from only the days
+before. All are scored on the same 3,744 trading days, from 2012-01-03 to 2026-12-01.
+If a model is right, about 37.4 [exception](docs/glossary.md#exception) days are
+expected.
 
-| Model | Exceptions | Share of days | Kupiec p-value | Most in any 250 days | Zone on 2026-12-01 |
-|---|---|---|---|---|---|
-| Historical, 250 days | 55 | 1.47% | 0.007 | 11 | amber |
-| Historical, 500 days | 49 | 1.31% | 0.0699 | 12 | amber |
-| Normal, 250 days ([baseline](docs/glossary.md#baseline)) | 97 | 2.59% | 0.0000 | 17 | red |
+Six bank stocks, equal weight:
 
-- "Historical" is [historical simulation](docs/glossary.md#historical-simulation).
-  "Normal" assumes returns follow a bell curve.
-- All three models were beaten more often than 1 day in 100. <!-- not-a-claim -->
-- The [Kupiec test](docs/glossary.md#kupiec-test) rejects the 250-day historical model
-  and the normal model at the 5% level. It does not reject the 500-day historical
-  model (p = 0.0699). That model still had the most exceptions of the three in early
-  2020: 12 in 250 days.
-- The normal model sat in the red [traffic light zone](docs/glossary.md#traffic-light-zones)
-  on 853 of the 3,495 trailing 250-day windows. Its worst window ended in September
-  2015, not in 2020.
+| Model | Exceptions | Kupiec p | Bunching p | Most in 250 days | Red-zone windows | ES ratio |
+|---|---|---|---|---|---|---|
+| Historical, 250 days | 55 | 0.007 | 0.0001 | 11 | 238 | 1.1 |
+| Historical, 500 days | 49 | 0.0699 | 0.0004 | 12 | 259 | 1.06 |
+| Normal, 250 days ([baseline](docs/glossary.md#baseline)) | 97 | 0.0000 | 0.0000 | 17 | 853 | 1.29 |
+| [GARCH](docs/glossary.md#garch) filtered, 500 days | 50 | 0.0497 | 0.7009 | 9 | 0 | 1.02 |
 
-![Daily return of the book against the 250-day historical VaR, and the trailing 250-day exception count for each model](reports/figures/pnl_vs_var.png)
+60% in the bank stocks and 40% in a 10-year Government of Canada bond:
 
-Look at early 2020 in the top panel. The VaR line drops only after the losses have
-already happened, so the first big loss days of March 2020 are all exceptions.
+| Model | Exceptions | Kupiec p | Bunching p | Most in 250 days | Red-zone windows | ES ratio |
+|---|---|---|---|---|---|---|
+| Historical, 250 days | 58 | 0.0018 | 0.0000 | 12 | 342 | 1.11 |
+| Historical, 500 days | 51 | 0.0348 | 0.0006 | 11 | 233 | 1.06 |
+| Normal, 250 days ([baseline](docs/glossary.md#baseline)) | 91 | 0.0000 | 0.0000 | 17 | 777 | 1.27 |
+| GARCH filtered, 500 days | 51 | 0.0348 | 0.7274 | 7 | 0 | 1.06 |
+
+How to read the columns:
+
+- "Kupiec p" is the [Kupiec test](docs/glossary.md#kupiec-test). Below 0.05 means too <!-- not-a-claim -->
+  many exceptions to be bad luck. <!-- not-a-claim -->
+- "Bunching p" is the [Christoffersen test](docs/glossary.md#christoffersen-test) of
+  independence. Below 0.05 means exceptions come in clusters. <!-- not-a-claim -->
+- "Red-zone windows" counts the 3,495 trailing 250-day windows that sat in the red
+  [traffic light zone](docs/glossary.md#traffic-light-zones).
+- "ES ratio" is the mean real loss over the mean forecast ES on the days the loss beat
+  the 97.5% VaR. Above 1 means ES was too small.
+
+What the numbers say:
+
+- Only the GARCH filtered model
+  ([filtered historical simulation](docs/glossary.md#filtered-historical-simulation))
+  has exceptions that do not bunch. It never reaches the red zone, and its ES ratio is
+  the closest to 1 on the bank book.
+- It still fails the Kupiec test at the 5% level on both books, by a small margin on
+  the bank book (p = 0.0497).
+- Adding the bond cut the average VaR but not the share of exceptions. The worst
+  250 days of the 250-day historical model on that book ended on 2022-10-11. Over
+  those days the 10-year yield more than doubled, so the bond fell with the stocks.
+
+![Daily return of the 60/40 book against the 250-day historical VaR, and the trailing 250-day exception count for each model](reports/figures/banks_bond.png)
+
+![Daily return of the 60/40 book against each model's VaR, February to April 2020](reports/figures/banks_bond_2020.png)
+
+In the second chart, the GARCH filtered VaR jumps within a day of the first big
+losses in March 2020, while the other three lines move slowly. It also jumps after
+the big gain on 2020-03-13, because the model treats a large move either way as a sign
+of risk.
 
 ## How I worked
 
@@ -52,31 +82,34 @@ already happened, so the first big loss days of March 2020 are all exceptions.
   first run, and it says so.
 - Decision records: [docs/decisions/](docs/decisions/).
 - Bloomberg terminal checks, done only on the terminal: [docs/bloomberg_checks.md](docs/bloomberg_checks.md).
-- A test makes sure no forecast uses data from its own day or later.
+- A test makes sure no forecast uses data from its own day or later, for every model.
+- The GARCH variance code was checked against the `arch` package's own output.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[Yahoo prices, fetched at run time] --> B[Daily total returns]
-    B --> C[Equal-weight book return]
-    C --> D[VaR from the days before]
-    D --> E[Exceptions and tests]
-    E --> F[reports/metrics.json and chart]
+    A[Yahoo prices] --> C[Daily returns]
+    B[Bank of Canada yields] --> C
+    C --> D[Two books]
+    D --> E[VaR and ES from the days before]
+    E --> F[Exceptions and tests]
+    F --> G[reports/metrics.json and charts]
 ```
 
-1. `prices.py` fetches adjusted closes and dividends and stops on bad rows.
-2. Each day's book return is the average of the six stock returns.
-3. `var_models.py` makes each day's VaR from the 250 or 500 days before it.
-4. `backtest.py` marks exceptions, runs the Kupiec test and sorts each window into zones.
-5. `evaluate.py` writes the numbers and the chart. Raw prices are never committed.
+1. `prices.py` and `boc.py` fetch prices and the 10-year yield, and stop on bad rows.
+2. `bonds.py` prices a 10-year bond from the yield each day to get its return.
+3. `var_models.py` makes each day's VaR and ES from the 250 or 500 days before it.
+4. `backtest.py` marks exceptions and runs the Kupiec and Christoffersen tests.
+5. `evaluate.py` writes the numbers and the charts. Raw data is never committed.
 
 ## What's weak
 
 1. One price source. Yahoo's data is checked against itself, not against a second
    source, until the Bloomberg check is done.
-2. The book holds only bank stocks, equal weight, reset each day. A bond leg comes next.
-3. Only the share of exceptions is tested so far, not whether they bunch together.
+2. The bond is made up: a new 10-year par bond each day, priced from the benchmark
+   yield. It is not a real bond with its own price.
+3. The GARCH model reacts to big gains as much as to big losses.
 
 The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 

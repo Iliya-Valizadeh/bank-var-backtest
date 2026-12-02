@@ -39,9 +39,14 @@ every model, but it is a description, not a pass rule, because the windows overl
 ## What would change the conclusion
 
 - A second price source that disagrees with Yahoo on big days, such as March 2020.
-- A test of whether exceptions bunch together (Christoffersen), planned next.
+- Whether exceptions bunch together. A test for this was added later; see below.
 - A different start date: the 500-day model needs 2010 and 2011 to warm up.
 
 ## Changes to this plan
 
-None yet.
+- 2026-12-02, second change set: added a [filtered historical simulation](glossary.md#filtered-historical-simulation) model with
+  [GARCH](glossary.md#garch), a 97.5% [expected shortfall (ES)](glossary.md#expected-shortfall-es),
+  the [Christoffersen test](glossary.md#christoffersen-test), and a second book with a
+  10-year Government of Canada bond. These were in the project plan before any code.
+  A model now passes only if both its Kupiec p-value and its Christoffersen conditional
+  coverage p-value are 0.05 or more. <!-- not-a-claim -->

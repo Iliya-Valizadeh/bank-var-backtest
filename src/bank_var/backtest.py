@@ -59,3 +59,48 @@ def trailing_zones(exc: pd.Series) -> pd.DataFrame:
     count = exc.astype(int).rolling(BASEL_DAYS).sum().dropna().astype(int)
     zone = count.map(traffic_light)
     return pd.DataFrame({"count": count, "zone": zone})
+
+
+def christoffersen(exc: pd.Series, level: float) -> dict[str, float]:
+    """Christoffersen's independence and conditional coverage tests.
+
+    Independence asks whether an exception is more likely the day after another one.
+    Conditional coverage adds Kupiec's test, so it checks the share and the bunching
+    together. p-values come from chi-square with 1 and 2 degrees of freedom.
+    """
+    flags = exc.to_numpy(dtype=int)
+    if flags.size < 2:
+        raise ValueError("need at least 2 days")
+    prev, cur = flags[:-1], flags[1:]
+    n00 = int(((prev == 0) & (cur == 0)).sum())
+    n01 = int(((prev == 0) & (cur == 1)).sum())
+    n10 = int(((prev == 1) & (cur == 0)).sum())
+    n11 = int(((prev == 1) & (cur == 1)).sum())
+    pi01 = n01 / (n00 + n01) if n00 + n01 else 0.0
+    pi11 = n11 / (n10 + n11) if n10 + n11 else 0.0
+    pi = (n01 + n11) / (n00 + n01 + n10 + n11)
+    split = _log_likelihood(n00 + n01, n01, pi01) + _log_likelihood(n10 + n11, n11, pi11)
+    pooled = _log_likelihood(n00 + n01 + n10 + n11, n01 + n11, pi)
+    lr_ind = max(-2.0 * (pooled - split), 0.0)
+    lr_pof, _ = kupiec_pof(int(flags.sum()), int(flags.size), level)
+    lr_cc = lr_ind + lr_pof
+    return {
+        "lr_ind": lr_ind,
+        "p_ind": math.erfc(math.sqrt(lr_ind / 2.0)),
+        "lr_cc": lr_cc,
+        # Survival function of chi-square(2): P(X > x) = exp(-x / 2).
+        "p_cc": math.exp(-lr_cc / 2.0),
+        "back_to_back": n11,
+    }
+
+
+def es_ratio(returns: pd.Series, var_es: pd.Series, es: pd.Series) -> tuple[int, float]:
+    """On days the loss beat the 97.5% VaR: count, and mean real loss over mean forecast ES.
+
+    A ratio near 1 means ES sized those losses well; above 1 means ES was too small. This
+    is a simple check, not a formal test.
+    """
+    hit = (returns < -var_es) & var_es.notna()
+    if not hit.any():
+        return 0, float("nan")
+    return int(hit.sum()), float((-returns[hit]).mean() / es[hit].mean())

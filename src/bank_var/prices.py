@@ -79,12 +79,16 @@ def wide(frame: pd.DataFrame, column: str) -> pd.DataFrame:
     return frame.pivot(index="date", columns="ticker", values=column).sort_index()
 
 
-def asset_returns(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+def asset_returns(frame: pd.DataFrame, dates: pd.Index | None = None) -> tuple[pd.DataFrame, int]:
     """Daily total returns from adjusted closes, on dates where every stock traded.
 
-    Returns the table and the number of dates dropped because a stock had no price.
+    With `dates`, only those dates are kept before returns are taken, so each return
+    runs from one kept date to the next. Returns the table and the number of dates
+    dropped because a stock had no price.
     """
     adj = wide(frame, "adj_close")
+    if dates is not None:
+        adj = adj.loc[adj.index.isin(dates)]
     returns = adj.pct_change(fill_method=None).iloc[1:]
     complete = returns.dropna()
     dropped = len(returns) - len(complete)

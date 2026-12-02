@@ -8,6 +8,11 @@ the first time it appears in each file. `make check-docs` checks this.
 A loss size that the book should beat on most days: a 99% one-day VaR of 2% means a <!-- not-a-claim -->
 loss bigger than 2% of the book's value is expected on about 1 day in 100. <!-- not-a-claim -->
 
+## Expected shortfall (ES)
+
+The average loss on the worst days only. A 97.5% ES is the mean loss on the worst 2.5% <!-- not-a-claim -->
+of days. It measures how big the losses are on the bad days.
+
 ## Exception
 
 A day when the real loss was bigger than that day's VaR.
@@ -22,6 +27,16 @@ could have seen at the time.
 A VaR model that takes the past few hundred daily returns as the range of what could
 happen tomorrow and reads the loss off the worst 1% of them. <!-- not-a-claim -->
 
+## GARCH
+
+A model in which today's market swings set the size of tomorrow's: after a big move,
+the next day is expected to be wilder, and calm days slowly bring that back down.
+
+## Filtered historical simulation
+
+Historical simulation where each past day is first shrunk or stretched to match how
+wild the market is now, using GARCH, so the VaR rises fast when markets turn rough.
+
 ## Baseline
 
 A simple method that a better model must beat to be worth its extra parts. Here it is
@@ -31,6 +46,11 @@ the VaR you get by assuming returns follow a normal bell curve.
 
 A test of whether the share of exception days is too far from the share the model
 promised (1% for a 99% VaR) to be bad luck. A small p-value means it is too far. <!-- not-a-claim -->
+
+## Christoffersen test
+
+A test of whether exceptions come in clusters: whether a bad day makes another bad day
+more likely tomorrow. A small p-value means they cluster.
 
 ## Traffic light zones
 

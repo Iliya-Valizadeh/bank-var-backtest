@@ -30,13 +30,14 @@ def simulate(days: int = 3000, seed: int = SEED) -> pd.Series:
 
 def main() -> None:
     returns = simulate()
-    table = forecasts(returns)
-    print(f"Simulated {returns.size} days; scored {len(table)} days at 99% VaR")
-    print(f"{'model':<10} {'exceptions':>10} {'expected':>9} {'kupiec p':>9} {'worst 250d':>10}")
-    for name, m in score(returns, table).items():
+    tables = forecasts(returns)
+    scored = len(next(iter(tables.values())))
+    print(f"Simulated {returns.size} days; scored {scored} days at 99% VaR")
+    print(f"{'model':<10} {'exceptions':>10} {'expected':>9} {'kupiec p':>9} {'cc p':>7}")
+    for name, m in score(returns, tables).items():
         print(
             f"{name:<10} {m['exceptions']:>10} {m['expected']:>9} "
-            f"{m['kupiec_p']:>9.4f} {m['max_250d_exceptions']:>10}"
+            f"{m['kupiec_p']:>9.4f} {m['christoffersen_cc_p']:>7.4f}"
         )
 
 

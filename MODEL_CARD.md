@@ -6,43 +6,50 @@ Short form of the model card from Mitchell et al., "Model Cards for Model Report
 
 ## Model details
 
-Three one-day 99% [value at risk (VaR)](docs/glossary.md#value-at-risk-var) models:
+Four one-day 99% [value at risk (VaR)](docs/glossary.md#value-at-risk-var) models,
+each with a 97.5% [expected shortfall (ES)](docs/glossary.md#expected-shortfall-es):
 [historical simulation](docs/glossary.md#historical-simulation) on the last 250 days,
-the same on the last 500 days, and a normal curve on the last 250 days. Built by Iliya
-Valizadeh. Version 0.1.0. MIT license.
+the same on the last 500 days, a normal curve on the last 250 days, and
+[filtered historical simulation](docs/glossary.md#filtered-historical-simulation)
+with [GARCH](docs/glossary.md#garch) on the last 500 days. Built by Iliya Valizadeh.
+Version 0.1.0 plus the unreleased changes in [CHANGELOG.md](CHANGELOG.md). MIT license.
 
 ## Intended use
 
-A worked example of how a VaR model is [backtested](docs/glossary.md#backtest). It is
-not a risk system, and its numbers should not guide real trades or capital.
+A worked example of how VaR and ES models are [backtested](docs/glossary.md#backtest).
+It is not a risk system, and its numbers should not guide real trades or capital.
 
 ## Factors
 
-Results differ by period: calm years, the 250 days to September 2015, and March 2020 give
-very different [exception](docs/glossary.md#exception) counts. They also depend on the book, which is narrow.
+Results differ by period (calm years, 2015, March 2020, 2022) and by book: the bank
+stocks alone, or with a bond.
 
 ## Metrics
 
-Exception counts, the [Kupiec test](docs/glossary.md#kupiec-test) and Basel
-[traffic light zones](docs/glossary.md#traffic-light-zones). See
+[Exception](docs/glossary.md#exception) counts, the
+[Kupiec test](docs/glossary.md#kupiec-test), the
+[Christoffersen test](docs/glossary.md#christoffersen-test), Basel
+[traffic light zones](docs/glossary.md#traffic-light-zones) and a simple ES ratio. See
 [the evaluation plan](docs/eval_plan.md).
 
 ## Evaluation data
 
-Daily returns of an equal-weight book of six TSX bank stocks, scored on each day from
-2012-01-03 to 2026-12-01.
+Daily returns of two books, scored on each day from 2012-01-03 to 2026-12-01: six TSX
+bank stocks at equal weight, and the same stocks with a 10-year Government of Canada
+bond.
 
 ## Training data
 
-None in the usual sense. Each day's VaR is computed from the 250 or 500 days before it.
+Each day's forecast uses only the 250 or 500 days before it. The GARCH parameters are
+refitted on the last 500 days every 21 trading days.
 
 ## Results
 
-See the table in the [README](README.md#result).
+See the tables in the [README](README.md#result).
 
 ## Ethical considerations
 
-None direct: the data is public market prices and no person is scored.
+None direct: the data is public market prices and yields, and no person is scored.
 
 ## Caveats and recommendations
 

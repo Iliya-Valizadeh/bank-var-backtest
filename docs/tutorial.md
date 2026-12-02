@@ -24,10 +24,11 @@ make demo
 ```
 
 The demo makes simulated daily returns with calm and stormy stretches. It runs the
-three [value at risk (VaR)](glossary.md#value-at-risk-var) models on them and prints
+four [value at risk (VaR)](glossary.md#value-at-risk-var) models on them and prints
 one row per model: the [exceptions](glossary.md#exception), the count expected, the
-[Kupiec test](glossary.md#kupiec-test) p-value and the most exceptions in any 250
-days. The numbers are the same on every run.
+[Kupiec test](glossary.md#kupiec-test) p-value and the
+[Christoffersen test](glossary.md#christoffersen-test) conditional coverage p-value.
+The numbers are the same on every run.
 
 ## Step 4: run the real backtest
 
@@ -35,6 +36,7 @@ days. The numbers are the same on every run.
 make report
 ```
 
-This fetches six bank stocks from Yahoo Finance, scores each model on every day it
-can, and writes `reports/metrics.json` and the chart in `reports/figures/`. The
-README table is built from that file.
+This fetches six bank stocks from Yahoo Finance and the 10-year yield from the Bank of
+Canada. It builds both books, scores each model on every day it can, and writes
+`reports/metrics.json` and the charts in `reports/figures/`. It takes about a minute,
+mostly to fit the [GARCH](glossary.md#garch) model. The README tables are built from that file.

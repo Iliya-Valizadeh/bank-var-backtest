@@ -8,11 +8,31 @@ git tag.
 
 ### Added
 
+- A second book: 60% bank stocks and 40% in a 10-year Government of Canada bond,
+  priced from the Bank of Canada benchmark yield.
+- [Filtered historical simulation](docs/glossary.md#filtered-historical-simulation)
+  with [GARCH](docs/glossary.md#garch), refitted every 21 trading days.
+- [Expected shortfall (ES)](docs/glossary.md#expected-shortfall-es) at 97.5% for every
+  model, and a simple ES ratio check.
+- The [Christoffersen test](docs/glossary.md#christoffersen-test) of independence and
+  conditional coverage.
+- A chart of every model's [VaR](docs/glossary.md#value-at-risk-var) from February to April 2020.
+
+### Changed
+
+- Results are reported per book. The bank-only numbers for the first three models are
+  unchanged.
+
+## First commit, 2026-12-02 (not tagged)
+
+### Added
+
 - Project skeleton generated from `ds-project-standard`.
 - Price fetch from Yahoo Finance with a cache, a file hash and data checks.
-- Historical (250 and 500 days) and normal [VaR](docs/glossary.md#value-at-risk-var), with a rolling forecast that uses only
-  past days.
-- Exceptions, the [Kupiec test](docs/glossary.md#kupiec-test) and Basel zones, with tests for each.
+- Historical (250 and 500 days) and normal VaR,
+  with a rolling forecast that uses only past days.
+- Exceptions, the [Kupiec test](docs/glossary.md#kupiec-test) and Basel zones, with
+  tests for each.
 - `make report` writes `reports/metrics.json` and one chart. `make demo` runs offline.
 
 ### Removed

@@ -41,3 +41,11 @@ def fake_prices(
 
 def fake_fetch(tickers: Sequence[str], start: str) -> pd.DataFrame:
     return fake_prices(tickers=tickers)
+
+
+def fake_yields(series: str, start: str, days: int = 800, seed: int = 2) -> pd.DataFrame:
+    """A 10-year yield in percent that wanders around 3%, on the same dates as fake_prices."""
+    rng = np.random.default_rng(seed)
+    dates = pd.bdate_range("2015-01-01", periods=days)
+    value = np.round(3 + np.cumsum(rng.normal(0, 0.04, days)), 2)
+    return pd.DataFrame({"date": dates, "value": value})
