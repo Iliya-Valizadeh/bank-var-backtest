@@ -1,0 +1,13 @@
+# Written by Copier. Do not edit by hand; `copier update` reads it.
+_commit: v1.2
+_src_path: ./ds-project-standard
+author_name: Iliya Valizadeh
+copyright_year: 2026
+github_user: Iliya-Valizadeh
+has_dataset: false
+has_model: true
+one_line: Daily VaR and expected shortfall for a book of six Canadian bank stocks
+    and a Canada bond, backtested against the losses that followed.
+package_name: bank_var
+project_name: bank-var-backtest
+python_version: '3.11'

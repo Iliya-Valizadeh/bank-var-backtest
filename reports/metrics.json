@@ -1,0 +1,90 @@
+{
+  "data": {
+    "source": "Yahoo Finance via yfinance, fetched at run time",
+    "tickers": [
+      "RY.TO",
+      "TD.TO",
+      "BNS.TO",
+      "BMO.TO",
+      "CM.TO",
+      "NA.TO"
+    ],
+    "sha256": "64597a2f826e39dccef5b57ad2931d13d3bf60d76aa321d15b1cabe10fff63cf",
+    "first_return_date": "2010-01-05",
+    "last_return_date": "2026-12-01",
+    "return_days": 4244,
+    "days_dropped_missing_price": 0,
+    "adjustment_check_tolerance_bp": 5,
+    "adjustment_check_days_over": {
+      "BMO.TO": 2,
+      "BNS.TO": 0,
+      "CM.TO": 0,
+      "NA.TO": 1,
+      "RY.TO": 1,
+      "TD.TO": 1
+    }
+  },
+  "backtest": {
+    "level": 0.99,
+    "first_scored_date": "2012-01-03",
+    "last_scored_date": "2026-12-01",
+    "scored_days": 3744,
+    "windows": {
+      "hs250": 250,
+      "hs500": 500,
+      "normal250": 250
+    },
+    "basel_days": 250,
+    "trailing_windows": 3495,
+    "models": {
+      "hs250": {
+        "exceptions": 55,
+        "expected": 37.4,
+        "exception_rate_pct": 1.47,
+        "kupiec_lr": 7.27,
+        "kupiec_p": 0.007,
+        "zone_days": {
+          "green": 2261,
+          "amber": 996,
+          "red": 238
+        },
+        "max_250d_exceptions": 11,
+        "max_250d_window_end": "2020-03-16",
+        "latest_250d_exceptions": 6,
+        "latest_zone": "amber"
+      },
+      "hs500": {
+        "exceptions": 49,
+        "expected": 37.4,
+        "exception_rate_pct": 1.31,
+        "kupiec_lr": 3.29,
+        "kupiec_p": 0.0699,
+        "zone_days": {
+          "green": 2454,
+          "amber": 782,
+          "red": 259
+        },
+        "max_250d_exceptions": 12,
+        "max_250d_window_end": "2020-03-27",
+        "latest_250d_exceptions": 6,
+        "latest_zone": "amber"
+      },
+      "normal250": {
+        "exceptions": 97,
+        "expected": 37.4,
+        "exception_rate_pct": 2.59,
+        "kupiec_lr": 66.52,
+        "kupiec_p": 0.0,
+        "zone_days": {
+          "green": 1612,
+          "amber": 1030,
+          "red": 853
+        },
+        "max_250d_exceptions": 17,
+        "max_250d_window_end": "2015-09-01",
+        "latest_250d_exceptions": 12,
+        "latest_zone": "red"
+      }
+    }
+  }
+}

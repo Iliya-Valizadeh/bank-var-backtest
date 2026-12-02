@@ -1,0 +1,47 @@
+# Evaluation plan
+
+Written on 2026-12-02, after the first full run. The tests and pass rules below were
+set in a project plan before any code was written, but that plan is not in this repo,
+so read this page as written after the results.
+
+## Question
+
+From 2012 to 2026, does a simple one-day 99% [value at risk (VaR)](glossary.md#value-at-risk-var)
+model for a book of six Canadian bank stocks give losses beyond VaR on about 1% of <!-- not-a-claim -->
+days, and do those days stay out of the Basel red zone?
+
+## Data and split
+
+- Daily adjusted closes and dividends for RY, TD, BNS, BMO, CM and NA on the TSX, from
+  2010, fetched from Yahoo Finance at run time ([ADR 0002](decisions/0002-price-source.md)).
+- No model is fitted beyond its own trailing window. Each day's VaR uses only the 250
+  or 500 days before that day. A unit test changes every return from day t on and
+  checks that no forecast up to day t moves.
+- All models are scored on the same days: those where the 500-day window is full.
+
+## Main metric
+
+The count of [exceptions](glossary.md#exception) against the count expected, judged
+by the [Kupiec test](glossary.md#kupiec-test) p-value.
+
+## Baseline
+
+VaR from a normal curve fitted to the last 250 days. It is the
+[baseline](glossary.md#baseline) because it needs only a mean and a standard
+deviation.
+
+## What counts as success
+
+A model passes if its Kupiec p-value is 0.05 or more. The share of trailing 250-day <!-- not-a-claim -->
+windows in each [traffic light zone](glossary.md#traffic-light-zones) is reported for
+every model, but it is a description, not a pass rule, because the windows overlap.
+
+## What would change the conclusion
+
+- A second price source that disagrees with Yahoo on big days, such as March 2020.
+- A test of whether exceptions bunch together (Christoffersen), planned next.
+- A different start date: the 500-day model needs 2010 and 2011 to warm up.
+
+## Changes to this plan
+
+None yet.
