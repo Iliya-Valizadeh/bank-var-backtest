@@ -38,3 +38,13 @@ To fetch prices and yields again, run `uv run python -m bank_var.evaluate --refr
 | `evaluate.py` | Builds both books, runs the backtest for `make eval` and writes the files above |
 | `plots.py` | Draws the charts |
 | `demo.py` | Runs the same backtest on simulated returns for `make demo` |
+
+## Terminal kit
+
+Code for a York Bloomberg terminal. The data stays there; see [terminal/README.md](../terminal/README.md).
+
+| File | What it does |
+|---|---|
+| `terminal/iv_var.xlsx` | Pulls the data with `BDH` and runs the [implied volatility](glossary.md#implied-volatility) test in formulas |
+| `terminal/iv_var.py` | The same test in Python, for BQuant |
+| `terminal/make_workbook.py` | Builds the workbook |

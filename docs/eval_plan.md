@@ -50,3 +50,8 @@ every model, but it is a description, not a pass rule, because the windows overl
   10-year Government of Canada bond. These were in the project plan before any code.
   A model now passes only if both its Kupiec p-value and its Christoffersen conditional
   coverage p-value are 0.05 or more. <!-- not-a-claim -->
+- 2026-12-02, third change set, before any Bloomberg data was seen: planned a fifth
+  model that scales past returns by [implied volatility](glossary.md#implied-volatility),
+  for the bank book only. It runs only on a Bloomberg terminal ([terminal/](../terminal/README.md))
+  and is judged by the same pass rule. Its data checks and their limits are listed in
+  [bloomberg_checks.md](bloomberg_checks.md).

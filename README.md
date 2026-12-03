@@ -82,6 +82,9 @@ of risk.
   first run, and it says so.
 - Decision records: [docs/decisions/](docs/decisions/).
 - Bloomberg terminal checks, done only on the terminal: [docs/bloomberg_checks.md](docs/bloomberg_checks.md).
+- A fifth model, scaled by option [implied volatility](docs/glossary.md#implied-volatility),
+  runs only on a Bloomberg terminal from [terminal/](terminal/README.md). Its pass rules
+  were written down before any Bloomberg data was seen.
 - A test makes sure no forecast uses data from its own day or later, for every model.
 - The GARCH variance code was checked against the `arch` package's own output.
 
@@ -135,6 +138,7 @@ The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 | `Makefile` | One command for each step: setup, lint, test, eval, demo |
 | `reports/` | Generated results, including metrics.json |
 | `src/` | The package code |
+| `terminal/` | Code and formulas for the Bloomberg terminal test; no data |
 | `tests/` | Unit and data tests |
 | `tools/` | Checks for claims, readability, writing style and links |
 <!-- repo-map:end -->

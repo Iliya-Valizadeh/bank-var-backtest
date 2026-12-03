@@ -57,6 +57,12 @@ more likely tomorrow. A small p-value means they cluster.
 The Basel rule that sorts a bank's last 250 days by exception count: green for 0 to
 4, amber for 5 to 9 and red for 10 or more.
 
+## Implied volatility
+
+The size of future daily moves that option prices imply, quoted as a yearly
+percentage. It moves as soon as the options market gets nervous, while volatility
+measured from past returns catches up only later.
+
 ## Basis point
 
 One hundredth of a percent, so 5 basis points is 0.05%. <!-- not-a-claim -->

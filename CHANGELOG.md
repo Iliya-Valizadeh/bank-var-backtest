@@ -8,6 +8,9 @@ git tag.
 
 ### Added
 
+- A terminal kit in `terminal/`: an Excel workbook of `BDH` formulas and a Python
+  script that test a model scaled by [implied volatility](docs/glossary.md#implied-volatility)
+  on a Bloomberg terminal. Only pass or fail lines leave the terminal (ADR 0005).
 - A second book: 60% bank stocks and 40% in a 10-year Government of Canada bond,
   priced from the Bank of Canada benchmark yield.
 - [Filtered historical simulation](docs/glossary.md#filtered-historical-simulation)
