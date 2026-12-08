@@ -33,10 +33,13 @@ The numbers are the same on every run.
 ## Step 4: run the real backtest
 
 ```bash
-make report
+make eval
 ```
 
 This fetches six bank stocks from Yahoo Finance and the 10-year yield from the Bank of
 Canada. It builds both books, scores each model on every day it can, and writes
-`reports/metrics.json` and the charts in `reports/figures/`. It takes about a minute,
+`reports/metrics.json` and the charts in `reports/figures/`. It takes a few minutes,
 mostly to fit the [GARCH](glossary.md#garch) model. The README tables are built from that file.
+
+`make report` runs `make eval` and then `make robustness`, the simulations and sensitivity
+checks in [robustness.md](robustness.md). That takes about half an hour.

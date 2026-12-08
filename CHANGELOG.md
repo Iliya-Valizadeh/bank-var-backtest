@@ -8,6 +8,18 @@ git tag.
 
 ### Added
 
+- `reports/exceptions.csv`, a 0 or 1 for each day, book and model, and `make verify`,
+  which rebuilds the [exception](docs/glossary.md#exception) counts, [Kupiec](docs/glossary.md#kupiec-test) and Christoffersen p-values and Basel zones
+  in `reports/metrics.json` from it with no download. CI runs it.
+- `make robustness`: the Kupiec and Christoffersen tests run on 5,000 simulated
+  histories, and the models rerun with other quantile rules, other [GARCH](docs/glossary.md#garch) refit
+  rates and an asymmetric GARCH (GJR). Results are in [robustness.md](docs/robustness.md).
+- A headline chart: exceptions per model against the range the
+  [Kupiec test](docs/glossary.md#kupiec-test) accepts.
+- Basel zones for 14 non-overlapping 250-day blocks, and the range of exception counts
+  that the Kupiec test accepts, in `reports/metrics.json`.
+- Tests of the Kupiec ranges usually quoted from his paper, of the Basel zones against the exact binomial, and
+  of the tests' rejection rates on simulated data.
 - A terminal kit in `terminal/`: an Excel workbook of `BDH` formulas and a Python
   script that test a model scaled by [implied volatility](docs/glossary.md#implied-volatility)
   on a Bloomberg terminal. Only pass or fail lines leave the terminal (ADR 0005).
@@ -23,6 +35,8 @@ git tag.
 
 ### Changed
 
+- The price fetch stops before 2026-12-02. It used to stop at today's date, so a rerun
+  on a later day would have scored different days than the published numbers.
 - Results are reported per book. The bank-only numbers for the first three models are
   unchanged.
 

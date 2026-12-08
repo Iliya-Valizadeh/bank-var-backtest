@@ -32,6 +32,11 @@ happen tomorrow and reads the loss off the worst 1% of them. <!-- not-a-claim --
 A model in which today's market swings set the size of tomorrow's: after a big move,
 the next day is expected to be wilder, and calm days slowly bring that back down.
 
+## GJR-GARCH
+
+A [GARCH](#garch) with one extra term, so a loss raises tomorrow's variance more than a
+gain of the same size. It is named for Glosten, Jagannathan and Runkle.
+
 ## Filtered historical simulation
 
 Historical simulation where each past day is first shrunk or stretched to match how

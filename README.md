@@ -2,6 +2,15 @@
 
 Daily [value at risk](docs/glossary.md#value-at-risk-var) for a book of six Canadian bank stocks, with and without a Canada bond, backtested against the losses that followed.
 
+On the six-bank book, over 3,744 trading days, a normal-curve 99%
+[VaR](docs/glossary.md#value-at-risk-var) was beaten on 97 days when 37.4 were expected. A
+[GARCH](docs/glossary.md#garch) filtered model was beaten on 50, was
+the only one whose bad days did not bunch, and never reached the Basel red zone. It
+still sits on the [Kupiec test](docs/glossary.md#kupiec-test) line (p = 0.0497), and refitting GARCH every day moves it
+across: see [docs/robustness.md](docs/robustness.md).
+
+![Exceptions of the 99% VaR for four models on two books, against the range the Kupiec test accepts](reports/figures/headline.png)
+
 ## In plain words
 
 Banks must guess how much they could lose tomorrow on a bad day. This repo makes that
@@ -15,7 +24,8 @@ often or bunched together.
 ```bash
 make setup
 make demo     # simulated returns, no downloads and no keys
-make report   # fetches prices and yields and rebuilds every number below
+make verify   # rebuilds the test results from reports/exceptions.csv, no download
+make report   # fetches prices and yields and rebuilds every number (slow)
 ```
 
 ## Result
@@ -62,7 +72,10 @@ What the numbers say:
   has exceptions that do not bunch. It never reaches the red zone, and its ES ratio is
   the closest to 1 on the bank book.
 - It still fails the Kupiec test at the 5% level on both books, by a small margin on
-  the bank book (p = 0.0497).
+  the bank book (p = 0.0497). That verdict is fragile. Refit GARCH every day instead of
+  every 21 days and it passes on both books (p = 0.0965 and 0.0699).
+- In 14 separate 250-day blocks on the bank book, the normal baseline was in the red
+  zone in 4 and the GARCH filtered model in none.
 - Adding the bond cut the average VaR but not the share of exceptions. The worst
   250 days of the 250-day historical model on that book ended on 2022-10-11. Over
   those days the 10-year yield more than doubled, so the bond fell with the stocks.
@@ -87,6 +100,14 @@ of risk.
   were written down before any Bloomberg data was seen.
 - A test makes sure no forecast uses data from its own day or later, for every model.
 - The GARCH variance code was checked against the `arch` package's own output.
+- The Kupiec test is checked against the ranges usually quoted from Kupiec's paper, and the Basel zones
+  against the exact binomial. Both coverage tests were run on 5,000 simulated histories
+  to see how often they reject a true model: [docs/robustness.md](docs/robustness.md).
+- The price fetch stops on a fixed date, and `reports/exceptions.csv` holds every
+  daily exception flag, so `make verify` rebuilds the test results with no download.
+  CI runs it.
+- Three of the weaknesses below were tested instead of only listed: the quantile rule,
+  the GARCH refit rate and a GARCH that reacts more to losses.
 
 ## How it works
 
@@ -112,7 +133,10 @@ flowchart LR
    source, until the Bloomberg check is done.
 2. The bond is made up: a new 10-year par bond each day, priced from the benchmark
    yield. It is not a real bond with its own price.
-3. The GARCH model reacts to big gains as much as to big losses.
+3. The pass or fail calls sit close to the line. One or two exceptions, the refit rate
+   or the quantile rule flip a Kupiec verdict, and the rare exceptions leave the
+   bunching test cautious. Both are measured in [docs/robustness.md](docs/robustness.md),
+   not removed.
 
 The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 
@@ -121,6 +145,7 @@ The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 - Tutorial: [docs/tutorial.md](docs/tutorial.md)
 - How-to guides: [docs/how-to/](docs/how-to/)
 - Reference: [docs/reference.md](docs/reference.md)
+- Checks on the checks, with the simulation and sensitivity results: [docs/robustness.md](docs/robustness.md)
 - Explanation: [docs/explanation.md](docs/explanation.md)
 - Glossary: [docs/glossary.md](docs/glossary.md)
 - Model card: [MODEL_CARD.md](MODEL_CARD.md)
