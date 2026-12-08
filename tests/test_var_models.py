@@ -147,3 +147,60 @@ def test_rolling_fhs_waits_for_a_first_fit(monkeypatch: pytest.MonkeyPatch) -> N
 def test_all_models_returns_every_model() -> None:
     tables = vm.all_models(_returns(560))
     assert set(tables) == set(vm.WINDOWS)
+
+
+def test_gjr_filter_with_no_asymmetry_matches_the_plain_garch_filter() -> None:
+    window = _garch_returns(300)
+    plain = vm.garch_filter(window, (0.0, 1e-6, 0.08, 0.9))
+    gjr = vm.gjr_filter(window, (0.0, 1e-6, 0.08, 0.0, 0.9))
+    np.testing.assert_array_equal(plain[0], gjr[0])
+    assert plain[1] == gjr[1]
+
+
+def test_gjr_variance_rises_more_after_a_loss_than_after_a_gain() -> None:
+    # With beta = 0 the next day's variance is omega + weight * shock**2, so the two
+    # windows differ only in the sign of the shock.
+    params = (0.0, 1e-6, 0.03, 0.10, 0.0)
+    after_loss = vm.gjr_filter(np.array([0.0, -0.03, 0.0]), params)[0][2]
+    after_gain = vm.gjr_filter(np.array([0.0, 0.03, 0.0]), params)[0][2]
+    assert after_loss == pytest.approx(1e-6 + 0.13 * 0.03**2)
+    assert after_gain == pytest.approx(1e-6 + 0.03 * 0.03**2)
+
+
+def test_fit_gjr_recovers_the_leverage_term() -> None:
+    rng = np.random.default_rng(5)
+    omega, alpha, gamma, beta = 0.01**2 * 0.02, 0.02, 0.10, 0.92
+    var, out = 0.01**2, np.empty(4000)
+    for t in range(out.size):
+        out[t] = np.sqrt(var) * rng.standard_normal()
+        var = omega + (alpha + gamma * (out[t] < 0)) * out[t] ** 2 + beta * var
+    params = vm.fit_gjr(out)
+    assert params is not None
+    assert params[3] > 0.03  # a clear positive gamma, true value 0.10
+
+
+def test_gjr_variance_matches_the_arch_package() -> None:
+    """With the same parameters and start value, `arch` gives the same daily variance."""
+    from arch import arch_model
+
+    window = _garch_returns(400, seed=21)
+    params = vm.fit_gjr(window)
+    assert params is not None
+    model = arch_model(window * 100, mean="constant", vol="garch", p=1, o=1, q=1, rescale=False)
+    mu, omega, alpha, gamma, beta = params
+    arch_params = np.array([mu * 100, omega * 1e4, alpha, gamma, beta])
+    # arch starts the recursion from a backcast; ours starts from the sample variance.
+    # Both forget the start fast, so compare the last 200 days.
+    arch_var = np.asarray(model.fix(arch_params).conditional_volatility) ** 2 / 1e4
+    ours, _ = vm.gjr_filter(window, params)
+    np.testing.assert_allclose(ours[-200:], arch_var[-200:], rtol=1e-3)
+
+
+def test_rolling_fhs_gjr_has_no_look_ahead() -> None:
+    returns = _returns(620)
+    base = vm.rolling_fhs_gjr(returns, 500, refit_every=60)
+    shocked = returns.copy()
+    shocked.iloc[600:] = shocked.iloc[600:] * 10 - 0.2
+    after = vm.rolling_fhs_gjr(shocked, 500, refit_every=60)
+    pd.testing.assert_frame_equal(base.iloc[:601], after.iloc[:601])
+    assert not np.allclose(base.iloc[601:], after.iloc[601:])

@@ -5,7 +5,7 @@ PKG := bank_var
 RUN := uv run
 DOCS := README.md CLAIMS.md CHANGELOG.md $(wildcard MODEL_CARD.md DATASHEET.md) docs
 
-.PHONY: setup lint test eval report demo check-docs all
+.PHONY: setup lint test eval robustness verify report demo check-docs all
 
 setup:
 	uv sync
@@ -21,7 +21,15 @@ test:
 eval:
 	$(RUN) python -m $(PKG).evaluate
 
-report: eval
+# Tests of the tests and the sensitivity runs. Slow: GARCH is refitted every day once.
+robustness:
+	$(RUN) python -m $(PKG).robustness
+
+# Rebuild the published flag-based numbers from reports/exceptions.csv. No download.
+verify:
+	$(RUN) python -m $(PKG).verify
+
+report: eval robustness
 
 demo:
 	$(RUN) python -m $(PKG).demo
@@ -34,4 +42,4 @@ check-docs:
 	$(RUN) python tools/readme_sections.py check README.md
 	$(RUN) python tools/readme_sections.py repo-map README.md --check
 
-all: setup lint test eval demo check-docs
+all: setup lint test eval robustness verify demo check-docs

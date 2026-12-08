@@ -133,3 +133,65 @@ def all_models(returns: pd.Series) -> dict[str, pd.DataFrame]:
         "normal250": rolling_normal(returns, WINDOWS["normal250"]),
         "fhs500": rolling_fhs(returns, WINDOWS["fhs500"], REFIT_EVERY),
     }
+
+
+# GJR-GARCH(1,1) parameters: mean, omega, alpha, gamma, beta. After a loss the shock
+# term is (alpha + gamma) * shock**2; after a gain it is alpha * shock**2.
+Gjr = tuple[float, float, float, float, float]
+
+
+def fit_gjr(window: np.ndarray) -> Gjr | None:
+    """Fit a GJR-GARCH(1,1) with a constant mean. Returns None if the fit does not converge."""
+    from arch import arch_model
+
+    model = arch_model(window * 100, mean="constant", vol="garch", p=1, o=1, q=1, rescale=False)
+    result = model.fit(disp="off", show_warning=False)
+    if result.convergence_flag != 0:
+        return None
+    p = result.params
+    return (
+        float(p["mu"]) / 100,
+        float(p["omega"]) / 1e4,
+        float(p["alpha[1]"]),
+        float(p["gamma[1]"]),
+        float(p["beta[1]"]),
+    )
+
+
+def gjr_filter(window: np.ndarray, params: Gjr) -> tuple[np.ndarray, float]:
+    """Daily variance for each day of the window, and the forecast for the next day.
+
+    Same start as `garch_filter`. A loss feeds the next day's variance more than a gain
+    of the same size when gamma is above zero.
+    """
+    mean, omega, alpha, gamma, beta = params
+    shock = window - mean
+    weight = alpha + gamma * (shock < 0)
+    variance = np.empty(len(window))
+    variance[0] = float(np.var(shock))
+    for i in range(1, len(window)):
+        variance[i] = omega + weight[i - 1] * shock[i - 1] ** 2 + beta * variance[i - 1]
+    nxt = omega + weight[-1] * shock[-1] ** 2 + beta * variance[-1]
+    return variance, float(nxt)
+
+
+def fhs_risk_gjr(window: np.ndarray, params: Gjr) -> Risk:
+    """Filtered historical simulation with the asymmetric variance filter."""
+    mean = params[0]
+    variance, nxt = gjr_filter(window, params)
+    shocks = (window - mean) / np.sqrt(variance)
+    return empirical_risk(mean + np.sqrt(nxt) * shocks)
+
+
+def rolling_fhs_gjr(returns: pd.Series, window: int, refit_every: int = 21) -> pd.DataFrame:
+    """Like `rolling_fhs`, with a GJR-GARCH(1,1) in place of the plain GARCH(1,1)."""
+    values = returns.to_numpy(dtype=float)
+    out = np.full((len(values), 3), np.nan)
+    params: Gjr | None = None
+    for t in range(window, len(values)):
+        past = values[t - window : t]
+        if (t - window) % refit_every == 0:
+            params = fit_gjr(past) or params
+        if params is not None:
+            out[t] = fhs_risk_gjr(past, params)
+    return pd.DataFrame(out, index=returns.index, columns=COLUMNS)

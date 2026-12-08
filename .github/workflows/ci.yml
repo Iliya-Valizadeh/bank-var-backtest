@@ -27,6 +27,9 @@ jobs:
       - name: Tests (pytest, coverage of src)
         run: make test
 
+      - name: Reproduction check (published numbers rebuild from reports/exceptions.csv)
+        run: make verify
+
       - name: Docs checks (claims, readability, writing style, local links, README)
         run: make check-docs
 
