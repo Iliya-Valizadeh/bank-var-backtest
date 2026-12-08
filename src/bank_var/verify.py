@@ -1,0 +1,87 @@
+"""Check the published results against the files that are committed with them.
+
+Two checks, both with no download and no GARCH refit (it takes seconds):
+
+1. `reports/exceptions.csv` holds a 0/1 flag for each day, book and model. The
+   exception counts, Kupiec and Christoffersen p-values, Basel zones and the rest of
+   the flag-based numbers in `reports/metrics.json` are rebuilt from it and compared.
+2. If `data/raw/` holds the price and yield files, their SHA-256 hashes are compared
+   with the ones in `metrics.json`. A match means a rerun used the same input.
+
+Run with `make verify`. It exits 1 when a published number does not match.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+from bank_var import backtest, boc, evaluate, prices
+from bank_var.var_models import VAR_LEVEL
+
+REPORTS = Path("reports")
+
+
+def read_flags(path: Path) -> pd.DataFrame:
+    """The exception flags as booleans, indexed by date."""
+    return pd.read_csv(path, index_col="date", parse_dates=True).astype(bool)
+
+
+def check_flags(metrics: dict[str, Any], flags: pd.DataFrame) -> list[str]:
+    """Rebuild the flag-based numbers for every book and model; list each mismatch."""
+    problems: list[str] = []
+    scored = metrics["backtest"]["scored_days"]
+    if len(flags) != scored:
+        problems.append(f"exceptions.csv has {len(flags)} days, metrics.json says {scored}")
+    for book, body in metrics["backtest"]["books"].items():
+        for model, published in body["models"].items():
+            column = f"{book}_{model}"
+            if column not in flags:
+                problems.append(f"{column}: no column in exceptions.csv")
+                continue
+            rebuilt = backtest.flag_stats(flags[column], VAR_LEVEL)
+            for key, value in rebuilt.items():
+                if published.get(key) != value:
+                    problems.append(
+                        f"{column}.{key}: published {published.get(key)}, rebuilt {value}"
+                    )
+    low, high = backtest.kupiec_range(scored, VAR_LEVEL)
+    if metrics["backtest"]["kupiec_no_reject_range"] != [low, high]:
+        problems.append("kupiec_no_reject_range does not match a rebuild")
+    return problems
+
+
+def check_hashes(metrics: dict[str, Any], price_file: Path, yield_file: Path) -> list[str]:
+    """Compare local raw files with the hashes the published run recorded."""
+    problems = []
+    for label, path, key in (
+        ("prices", price_file, "sha256"),
+        ("yields", yield_file, "bond_sha256"),
+    ):
+        if path.exists() and prices.fingerprint(path) != metrics["data"][key]:
+            problems.append(f"{label}: {path} is not the file the published run used")
+    return problems
+
+
+def main(reports: Path = REPORTS) -> int:
+    metrics = json.loads((reports / "metrics.json").read_text(encoding="utf-8"))
+    flags = read_flags(reports / evaluate.EXCEPTIONS_FILE)
+    problems = check_flags(metrics, flags)
+    print(f"flags: rebuilt {flags.shape[1]} columns over {len(flags)} days from exceptions.csv")
+    present = [p for p in (prices.CACHE, boc.CACHE) if p.exists()]
+    problems += check_hashes(metrics, prices.CACHE, boc.CACHE)
+    if present:
+        print(f"hashes: checked {len(present)} raw file(s) in data/raw/")
+    else:
+        print("hashes: no raw files in data/raw/ (run `make report` to fetch them)")
+    for line in problems:
+        print(f"MISMATCH {line}")
+    print("verify: all published numbers match" if not problems else "verify: FAILED")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

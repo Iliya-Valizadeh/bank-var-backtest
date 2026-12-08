@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 
@@ -156,4 +157,69 @@ def zoom(
         ncol=3,
     )
     _style(ax)
+    _save(fig, path)
+
+
+BOOK_TITLES = {"banks": "Six bank stocks", "banks_bond": "60% stocks, 40% bond"}
+
+
+def headline(metrics: dict[str, Any], path: Path) -> None:
+    """Exceptions per model and book against the range Kupiec's test accepts.
+
+    Bar height is the exception count. The shaded band holds the counts a correct model
+    would show about 95% of the time. Hatched bars are models whose exceptions bunch.
+    """
+    bt = metrics["backtest"]
+    low, high = bt["kupiec_no_reject_range"]
+    expected = next(iter(next(iter(bt["books"].values()))["models"].values()))["expected"]
+    models = list(next(iter(bt["books"].values()))["models"])
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.4), sharey=True)
+    fig.patch.set_facecolor(SURFACE)
+    for ax, (book, body) in zip(axes, bt["books"].items(), strict=True):
+        ax.axhspan(low, high, color=GRID, zorder=0)
+        ax.axhline(expected, color=INK_2, linewidth=1.0, linestyle="--", zorder=1)
+        for i, name in enumerate(models):
+            stats = body["models"][name]
+            bunched = stats["christoffersen_ind_p"] < 0.05
+            ax.bar(
+                i,
+                stats["exceptions"],
+                width=0.7,
+                color=SERIES[name],
+                hatch="////" if bunched else None,
+                edgecolor=SURFACE,
+                linewidth=0,
+                zorder=2,
+            )
+            ax.annotate(
+                str(stats["exceptions"]),
+                xy=(i, stats["exceptions"]),
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha="center",
+                color=INK,
+                fontsize=9,
+            )
+        ax.set_xticks(range(len(models)))
+        ax.set_xticklabels([LABELS[m].replace(", ", ",\n") for m in models], fontsize=7.5)
+        ax.set_title(BOOK_TITLES[book], loc="left", color=INK, fontsize=10, pad=16)
+        _style(ax)
+    axes[0].set_ylabel("Exceptions of the 99% VaR", color=INK_2, fontsize=9)
+    fig.suptitle(
+        f"Exceptions of a 99% VaR over {bt['scored_days']:,} days. "
+        f"Dashed line: {expected:g} expected. Grey band: {low} to {high}, "
+        "the counts Kupiec's test accepts.",
+        x=0.01,
+        ha="left",
+        color=INK,
+        fontsize=10,
+    )
+    fig.text(
+        0.01,
+        0.915,
+        "Hatched bars: the exceptions come in clusters (Christoffersen p below 0.05).",
+        ha="left",
+        color=INK_2,
+        fontsize=9,
+    )
     _save(fig, path)

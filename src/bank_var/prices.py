@@ -14,6 +14,9 @@ import pandas as pd
 
 TICKERS: tuple[str, ...] = ("RY.TO", "TD.TO", "BNS.TO", "BMO.TO", "CM.TO", "NA.TO")
 START = "2010-01-01"
+# The fetch stops before this date, so a fresh download covers the same days as the
+# published numbers. Moving it forward changes every result.
+END = "2026-12-02"
 CACHE = Path("data/raw/prices_yahoo.csv")
 COLUMNS = ["date", "ticker", "close", "adj_close", "dividend"]
 
@@ -24,12 +27,15 @@ MAX_ABS_RETURN = 0.25
 Fetcher = Callable[[Sequence[str], str], pd.DataFrame]
 
 
-def fetch_yahoo(tickers: Sequence[str] = TICKERS, start: str = START) -> pd.DataFrame:
-    """Download close, adjusted close and dividends for each ticker, in long form."""
+def fetch_yahoo(
+    tickers: Sequence[str] = TICKERS, start: str = START, end: str = END
+) -> pd.DataFrame:
+    """Download close, adjusted close and dividends for each ticker, in long form.
+
+    `end` is exclusive and fixed (see END), so the window does not slide with the clock.
+    """
     import yfinance as yf  # imported here so the tests and the offline demo never need it
 
-    # `end` is exclusive, so today's bar, which may be a partial day, is never fetched.
-    end = pd.Timestamp.now(tz="America/Toronto").strftime("%Y-%m-%d")
     frames = []
     for ticker in tickers:
         raw = yf.Ticker(ticker).history(start=start, end=end, auto_adjust=False, actions=True)
