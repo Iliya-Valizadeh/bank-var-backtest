@@ -1,0 +1,218 @@
+{
+  "test_calibration": {
+    "runs": 5000,
+    "days": 3744,
+    "alpha": 0.05,
+    "scenarios": {
+      "correct_independent": {
+        "kupiec": 0.057,
+        "christoffersen_ind": 0.016,
+        "christoffersen_cc": 0.031
+      },
+      "too_many_independent": {
+        "kupiec": 0.801,
+        "christoffersen_ind": 0.018,
+        "christoffersen_cc": 0.694
+      },
+      "correct_rate_bunched": {
+        "kupiec": 0.115,
+        "christoffersen_ind": 0.981,
+        "christoffersen_cc": 0.984
+      }
+    }
+  },
+  "books": {
+    "banks": {
+      "historical_quantile": {
+        "hs250_linear": {
+          "exceptions": 55,
+          "kupiec_p": 0.007,
+          "christoffersen_ind_p": 0.0001,
+          "max_250d_exceptions": 11,
+          "red_zone_days": 238
+        },
+        "hs250_lower": {
+          "exceptions": 52,
+          "kupiec_p": 0.0239,
+          "christoffersen_ind_p": 0.0001,
+          "max_250d_exceptions": 10,
+          "red_zone_days": 103
+        },
+        "hs250_higher": {
+          "exceptions": 64,
+          "kupiec_p": 0.0001,
+          "christoffersen_ind_p": 0.0007,
+          "max_250d_exceptions": 13,
+          "red_zone_days": 253
+        },
+        "hs250_weibull": {
+          "exceptions": 47,
+          "kupiec_p": 0.131,
+          "christoffersen_ind_p": 0.0,
+          "max_250d_exceptions": 9,
+          "red_zone_days": 0
+        },
+        "hs500_linear": {
+          "exceptions": 49,
+          "kupiec_p": 0.0699,
+          "christoffersen_ind_p": 0.0004,
+          "max_250d_exceptions": 12,
+          "red_zone_days": 259
+        },
+        "hs500_lower": {
+          "exceptions": 44,
+          "kupiec_p": 0.2944,
+          "christoffersen_ind_p": 0.0001,
+          "max_250d_exceptions": 11,
+          "red_zone_days": 236
+        },
+        "hs500_higher": {
+          "exceptions": 49,
+          "kupiec_p": 0.0699,
+          "christoffersen_ind_p": 0.0004,
+          "max_250d_exceptions": 12,
+          "red_zone_days": 259
+        },
+        "hs500_weibull": {
+          "exceptions": 44,
+          "kupiec_p": 0.2944,
+          "christoffersen_ind_p": 0.0001,
+          "max_250d_exceptions": 11,
+          "red_zone_days": 236
+        }
+      },
+      "garch_refit": {
+        "every_21_days": {
+          "exceptions": 50,
+          "kupiec_p": 0.0497,
+          "christoffersen_ind_p": 0.7009,
+          "max_250d_exceptions": 9,
+          "red_zone_days": 0
+        },
+        "every_5_days": {
+          "exceptions": 48,
+          "kupiec_p": 0.0965,
+          "christoffersen_ind_p": 0.6484,
+          "max_250d_exceptions": 9,
+          "red_zone_days": 0
+        },
+        "every_1_days": {
+          "exceptions": 48,
+          "kupiec_p": 0.0965,
+          "christoffersen_ind_p": 0.6484,
+          "max_250d_exceptions": 8,
+          "red_zone_days": 0
+        }
+      },
+      "asymmetric_garch": {
+        "exceptions": 56,
+        "kupiec_p": 0.0045,
+        "christoffersen_ind_p": 0.1921,
+        "max_250d_exceptions": 11,
+        "red_zone_days": 62,
+        "es_ratio": 1.03
+      },
+      "var_change_day_after_biggest_gain_pct": {
+        "date": "2020-03-13",
+        "garch": 68.2,
+        "gjr": 15.1
+      }
+    },
+    "banks_bond": {
+      "historical_quantile": {
+        "hs250_linear": {
+          "exceptions": 58,
+          "kupiec_p": 0.0018,
+          "christoffersen_ind_p": 0.0,
+          "max_250d_exceptions": 12,
+          "red_zone_days": 342
+        },
+        "hs250_lower": {
+          "exceptions": 55,
+          "kupiec_p": 0.007,
+          "christoffersen_ind_p": 0.0,
+          "max_250d_exceptions": 11,
+          "red_zone_days": 277
+        },
+        "hs250_higher": {
+          "exceptions": 71,
+          "kupiec_p": 0.0,
+          "christoffersen_ind_p": 0.0,
+          "max_250d_exceptions": 13,
+          "red_zone_days": 438
+        },
+        "hs250_weibull": {
+          "exceptions": 49,
+          "kupiec_p": 0.0699,
+          "christoffersen_ind_p": 0.0,
+          "max_250d_exceptions": 10,
+          "red_zone_days": 217
+        },
+        "hs500_linear": {
+          "exceptions": 51,
+          "kupiec_p": 0.0348,
+          "christoffersen_ind_p": 0.0006,
+          "max_250d_exceptions": 11,
+          "red_zone_days": 233
+        },
+        "hs500_lower": {
+          "exceptions": 45,
+          "kupiec_p": 0.2288,
+          "christoffersen_ind_p": 0.0002,
+          "max_250d_exceptions": 10,
+          "red_zone_days": 231
+        },
+        "hs500_higher": {
+          "exceptions": 51,
+          "kupiec_p": 0.0348,
+          "christoffersen_ind_p": 0.0006,
+          "max_250d_exceptions": 11,
+          "red_zone_days": 233
+        },
+        "hs500_weibull": {
+          "exceptions": 46,
+          "kupiec_p": 0.1746,
+          "christoffersen_ind_p": 0.0002,
+          "max_250d_exceptions": 10,
+          "red_zone_days": 231
+        }
+      },
+      "garch_refit": {
+        "every_21_days": {
+          "exceptions": 51,
+          "kupiec_p": 0.0348,
+          "christoffersen_ind_p": 0.7274,
+          "max_250d_exceptions": 7,
+          "red_zone_days": 0
+        },
+        "every_5_days": {
+          "exceptions": 50,
+          "kupiec_p": 0.0497,
+          "christoffersen_ind_p": 0.7009,
+          "max_250d_exceptions": 7,
+          "red_zone_days": 0
+        },
+        "every_1_days": {
+          "exceptions": 49,
+          "kupiec_p": 0.0699,
+          "christoffersen_ind_p": 0.6746,
+          "max_250d_exceptions": 7,
+          "red_zone_days": 0
+        }
+      },
+      "asymmetric_garch": {
+        "exceptions": 57,
+        "kupiec_p": 0.0029,
+        "christoffersen_ind_p": 0.2897,
+        "max_250d_exceptions": 9,
+        "red_zone_days": 0,
+        "es_ratio": 1.07
+      },
+      "var_change_day_after_biggest_gain_pct": {
+        "date": "2020-03-13",
+        "garch": 111.2,
+        "gjr": 32.4
+      }
+    }
+  }
+}

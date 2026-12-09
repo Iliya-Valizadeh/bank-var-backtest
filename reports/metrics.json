@@ -9,6 +9,7 @@
       "CM.TO",
       "NA.TO"
     ],
+    "fetch_end_exclusive": "2026-12-02",
     "sha256": "64597a2f826e39dccef5b57ad2931d13d3bf60d76aa321d15b1cabe10fff63cf",
     "bond_series": "BD.CDN.10YR.DQ.YLD",
     "bond_sha256": "781e36f02db5a36cafccd729ee07289a4d5c1f2c446fc80e67a7702bdaeeecb1",
@@ -44,6 +45,10 @@
     "garch_refit_days": 21,
     "basel_days": 250,
     "trailing_windows": 3495,
+    "kupiec_no_reject_range": [
+      27,
+      49
+    ],
     "books": {
       "banks": {
         "weights": {
@@ -70,6 +75,13 @@
             "max_250d_window_end": "2020-03-16",
             "latest_250d_exceptions": 6,
             "latest_zone": "amber",
+            "nonoverlapping_250d": {
+              "blocks": 14,
+              "green": 8,
+              "amber": 5,
+              "red": 1,
+              "worst": 10
+            },
             "es_tail_days": 122,
             "es_ratio": 1.1,
             "mean_var_pct": 2.56
@@ -92,6 +104,13 @@
             "max_250d_window_end": "2020-03-27",
             "latest_250d_exceptions": 6,
             "latest_zone": "amber",
+            "nonoverlapping_250d": {
+              "blocks": 14,
+              "green": 9,
+              "amber": 4,
+              "red": 1,
+              "worst": 11
+            },
             "es_tail_days": 117,
             "es_ratio": 1.06,
             "mean_var_pct": 2.62
@@ -114,6 +133,13 @@
             "max_250d_window_end": "2015-09-01",
             "latest_250d_exceptions": 12,
             "latest_zone": "red",
+            "nonoverlapping_250d": {
+              "blocks": 14,
+              "green": 8,
+              "amber": 2,
+              "red": 4,
+              "worst": 14
+            },
             "es_tail_days": 150,
             "es_ratio": 1.29,
             "mean_var_pct": 2.02
@@ -136,6 +162,13 @@
             "max_250d_window_end": "2015-06-29",
             "latest_250d_exceptions": 8,
             "latest_zone": "amber",
+            "nonoverlapping_250d": {
+              "blocks": 14,
+              "green": 12,
+              "amber": 2,
+              "red": 0,
+              "worst": 7
+            },
             "es_tail_days": 112,
             "es_ratio": 1.02,
             "mean_var_pct": 2.21
@@ -167,6 +200,13 @@
             "max_250d_window_end": "2022-10-11",
             "latest_250d_exceptions": 6,
             "latest_zone": "amber",
+            "nonoverlapping_250d": {
+              "blocks": 14,
+              "green": 10,
+              "amber": 3,
+              "red": 1,
+              "worst": 11
+            },
             "es_tail_days": 123,
             "es_ratio": 1.11,
             "mean_var_pct": 1.48
@@ -189,6 +229,13 @@
             "max_250d_window_end": "2020-03-27",
             "latest_250d_exceptions": 5,
             "latest_zone": "amber",
+            "nonoverlapping_250d": {
+              "blocks": 14,
+              "green": 10,
+              "amber": 3,
+              "red": 1,
+              "worst": 11
+            },
             "es_tail_days": 116,
             "es_ratio": 1.06,
             "mean_var_pct": 1.46
@@ -211,6 +258,13 @@
             "max_250d_window_end": "2015-09-01",
             "latest_250d_exceptions": 13,
             "latest_zone": "red",
+            "nonoverlapping_250d": {
+              "blocks": 14,
+              "green": 7,
+              "amber": 4,
+              "red": 3,
+              "worst": 15
+            },
             "es_tail_days": 149,
             "es_ratio": 1.27,
             "mean_var_pct": 1.2
@@ -233,6 +287,13 @@
             "max_250d_window_end": "2015-01-05",
             "latest_250d_exceptions": 7,
             "latest_zone": "amber",
+            "nonoverlapping_250d": {
+              "blocks": 14,
+              "green": 11,
+              "amber": 3,
+              "red": 0,
+              "worst": 6
+            },
             "es_tail_days": 105,
             "es_ratio": 1.06,
             "mean_var_pct": 1.28

@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 from conftest import fake_fetch, fake_prices, fake_yields
 
-from bank_var import demo, evaluate
+from bank_var import demo, evaluate, verify
 
 REAL_RUN = evaluate.run
 
@@ -67,6 +67,10 @@ def test_run_writes_metrics_and_charts(tmp_path: Path) -> None:
         metrics["data"]["tickers"], 0
     )
     assert "banks_bond" in evaluate.summary(metrics)
+    # The exception flags written next to the metrics rebuild every flag-based number.
+    flags = verify.read_flags(tmp_path / "reports" / evaluate.EXCEPTIONS_FILE)
+    assert verify.check_flags(metrics, flags) == []
+    assert metrics["backtest"]["kupiec_no_reject_range"][0] < 3 < 12
 
 
 def test_main_prints_summary(

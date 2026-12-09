@@ -19,6 +19,9 @@ backtest can show what each extra part buys.
 - The bond is priced in full from the yield each day, not with a duration shortcut.
   See [ADR 0003](decisions/0003-books-and-bond.md).
 - The [GARCH](glossary.md#garch) model is refitted every 21 trading days. See
-  [ADR 0004](decisions/0004-garch-refit.md).
+  [ADR 0004](decisions/0004-garch-refit.md). Refitting every day was tried and changes
+  one verdict; see [robustness.md](robustness.md).
+- Raw prices are not committed, but `reports/exceptions.csv` is. The test results can be
+  rebuilt from it with `make verify`, and CI does so on every push.
 - Every model is scored on the same days, so the 250-day models lose their first 250
   days of scores to match the 500-day models.

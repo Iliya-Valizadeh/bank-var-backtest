@@ -22,5 +22,7 @@ Linear interpolation, through `np.quantile` with its default method.
 
 ## Consequences
 
-[VaR](../glossary.md#value-at-risk-var) sits between the second-worst and third-worst losses of the window. Testing the
-other two rules is listed in [whats_weak.md](../whats_weak.md).
+[VaR](../glossary.md#value-at-risk-var) sits between the second-worst and third-worst losses of the window. The
+other rules were tested on 2026-12-08: see [robustness.md](../robustness.md). They move
+the 250-day count on the bank book from 47 to 64 and decide some Kupiec verdicts, so the
+choice matters.

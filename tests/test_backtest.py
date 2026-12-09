@@ -115,3 +115,89 @@ def test_es_ratio_compares_tail_losses_with_es() -> None:
     none_days, none_ratio = backtest.es_ratio(returns.abs(), var_es, es)
     assert none_days == 0
     assert math.isnan(none_ratio)
+
+
+def _binomial_cdf(k: int, n: int = 250, p: float = 0.01) -> float:
+    return sum(math.comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k + 1))
+
+
+def test_traffic_light_zones_follow_the_exact_binomial() -> None:
+    """Green stops below 95% cumulative probability and red starts at 99.99% (Basel MAR32).
+
+    The expected zones are rebuilt here from the binomial distribution, not typed in.
+    """
+    for k in range(0, 41):
+        cdf = _binomial_cdf(k)
+        expected = "green" if cdf < 0.95 else "amber" if cdf < 0.9999 else "red"
+        assert backtest.traffic_light(k) == expected, k
+    # Cumulative probability at the zone edges, to four decimals.
+    published = {4: 0.8922, 5: 0.9588, 9: 0.9997, 10: 0.9999}
+    for k, value in published.items():
+        assert round(_binomial_cdf(k), 4) == value
+
+
+@pytest.mark.parametrize(
+    ("days", "low", "high"),
+    [(255, 1, 6), (510, 2, 10), (1000, 5, 16)],
+)
+def test_kupiec_range_matches_kupiecs_table_for_99_percent(days: int, low: int, high: int) -> None:
+    """Non-rejection ranges at 5% as usually quoted from Kupiec (1995): N < 7 for 255 days,
+    1 < N < 11 for 510 days and 4 < N < 17 for 1,000 days. The usual quote for 255 days
+    gives only the upper end; at 0 exceptions the test rejects, so the range starts at 1."""
+    assert backtest.kupiec_range(days, 0.99) == (low, high)
+
+
+def test_kupiec_range_edges_are_where_the_p_value_crosses_5_percent() -> None:
+    low, high = backtest.kupiec_range(3744, 0.99)
+    assert (
+        backtest.kupiec_pof(low, 3744, 0.99)[1]
+        >= 0.05
+        > backtest.kupiec_pof(low - 1, 3744, 0.99)[1]
+    )
+    assert (
+        backtest.kupiec_pof(high, 3744, 0.99)[1]
+        >= 0.05
+        > backtest.kupiec_pof(high + 1, 3744, 0.99)[1]
+    )
+    with pytest.raises(ValueError):
+        backtest.kupiec_range(0, 0.99)
+
+
+def test_kupiec_matches_the_binomial_probabilities_written_out() -> None:
+    """LR = -2 ln(P(x | p0) / P(x | x/n)), with the chi-square tail from the normal curve."""
+    from statistics import NormalDist
+
+    def pmf(n: int, x: int, p: float) -> float:
+        return math.comb(n, x) * p**x * (1 - p) ** (n - x)
+
+    unit = NormalDist()
+    for n, x in [(250, 3), (250, 8), (1000, 17), (3744, 55), (3744, 20)]:
+        lr_ref = -2 * math.log(pmf(n, x, 0.01) / pmf(n, x, x / n))
+        # P(chi2_1 > lr) = 2 * (1 - Phi(sqrt(lr)))
+        p_ref = 2 * (1 - unit.cdf(math.sqrt(lr_ref)))
+        lr, p_value = backtest.kupiec_pof(x, n, 0.99)
+        assert lr == pytest.approx(lr_ref, rel=1e-9, abs=1e-9)
+        assert p_value == pytest.approx(p_ref, rel=1e-6, abs=1e-12)
+
+
+def test_nonoverlapping_zones_count_separate_250_day_blocks() -> None:
+    flags = np.zeros(800, dtype=bool)
+    flags[[1, 2, 3, 4, 5]] = True  # block 1: 5 exceptions, amber
+    flags[250:260] = True  # block 2: 10 exceptions, red
+    flags[790:800] = True  # leftover days after 3 blocks are not counted
+    out = backtest.nonoverlapping_zones(pd.Series(flags))
+    assert out == {"blocks": 3, "green": 1, "amber": 1, "red": 1, "worst": 10}
+    assert backtest.nonoverlapping_zones(pd.Series(flags[:100]))["blocks"] == 0
+
+
+def test_flag_stats_agrees_with_the_separate_functions() -> None:
+    rng = np.random.default_rng(3)
+    idx = pd.bdate_range("2020-01-01", periods=600)
+    exc = pd.Series(rng.random(600) < 0.02, index=idx)
+    stats = backtest.flag_stats(exc, 0.99)
+    assert stats["exceptions"] == int(exc.sum())
+    assert stats["kupiec_p"] == round(backtest.kupiec_pof(int(exc.sum()), 600, 0.99)[1], 4)
+    assert stats["christoffersen_ind_p"] == round(backtest.christoffersen(exc, 0.99)["p_ind"], 4)
+    zones = backtest.trailing_zones(exc)
+    assert sum(stats["zone_days"].values()) == len(zones)
+    assert stats["max_250d_exceptions"] == int(zones["count"].max())

@@ -13,13 +13,14 @@ import math
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import pandas as pd
 
 from bank_var import backtest, boc, bonds, plots, prices
 from bank_var.var_models import ES_LEVEL, REFIT_EVERY, VAR_LEVEL, WINDOWS, all_models
 
 REPORTS = Path("reports")
+# Daily 0/1 exception flags for every book and model. Needs no price data to read.
+EXCEPTIONS_FILE = "exceptions.csv"
 # Share of book value in the stocks and in the bond.
 BOOKS: dict[str, dict[str, float]] = {
     "banks": {"stocks": 1.0, "bond": 0.0},
@@ -54,32 +55,24 @@ def score(returns: pd.Series, tables: dict[str, pd.DataFrame]) -> dict[str, Any]
     for name, table in tables.items():
         ret = returns.loc[table.index]
         exc = backtest.exceptions(ret, table["var"])
-        n_exc, n_obs = int(exc.sum()), int(exc.size)
-        lr, p_value = backtest.kupiec_pof(n_exc, n_obs, VAR_LEVEL)
-        chris = backtest.christoffersen(exc, VAR_LEVEL)
-        zones = backtest.trailing_zones(exc)
-        counts = zones["count"].to_numpy(dtype=int)
-        worst = pd.Timestamp(zones.index[int(np.argmax(counts))])
         es_days, ratio = backtest.es_ratio(ret, table["var_es"], table["es"])
         out[name] = {
-            "exceptions": n_exc,
-            "expected": round(n_obs * (1 - VAR_LEVEL), 1),
-            "exception_rate_pct": round(100 * n_exc / n_obs, 2),
-            "kupiec_lr": round(lr, 2),
-            "kupiec_p": round(p_value, 4),
-            "christoffersen_ind_p": round(chris["p_ind"], 4),
-            "christoffersen_cc_p": round(chris["p_cc"], 4),
-            "back_to_back_exceptions": int(chris["back_to_back"]),
-            "zone_days": {z: int((zones["zone"] == z).sum()) for z in ("green", "amber", "red")},
-            "max_250d_exceptions": int(counts.max()),
-            "max_250d_window_end": str(worst.date()),
-            "latest_250d_exceptions": int(counts[-1]),
-            "latest_zone": str(zones["zone"].iloc[-1]),
+            **backtest.flag_stats(exc, VAR_LEVEL),
             "es_tail_days": es_days,
             "es_ratio": _round(ratio, 2),
             "mean_var_pct": round(100 * float(table["var"].mean()), 2),
         }
     return out
+
+
+def exception_flags(book: str, returns: pd.Series, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """One 0/1 column per model, named `<book>_<model>`, on the scored days."""
+    return pd.DataFrame(
+        {
+            f"{book}_{name}": backtest.exceptions(returns.loc[t.index], t["var"]).astype(int)
+            for name, t in tables.items()
+        }
+    )
 
 
 def trailing_counts(returns: pd.Series, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -134,6 +127,7 @@ def run(
     stocks = book_returns(assets)
 
     books: dict[str, Any] = {}
+    flag_columns: list[pd.DataFrame] = []
     figures = reports / "figures"
     first_tables: dict[str, pd.DataFrame] = {}
     for name, weights in BOOKS.items():
@@ -145,6 +139,7 @@ def run(
             "scored_days": int(len(index)),
             "models": score(book, tables),
         }
+        flag_columns.append(exception_flags(name, book, tables))
         plots.pnl_vs_var(book, tables, trailing_counts(book, tables), figures / f"{name}.png")
         plots.zoom(book, tables, figures / f"{name}_2020.png")
         first_tables = first_tables or tables
@@ -154,6 +149,7 @@ def run(
         "data": {
             "source": "Yahoo Finance via yfinance, fetched at run time",
             "tickers": list(prices.TICKERS),
+            "fetch_end_exclusive": prices.END,
             "sha256": prices.fingerprint(cache),
             "bond_series": boc.GOC_10Y,
             "bond_sha256": prices.fingerprint(yield_cache),
@@ -174,10 +170,13 @@ def run(
             "garch_refit_days": REFIT_EVERY,
             "basel_days": backtest.BASEL_DAYS,
             "trailing_windows": int(len(index)) - backtest.BASEL_DAYS + 1,
+            "kupiec_no_reject_range": list(backtest.kupiec_range(int(len(index)), VAR_LEVEL)),
             "books": books,
         },
     }
     reports.mkdir(parents=True, exist_ok=True)
+    plots.headline(metrics, figures / "headline.png")
+    pd.concat(flag_columns, axis=1).rename_axis("date").to_csv(reports / EXCEPTIONS_FILE)
     (reports / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     return metrics
 

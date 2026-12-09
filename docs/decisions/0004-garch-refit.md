@@ -24,5 +24,10 @@ forecast uses its own day or later.
 
 ## Consequences
 
-A full run takes about a minute. Daily refits could move a few forecasts; this is
+A full run takes a few minutes. Daily refits could move a few forecasts; this is
 listed in [whats_weak.md](../whats_weak.md).
+
+Update 2026-12-08: `make robustness` now refits every 5 days and every day. Daily refits
+changed the bank book from 50 exceptions to 48 and moved the Kupiec p-value from 0.0497
+to 0.0965, so the verdict flips. The main results still use 21 days. See
+[robustness.md](../robustness.md).

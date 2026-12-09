@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import math
+from typing import Any
 
+import numpy as np
 import pandas as pd
 
 BASEL_DAYS = 250
@@ -41,6 +43,17 @@ def kupiec_pof(n_exc: int, n_obs: int, level: float) -> tuple[float, float]:
     ratio = max(ratio, 0.0)
     # Survival function of chi-square(1): P(X > x) = erfc(sqrt(x / 2)).
     return ratio, math.erfc(math.sqrt(ratio / 2.0))
+
+
+def kupiec_range(n_obs: int, level: float, alpha: float = 0.05) -> tuple[int, int]:
+    """Fewest and most exceptions in `n_obs` days that Kupiec's test does not reject.
+
+    A model with the right exception rate lands in this range about 95% of the time.
+    """
+    if n_obs <= 0:
+        raise ValueError("need observations > 0")
+    kept = [n for n in range(n_obs + 1) if kupiec_pof(n, n_obs, level)[1] >= alpha]
+    return min(kept), max(kept)
 
 
 def traffic_light(n_exc: int, n_obs: int = BASEL_DAYS) -> str:
@@ -104,3 +117,53 @@ def es_ratio(returns: pd.Series, var_es: pd.Series, es: pd.Series) -> tuple[int,
     if not hit.any():
         return 0, float("nan")
     return int(hit.sum()), float((-returns[hit]).mean() / es[hit].mean())
+
+
+def nonoverlapping_zones(exc: pd.Series) -> dict[str, int]:
+    """Basel zones of back-to-back 250-day blocks, from the first scored day.
+
+    The trailing windows overlap, so their zones are strongly tied to each other. These
+    blocks do not overlap, so each is a separate look. Days left over at the end are
+    not counted.
+    """
+    blocks = len(exc) // BASEL_DAYS
+    flags = exc.to_numpy(dtype=int)[: blocks * BASEL_DAYS].reshape(blocks, BASEL_DAYS)
+    counts = flags.sum(axis=1)
+    zones = [traffic_light(int(c)) for c in counts]
+    return {
+        "blocks": blocks,
+        "green": zones.count("green"),
+        "amber": zones.count("amber"),
+        "red": zones.count("red"),
+        "worst": int(counts.max()) if blocks else 0,
+    }
+
+
+def flag_stats(exc: pd.Series, level: float) -> dict[str, Any]:
+    """Every statistic that follows from the exception flags alone.
+
+    `reports/exceptions.csv` holds the flags, so `bank_var.verify` can rebuild these
+    numbers from it with no price data.
+    """
+    n_exc, n_obs = int(exc.sum()), int(exc.size)
+    lr, p_value = kupiec_pof(n_exc, n_obs, level)
+    chris = christoffersen(exc, level)
+    zones = trailing_zones(exc)
+    counts = zones["count"].to_numpy(dtype=int)
+    worst = pd.Timestamp(zones.index[int(np.argmax(counts))])
+    return {
+        "exceptions": n_exc,
+        "expected": round(n_obs * (1 - level), 1),
+        "exception_rate_pct": round(100 * n_exc / n_obs, 2),
+        "kupiec_lr": round(lr, 2),
+        "kupiec_p": round(p_value, 4),
+        "christoffersen_ind_p": round(chris["p_ind"], 4),
+        "christoffersen_cc_p": round(chris["p_cc"], 4),
+        "back_to_back_exceptions": int(chris["back_to_back"]),
+        "zone_days": {z: int((zones["zone"] == z).sum()) for z in ("green", "amber", "red")},
+        "max_250d_exceptions": int(counts.max()),
+        "max_250d_window_end": str(worst.date()),
+        "latest_250d_exceptions": int(counts[-1]),
+        "latest_zone": str(zones["zone"].iloc[-1]),
+        "nonoverlapping_250d": nonoverlapping_zones(exc),
+    }
