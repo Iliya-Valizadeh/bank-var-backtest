@@ -1,0 +1,1432 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "split": "test",
+  "settings": {
+    "per_kind": 7,
+    "calm": 7,
+    "crashes": "test",
+    "seed": 2026
+  },
+  "agent": {
+    "cases": 48,
+    "planted": 35,
+    "found": 27,
+    "false_alarms": 1,
+    "clean_windows": 13,
+    "clean_windows_left_alone": 12
+  },
+  "rules": {
+    "cases": 48,
+    "planted": 35,
+    "found": 33,
+    "false_alarms": 17,
+    "clean_windows": 13,
+    "clean_windows_left_alone": 11
+  },
+  "agent_found_by_kind": {
+    "missing_days": "7 of 7",
+    "stale_price": "7 of 7",
+    "bad_tick": "1 of 7",
+    "wrong_unit": "5 of 7",
+    "day_late": "7 of 7"
+  },
+  "rules_found_by_kind": {
+    "missing_days": "7 of 7",
+    "stale_price": "7 of 7",
+    "bad_tick": "5 of 7",
+    "wrong_unit": "7 of 7",
+    "day_late": "7 of 7"
+  },
+  "median_tool_calls": 7.0,
+  "cases": [
+    {
+      "case": "36_clean",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "29_day_late",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2018-09-11"
+        }
+      ],
+      "agent": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2018-09-04"
+        }
+      ],
+      "rules": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2018-09-11"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "report"
+      ]
+    },
+    {
+      "case": "crash_5_2026-01-05",
+      "planted": [],
+      "agent": [],
+      "rules": [
+        {
+          "series": "GOC10Y",
+          "kind": "bad_tick",
+          "date": "2026-03-25"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "30_day_late",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2021-04-23"
+        }
+      ],
+      "agent": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2021-04-22"
+        }
+      ],
+      "rules": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2021-04-23"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "largest_moves",
+        "report"
+      ]
+    },
+    {
+      "case": "41_clean",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "report"
+      ]
+    },
+    {
+      "case": "21_wrong_unit",
+      "planted": [
+        {
+          "series": "DBC",
+          "kind": "wrong_unit",
+          "date": "2026-07-28"
+        }
+      ],
+      "agent": [],
+      "rules": [
+        {
+          "series": "DBC",
+          "kind": "wrong_unit",
+          "date": "2026-07-28"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "18_bad_tick",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "bad_tick",
+          "date": "2021-01-29"
+        }
+      ],
+      "agent": [],
+      "rules": [
+        {
+          "series": "USDCAD",
+          "kind": "bad_tick",
+          "date": "2021-01-29"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "largest_moves",
+        "largest_moves",
+        "largest_moves",
+        "report"
+      ]
+    },
+    {
+      "case": "04_missing_days",
+      "planted": [
+        {
+          "series": "DBC",
+          "kind": "missing_days",
+          "date": "2025-05-29"
+        }
+      ],
+      "agent": [
+        {
+          "series": "DBC",
+          "kind": "missing_days",
+          "date": "2025-05-29"
+        }
+      ],
+      "rules": [
+        {
+          "series": "DBC",
+          "kind": "missing_days",
+          "date": "2025-05-29"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "11_stale_price",
+      "planted": [
+        {
+          "series": "DBC",
+          "kind": "stale_price",
+          "date": "2019-10-17"
+        }
+      ],
+      "agent": [
+        {
+          "series": "DBC",
+          "kind": "stale_price",
+          "date": "2019-10-16"
+        }
+      ],
+      "rules": [
+        {
+          "series": "DBC",
+          "kind": "stale_price",
+          "date": "2019-10-17"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "22_wrong_unit",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "wrong_unit",
+          "date": "2017-06-08"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GLD",
+          "kind": "wrong_unit",
+          "date": "2017-06-08"
+        }
+      ],
+      "rules": [
+        {
+          "series": "SPY",
+          "kind": "bad_tick",
+          "date": "2017-06-28"
+        },
+        {
+          "series": "SPY",
+          "kind": "bad_tick",
+          "date": "2017-07-06"
+        },
+        {
+          "series": "GLD",
+          "kind": "wrong_unit",
+          "date": "2017-06-08"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "34_day_late",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2024-03-05"
+        }
+      ],
+      "agent": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2024-03-01"
+        }
+      ],
+      "rules": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2024-03-05"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "report"
+      ]
+    },
+    {
+      "case": "20_bad_tick",
+      "planted": [
+        {
+          "series": "DBC",
+          "kind": "bad_tick",
+          "date": "2021-09-21"
+        }
+      ],
+      "agent": [],
+      "rules": [
+        {
+          "series": "DBC",
+          "kind": "bad_tick",
+          "date": "2021-09-21"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "33_day_late",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2023-10-25"
+        }
+      ],
+      "agent": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2023-10-24"
+        }
+      ],
+      "rules": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2023-10-25"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "26_wrong_unit",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "wrong_unit",
+          "date": "2017-07-19"
+        }
+      ],
+      "agent": [
+        {
+          "series": "USDCAD",
+          "kind": "wrong_unit",
+          "date": "2017-07-19"
+        }
+      ],
+      "rules": [
+        {
+          "series": "SPY",
+          "kind": "bad_tick",
+          "date": "2017-06-19"
+        },
+        {
+          "series": "SPY",
+          "kind": "bad_tick",
+          "date": "2017-06-28"
+        },
+        {
+          "series": "SPY",
+          "kind": "bad_tick",
+          "date": "2017-07-06"
+        },
+        {
+          "series": "USDCAD",
+          "kind": "wrong_unit",
+          "date": "2017-07-19"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "31_day_late",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2020-06-04"
+        }
+      ],
+      "agent": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2020-06-01"
+        }
+      ],
+      "rules": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2020-06-04"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "13_stale_price",
+      "planted": [
+        {
+          "series": "SPY",
+          "kind": "stale_price",
+          "date": "2018-09-18"
+        }
+      ],
+      "agent": [
+        {
+          "series": "SPY",
+          "kind": "stale_price",
+          "date": "2018-09-17"
+        }
+      ],
+      "rules": [
+        {
+          "series": "SPY",
+          "kind": "stale_price",
+          "date": "2018-09-18"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "10_stale_price",
+      "planted": [
+        {
+          "series": "DBC",
+          "kind": "stale_price",
+          "date": "2025-05-12"
+        }
+      ],
+      "agent": [
+        {
+          "series": "DBC",
+          "kind": "stale_price",
+          "date": "2025-05-09"
+        }
+      ],
+      "rules": [
+        {
+          "series": "DBC",
+          "kind": "stale_price",
+          "date": "2025-05-12"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "02_missing_days",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "missing_days",
+          "date": "2023-06-01"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GLD",
+          "kind": "missing_days",
+          "date": "2023-06-01"
+        }
+      ],
+      "rules": [
+        {
+          "series": "GLD",
+          "kind": "missing_days",
+          "date": "2023-06-01"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "largest_moves",
+        "report"
+      ]
+    },
+    {
+      "case": "24_wrong_unit",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "wrong_unit",
+          "date": "2017-06-27"
+        }
+      ],
+      "agent": [],
+      "rules": [
+        {
+          "series": "SPY",
+          "kind": "bad_tick",
+          "date": "2017-06-28"
+        },
+        {
+          "series": "SPY",
+          "kind": "bad_tick",
+          "date": "2017-07-06"
+        },
+        {
+          "series": "USDCAD",
+          "kind": "wrong_unit",
+          "date": "2017-06-27"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "25_wrong_unit",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "wrong_unit",
+          "date": "2026-04-13"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GLD",
+          "kind": "wrong_unit",
+          "date": "2026-04-13"
+        }
+      ],
+      "rules": [
+        {
+          "series": "GLD",
+          "kind": "wrong_unit",
+          "date": "2026-04-13"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "14_bad_tick",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "bad_tick",
+          "date": "2020-04-22"
+        }
+      ],
+      "agent": [],
+      "rules": [
+        {
+          "series": "SPY",
+          "kind": "bad_tick",
+          "date": "2020-03-12"
+        },
+        {
+          "series": "GOC10Y",
+          "kind": "wrong_unit",
+          "date": "2020-03-09"
+        },
+        {
+          "series": "GOC10Y",
+          "kind": "wrong_unit",
+          "date": "2020-03-13"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "crash_0_2008-09-02",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "values_around",
+        "values_around",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "12_stale_price",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "stale_price",
+          "date": "2021-09-15"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GLD",
+          "kind": "stale_price",
+          "date": "2021-09-14"
+        }
+      ],
+      "rules": [
+        {
+          "series": "GLD",
+          "kind": "stale_price",
+          "date": "2021-09-15"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "crash_4_2022-02-15",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "report"
+      ]
+    },
+    {
+      "case": "17_bad_tick",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "bad_tick",
+          "date": "2022-11-22"
+        }
+      ],
+      "agent": [],
+      "rules": [
+        {
+          "series": "GLD",
+          "kind": "bad_tick",
+          "date": "2022-11-22"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "19_bad_tick",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "bad_tick",
+          "date": "2018-02-20"
+        }
+      ],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "01_missing_days",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "missing_days",
+          "date": "2020-08-07"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GLD",
+          "kind": "missing_days",
+          "date": "2020-08-07"
+        }
+      ],
+      "rules": [
+        {
+          "series": "GLD",
+          "kind": "missing_days",
+          "date": "2020-08-07"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "largest_moves",
+        "values_around",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "06_missing_days",
+      "planted": [
+        {
+          "series": "DBC",
+          "kind": "missing_days",
+          "date": "2019-11-14"
+        }
+      ],
+      "agent": [
+        {
+          "series": "DBC",
+          "kind": "missing_days",
+          "date": "2019-11-14"
+        }
+      ],
+      "rules": [
+        {
+          "series": "DBC",
+          "kind": "missing_days",
+          "date": "2019-11-14"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "32_day_late",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2019-06-28"
+        }
+      ],
+      "agent": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2019-06-25"
+        }
+      ],
+      "rules": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2019-06-28"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "largest_moves",
+        "report"
+      ]
+    },
+    {
+      "case": "16_bad_tick",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "bad_tick",
+          "date": "2019-02-14"
+        }
+      ],
+      "agent": [],
+      "rules": [
+        {
+          "series": "GLD",
+          "kind": "bad_tick",
+          "date": "2019-02-14"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "largest_moves",
+        "report"
+      ]
+    },
+    {
+      "case": "09_stale_price",
+      "planted": [
+        {
+          "series": "SPY",
+          "kind": "stale_price",
+          "date": "2018-08-02"
+        }
+      ],
+      "agent": [
+        {
+          "series": "SPY",
+          "kind": "stale_price",
+          "date": "2018-08-01"
+        }
+      ],
+      "rules": [
+        {
+          "series": "SPY",
+          "kind": "stale_price",
+          "date": "2018-08-02"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "15_bad_tick",
+      "planted": [
+        {
+          "series": "GOC10Y",
+          "kind": "bad_tick",
+          "date": "2026-04-10"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GOC10Y",
+          "kind": "bad_tick",
+          "date": "2026-04-10"
+        }
+      ],
+      "rules": [
+        {
+          "series": "GOC10Y",
+          "kind": "bad_tick",
+          "date": "2026-04-10"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "38_clean",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "largest_moves",
+        "report"
+      ]
+    },
+    {
+      "case": "40_clean",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "23_wrong_unit",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "wrong_unit",
+          "date": "2024-05-24"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GLD",
+          "kind": "wrong_unit",
+          "date": "2024-05-24"
+        }
+      ],
+      "rules": [
+        {
+          "series": "GLD",
+          "kind": "wrong_unit",
+          "date": "2024-05-24"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "39_clean",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "05_missing_days",
+      "planted": [
+        {
+          "series": "GOC10Y",
+          "kind": "missing_days",
+          "date": "2018-10-01"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GOC10Y",
+          "kind": "missing_days",
+          "date": "2018-10-01"
+        }
+      ],
+      "rules": [
+        {
+          "series": "GOC10Y",
+          "kind": "missing_days",
+          "date": "2018-10-01"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "crash_2_2011-07-15",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "report"
+      ]
+    },
+    {
+      "case": "27_wrong_unit",
+      "planted": [
+        {
+          "series": "SPY",
+          "kind": "wrong_unit",
+          "date": "2024-06-18"
+        }
+      ],
+      "agent": [
+        {
+          "series": "SPY",
+          "kind": "wrong_unit",
+          "date": "2024-06-18"
+        }
+      ],
+      "rules": [
+        {
+          "series": "SPY",
+          "kind": "wrong_unit",
+          "date": "2024-06-18"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "28_day_late",
+      "planted": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2019-12-12"
+        }
+      ],
+      "agent": [
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2019-12-11"
+        }
+      ],
+      "rules": [
+        {
+          "series": "RY",
+          "kind": "bad_tick",
+          "date": "2020-02-28"
+        },
+        {
+          "series": "SPY",
+          "kind": "bad_tick",
+          "date": "2020-03-04"
+        },
+        {
+          "series": "GOC10Y",
+          "kind": "wrong_unit",
+          "date": "2020-03-09"
+        },
+        {
+          "series": "USDCAD",
+          "kind": "day_late",
+          "date": "2019-12-12"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "35_clean",
+      "planted": [],
+      "agent": [
+        {
+          "series": "GOC10Y",
+          "kind": "stale_price",
+          "date": "2020-09-21"
+        }
+      ],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "00_missing_days",
+      "planted": [
+        {
+          "series": "SPY",
+          "kind": "missing_days",
+          "date": "2025-05-01"
+        }
+      ],
+      "agent": [
+        {
+          "series": "SPY",
+          "kind": "missing_days",
+          "date": "2025-05-01"
+        }
+      ],
+      "rules": [
+        {
+          "series": "SPY",
+          "kind": "missing_days",
+          "date": "2025-05-01"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "03_missing_days",
+      "planted": [
+        {
+          "series": "GOC10Y",
+          "kind": "missing_days",
+          "date": "2024-01-03"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GOC10Y",
+          "kind": "missing_days",
+          "date": "2024-01-03"
+        }
+      ],
+      "rules": [
+        {
+          "series": "GOC10Y",
+          "kind": "missing_days",
+          "date": "2024-01-03"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "largest_moves",
+        "report"
+      ]
+    },
+    {
+      "case": "crash_3_2020-02-14",
+      "planted": [],
+      "agent": [],
+      "rules": [
+        {
+          "series": "RY",
+          "kind": "bad_tick",
+          "date": "2020-03-12"
+        },
+        {
+          "series": "GOC10Y",
+          "kind": "wrong_unit",
+          "date": "2020-03-09"
+        },
+        {
+          "series": "GOC10Y",
+          "kind": "wrong_unit",
+          "date": "2020-03-13"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "report"
+      ]
+    },
+    {
+      "case": "crash_1_2010-04-20",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "37_clean",
+      "planted": [],
+      "agent": [],
+      "rules": [],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "07_stale_price",
+      "planted": [
+        {
+          "series": "DBC",
+          "kind": "stale_price",
+          "date": "2018-04-12"
+        }
+      ],
+      "agent": [
+        {
+          "series": "DBC",
+          "kind": "stale_price",
+          "date": "2018-04-11"
+        }
+      ],
+      "rules": [
+        {
+          "series": "DBC",
+          "kind": "stale_price",
+          "date": "2018-04-12"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "largest_moves",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    },
+    {
+      "case": "08_stale_price",
+      "planted": [
+        {
+          "series": "GLD",
+          "kind": "stale_price",
+          "date": "2023-06-27"
+        }
+      ],
+      "agent": [
+        {
+          "series": "GLD",
+          "kind": "stale_price",
+          "date": "2023-06-26"
+        }
+      ],
+      "rules": [
+        {
+          "series": "GLD",
+          "kind": "stale_price",
+          "date": "2023-06-27"
+        }
+      ],
+      "tool_calls": [
+        "overview",
+        "flat_and_missing",
+        "second_source",
+        "jumps_that_came_back",
+        "values_around",
+        "values_around",
+        "report"
+      ]
+    }
+  ]
+}

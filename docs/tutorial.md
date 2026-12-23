@@ -41,5 +41,12 @@ Canada. It builds both books, scores each model on every day it can, and writes
 `reports/metrics.json` and the charts in `reports/figures/`. It takes a few minutes,
 mostly to fit the [GARCH](glossary.md#garch) model. The README tables are built from that file.
 
+Then run the seven-asset book and build the workbook and the slides from it:
+
+```bash
+make multi
+make pack
+```
+
 `make report` runs `make eval` and then `make robustness`, the simulations and sensitivity
 checks in [robustness.md](robustness.md). That takes about half an hour.

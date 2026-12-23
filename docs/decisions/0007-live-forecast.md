@@ -4,14 +4,14 @@ Date: 2026-12-22. Status: accepted.
 
 ## Context
 
-A backtest is run after the fact. Even an honest one was built by someone who had seen the
+A [backtest](../glossary.md#backtest) is run after the fact. Even an honest one was built by someone who had seen the
 history. A forecast that is public before the market opens cannot be adjusted later.
 
 ## Decision
 
 A scheduled job runs each weekday at 11:17 UTC, before Toronto opens. It adds one line to
-`reports/live/forecasts.csv` with the next trading day's 99% [value at risk
-(VaR)](../glossary.md#value-at-risk-var) for the seven-asset book. Then it scores the
+`reports/live/forecasts.csv` with the next trading day's 99%
+[value at risk (VaR)](../glossary.md#value-at-risk-var) for the seven-asset book. Then it scores the
 line before it.
 
 - The program refuses to add a line while the market is open.
@@ -19,6 +19,9 @@ line before it.
 - No verdict is given before 250 scored days, the length of the Basel check.
 - Currencies come from the Bank of Canada, which posts them the same afternoon. The
   Federal Reserve's come out weekly, too late for a daily forecast.
+
+- Each run rebuilds the returns from the newest data before it scores. The Bank of Canada
+  can post a yield a day late, so a return can move a little after its first score.
 
 ## Consequences
 
