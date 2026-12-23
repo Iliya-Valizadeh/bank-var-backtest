@@ -67,6 +67,23 @@ red-zone windows and [ES](docs/glossary.md#expected-shortfall-es) ratio. Each va
 | Simulated 10-day limit: periods and expected | 411, 4.1 | `reports/multi_asset.json#simulated_10_day` | `make multi` |
 | Agent practice cases | 20 | `reports/agent_tune.json#agent.cases` | `python -m bank_var.data_agent --split tune` |
 | Agent test cases | 48 | `reports/agent_test.json#agent.cases` | `make agent` |
+| Options book: days scored | 4,604 | `reports/options_book.json#scored_days` | `make options` |
+| Options book: range the Kupiec test accepts | 34 to 59 | `reports/options_book.json#kupiec_no_reject_range` | `make options` |
+| Options book: bad days expected | 46.0 | `reports/options_book.json#models.full.expected` | `make options` |
+| Options book, [delta](docs/glossary.md#delta) only: bad days, Kupiec p, bunching p, most in 250 days, red-zone days | 167, 0.0000, 0.0000, 28, 1,700 | `reports/options_book.json#models.delta` | `make options` |
+| Options book, delta-gamma-vega | 64, 0.0120, 0.0730, 11, 63 | `reports/options_book.json#models.delta_gamma_vega` | `make options` |
+| Options book, [full pricing](docs/glossary.md#full-pricing) | 44, 0.7608, 0.0084, 9, 0 | `reports/options_book.json#models.full` | `make options` |
+| Options book, full pricing scaled | 44, 0.7608, 0.0084, 7, 0 | `reports/options_book.json#models.full_scaled` | `make options` |
+| Options book, delta only: shortfall test p | 0.0005 | `reports/options_book.json#models.delta.es_test.p` | `make options` |
+| Options book, delta-gamma-vega: shortfall test p | 0.0635 | `reports/options_book.json#models.delta_gamma_vega.es_test.p` | `make options` |
+| Options book, full pricing: shortfall test p | 0.8381 | `reports/options_book.json#models.full.es_test.p` | `make options` |
+| Options book, full pricing scaled: shortfall test p | 0.9000 | `reports/options_book.json#models.full_scaled.es_test.p` | `make options` |
+| Options book, bad days shared by the two full pricing models | 23 | `reports/options_book_daily.csv` | `make options` |
+| Options book, loss on the worst day, 2020-03-16, in Canadian dollars | 548,774 | `reports/options_book.json#worst_day.result` | `make options` |
+| Options book, limits on the worst day: delta, scaled | 36,065 and 803,662 | `reports/options_book.json#worst_day.var` | `make options` |
+| Options book, worst day by cause: gamma, vega | 222,813 and 371,737 | `reports/options_book.json#worst_day.by_cause` | `make options` |
+| Attribution test, delta: green, amber and red blocks of 18 | 11, 4, 3 | `reports/options_book.json#attribution.delta` | `make options` |
+| Attribution test, delta-gamma-vega: green blocks of 18 | 18 | `reports/options_book.json#attribution.delta_gamma_vega` | `make options` |
 | Agent: errors found, planted, false alarms | 27, 35, 1 | `reports/agent_test.json#agent` | `make agent` |
 | Agent: clean tables left alone, clean tables | 12, 13 | `reports/agent_test.json#agent` | `make agent` |
 | Fixed rules: errors found, planted, false alarms | 33, 35, 17 | `reports/agent_test.json#rules` | `make agent` |

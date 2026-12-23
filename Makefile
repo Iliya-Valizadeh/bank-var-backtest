@@ -5,7 +5,7 @@ PKG := bank_var
 RUN := uv run
 DOCS := README.md CLAIMS.md CHANGELOG.md $(wildcard MODEL_CARD.md DATASHEET.md) docs
 
-.PHONY: setup lint test eval robustness multi pack agent live verify report demo check-docs all
+.PHONY: setup lint test eval robustness multi options pack agent live verify report demo check-docs all
 
 setup:
 	uv sync
@@ -29,6 +29,10 @@ robustness:
 multi:
 	$(RUN) python -m $(PKG).multi_asset
 
+# A sold option, a swap and a currency forward under four risk models.
+options:
+	$(RUN) python -m $(PKG).options_book
+
 pack:
 	$(RUN) python -m $(PKG).risk_pack
 
@@ -44,7 +48,7 @@ live:
 verify:
 	$(RUN) python -m $(PKG).verify
 
-report: eval robustness multi pack
+report: eval robustness multi options pack
 
 demo:
 	$(RUN) python -m $(PKG).demo

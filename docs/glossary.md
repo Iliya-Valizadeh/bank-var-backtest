@@ -81,3 +81,33 @@ measured from past returns catches up only later.
 ## Basis point
 
 One hundredth of a percent, so 5 basis points is 0.05%. <!-- not-a-claim -->
+
+## Put option
+
+A contract that gives its buyer the right to sell something at a set price later. The one who
+sold it must pay if the price falls far enough.
+
+## Delta
+
+How much a position gains or loses when the price under it moves by 1. A delta hedge adds
+an opposite position so small moves cancel out.
+
+## Gamma and vega
+
+Gamma is how fast [delta](#delta) changes as the price moves, so it matters on big days.
+Vega is how much a [put option](#put-option) gains when the market expects bigger swings.
+
+## Interest rate swap
+
+A deal to swap a fixed interest rate for one that changes. The side that receives the
+fixed rate gains when rates fall.
+
+## Full pricing
+
+Also called full revaluation. Working out a position's value again from scratch under each market move, instead of
+estimating it from a few sensitivities.
+
+## Profit and loss attribution
+
+A Basel test that asks if the risk model explains the desk's daily results. It compares
+the two sets of results with a rank correlation and the largest gap between their curves.

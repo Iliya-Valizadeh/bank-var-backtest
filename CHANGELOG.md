@@ -8,6 +8,10 @@ git tag.
 
 ### Added
 
+- A book with a sold [put option](docs/glossary.md#put-option), an [interest rate swap](docs/glossary.md#interest-rate-swap) and a
+  US dollar forward, under four risk models, with a formal test of [expected shortfall](docs/glossary.md#expected-shortfall-es) and
+  the Basel attribution test. The design was committed before the first run
+  ([ADR 0008](docs/decisions/0008-options-and-swaps-book.md)).
 - A live forecast: each weekday before the market opens, a GitHub job publishes the next
   loss limit for the seven-asset book and scores the last one ([ADR 0007](docs/decisions/0007-live-forecast.md)).
 - A third book of seven assets in Canadian dollars, scored from 2008 on, with ten

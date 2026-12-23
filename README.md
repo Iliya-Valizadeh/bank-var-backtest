@@ -6,24 +6,25 @@ Newest forecast and the score so far: [reports/live](reports/live/README.md). It
 
 ![Each day's return against the limit published before it](reports/live/live.png)
 
-The same model was tested on 4,613 past days, with the 2008 crisis and the Covid crash
-in them. Here is what came out:
+Two books were tested on every trading day since early 2008, with the crisis and the
+Covid crash in them. Here is what came out:
 
-- No model gets the count right. The best one, a [GARCH](docs/glossary.md#garch)
-  filtered model, was beaten on 61 days when 46.1 were expected. It is also the only one
-  whose bad days did not bunch, and it never reached the Basel red zone.
-- A bad price almost hid that. Yahoo's US dollar price is filed a day late. On it, the
-  model passes with 56 bad days. I checked it against the Bank of Canada, moved to the
-  Federal Reserve's rates, and the pass was gone.
-- A repeat of the 2020 crash would cost the book 15.81% of its value. Bank stocks are 35%
-  of the money and 57.83% of the risk.
+- A sold option can hide its risk. I built a book with an S&P 500 option, an interest
+  rate swap and a currency forward. [Delta](docs/glossary.md#delta) [VaR](docs/glossary.md#value-at-risk-var) had 167
+  [exceptions](docs/glossary.md#exception) when 46 were expected. [Full revaluation](docs/glossary.md#full-pricing) had 44 and
+  passes the Kupiec and [expected shortfall](docs/glossary.md#expected-shortfall-es) tests.
+- A bad price can hide a failure. Yahoo's US dollar price is filed a day late. On it, the
+  best model for the seven assets passes with 56 exceptions. I checked it against the Bank of
+  Canada, moved to the Federal Reserve's rates, and it had 61. The test allows 59.
+- A crisis costs more than the weights suggest. A repeat of 2020 would cost the seven-asset
+  book 15.81% of its value. Bank stocks are 35% of the money and 57.83% of the risk.
 
 ## In plain words
 
 A bank must say how much it could lose tomorrow on a bad day. That number is called
 [value at risk (VaR)](docs/glossary.md#value-at-risk-var). This repo works it out four
-ways for a made-up book of bank stocks, US stocks, a Canada bond, US dollars, euros, gold
-and commodities. Then it counts how often the real loss was worse. A good model is beaten
+ways for two sample books: one of stocks, a bond, currencies, gold and commodities, and one
+with an option, a swap and a currency forward. Then it counts how often the real loss was worse. A good model is beaten
 about once in a hundred days, and those days should not come in a row.
 
 ## Try it
@@ -38,23 +39,56 @@ make report   # fetches everything and rebuilds every number (slow)
 
 ## Result
 
+| | Options and swaps book | Seven-asset book |
+|---|---|---|
+| Positions | Sold S&P 500 put with a delta hedge, five-year receive-fixed swap, bought US dollar forward | 35% bank stocks, 15% US stocks, 25% bond, 10% US dollars, 5% each in euros, gold and commodities |
+| VaR and [ES](docs/glossary.md#expected-shortfall-es) | 99% one-day VaR and 97.5% ES | The same |
+| Main model | Full revaluation of 500 past moves, scaled by EWMA volatility (decay 0.94) | [GARCH](docs/glossary.md#garch)(1,1) with a constant mean and normal errors on the book's return, refitted every 21 days, then 500 filtered past shocks | <!-- not-a-claim -->
+| Pricing | Black-Scholes for the put, a bootstrapped Canada curve for the swap, interest parity for the forward | A new 10-year par bond each day, priced from its yield. Funds and stocks at adjusted closes |
+| ES test | Acerbi and Szekely's second test, 2,000 simulations | Real loss over forecast ES | <!-- not-a-claim -->
+
+### Options and swaps
+
+Each evening the book sells a one-month S&P 500 put on US$10 million of index and
+[delta](docs/glossary.md#delta) hedges it. It also receives fixed on a C$10 million five-year
+[interest rate swap](docs/glossary.md#interest-rate-swap) and buys US$2 million forward. The
+design was [committed](docs/decisions/0008-options-and-swaps-book.md) before the first run.
+
+![Daily result of the options book against two 99% limits](reports/figures/options_book.png)
+
+| Model | Exceptions (46 expected) | Kupiec p | Christoffersen p | ES test p | Red-zone days |
+|---|---|---|---|---|---|
+| Delta ([baseline](docs/glossary.md#baseline)) | 167 | 0.0000 | 0.0000 | 0.0005 | 1,700 |
+| Delta plus [gamma and vega](docs/glossary.md#gamma-and-vega) | 64 | 0.0120 | 0.0730 | 0.0635 | 63 |
+| Full revaluation, 500-day historical | 44 | 0.7608 | 0.0084 | 0.8381 | 0 |
+| Full revaluation, scaled to current volatility (main model) | 44 | 0.7608 | 0.0084 | 0.9000 | 0 |
+
+- On 2020-03-16 the book lost C$548,774. Delta VaR that day was C$36,065, and the main
+  model's was C$803,662. Most of the loss came from volatility (C$371,737) and
+  gamma (C$222,813), which delta cannot see.
+- The Basel [attribution test](docs/glossary.md#profit-and-loss-attribution) agrees. Delta alone
+  is green in 11 of 18 blocks of 250 days. With gamma and vega it is green in all 18.
+- Full revaluation gets the count right but not the timing. Its exceptions still cluster, so
+  in a sudden sell-off it is a day late.
+- The last two rows have the same count by chance. They share only 23 of those days.
+
+### Seven assets
+
 Seven assets, all in Canadian dollars, scored from 2008-02-20 to 2026-12-18. Each day's
 99% limit uses only the days before it.
 
-| Model | Bad days | Kupiec p | Bunching p | Most in 250 days | Red-zone days | Tail ratio |
+| Model | Exceptions | Kupiec p | Christoffersen p | Most in 250 days | Red-zone days | ES ratio |
 |---|---|---|---|---|---|---|
 | Historical, 250 days | 78 | 0.0000 | 0.0000 | 13 | 430 | 1.09 |
 | Historical, 500 days | 72 | 0.0004 | 0.0000 | 19 | 440 | 1.07 |
-| Normal, 250 days ([baseline](docs/glossary.md#baseline)) | 104 | 0.0000 | 0.0000 | 15 | 697 | 1.22 |
-| GARCH filtered, 500 days | 61 | 0.036 | 0.2555 | 8 | 0 | 1.04 |
+| Normal, 250 days (baseline) | 104 | 0.0000 | 0.0000 | 15 | 697 | 1.22 |
+| [GARCH](docs/glossary.md#garch) filtered, 500 days | 61 | 0.036 | 0.2555 | 8 | 0 | 1.04 |
 
-- "Bad days" are [exceptions](docs/glossary.md#exception), days when the loss beat the
-  limit. The [Kupiec test](docs/glossary.md#kupiec-test) accepts 34 to 59 of them.
-- "Bunching p" is the [Christoffersen test](docs/glossary.md#christoffersen-test). A small
-  value means bad days come in clusters.
+- The [Kupiec test](docs/glossary.md#kupiec-test) checks the number of exceptions and accepts 34 to 59.
+  The [Christoffersen test](docs/glossary.md#christoffersen-test) checks that they do not cluster.
 - "Red-zone days" sat in the red [traffic light zone](docs/glossary.md#traffic-light-zones),
   where Basel adds the most capital.
-- "Tail ratio" compares the real loss on the worst days with the forecast
+- "ES ratio" compares the real loss on the worst days with the forecast
   [expected shortfall (ES)](docs/glossary.md#expected-shortfall-es). Above 1 means the
   forecast was too small.
 
@@ -73,26 +107,9 @@ formulas and four PowerPoint slides, both built by `make pack`.
 
 ### An AI agent that checks the prices
 
-The late dollar price made me ask who checks the data. So I built an agent that does. It is
-a small Gemini model with six read-only tools. It picks what to look at, writes down what
-it saw for each kind of error, and then files a report.
-
-I planted errors in real price tables and scored it once on 48 cases it had never seen,
-next to fixed rules on the same tables:
-
-| | Errors found | False alarms | Clean tables left alone |
-|---|---|---|---|
-| AI agent | 27 of 35 | 1 | 12 of 13 |
-| Fixed rules | 33 of 35 | 17 | 11 of 13 |
-
-The rules catch more, but they also call normal days errors, most of all in March 2020.
-The agent looks at the other series first and leaves those days alone. Its weak spot is a
-single wrong price that comes straight back, where it found 1 of 7. Next I would let the
-rules flag and the agent decide.
-
-On the practice cases two changes took it from 10 to 14 of 15 errors. I made the
-instructions clearer, and I made it write one line of evidence for each check before its
-verdict.
+The late dollar price made me ask who checks the data, so I built an agent that does. On 48
+unseen price tables it found 27 of 35 planted errors with 1 false alarm. Fixed rules found
+33 with 17 false alarms. How it works and where it fails: [docs/data_agent.md](docs/data_agent.md).
 
 ### The first two books
 
@@ -104,7 +121,8 @@ tables are in [docs/first_two_books.md](docs/first_two_books.md).
 
 - Evaluation plan: [docs/eval_plan.md](docs/eval_plan.md). It was written after the
   first run, and it says so.
-- The weights of the seven assets were set before any result was seen. The agent was set
+- The weights of the seven assets and the whole options book were set before any result was
+  seen. The agent was set
   up on 20 practice cases, committed, and only then scored on the 48 others.
 - Decision records: [docs/decisions/](docs/decisions/).
 - Bloomberg terminal checks, done only on the terminal: [docs/bloomberg_checks.md](docs/bloomberg_checks.md).
@@ -128,9 +146,9 @@ tables are in [docs/first_two_books.md](docs/first_two_books.md).
 flowchart LR
     A[Stock and fund prices] --> C[Daily returns in Canadian dollars]
     B[Central bank yields and currencies] --> C
-    C --> D[Three books]
+    C --> D[Four books]
     D --> E[VaR and ES from the days before]
-    E --> F[Bad days and tests]
+    E --> F[Exceptions and tests]
     D --> S[Stress scenarios]
     F --> G[Reports, Excel and slides]
     S --> G
@@ -141,16 +159,18 @@ flowchart LR
    bad rows.
 2. `bonds.py` prices a 10-year bond from the yield each day to get its return.
 3. `var_models.py` makes each day's VaR and ES from the 250 or 500 days before it.
-4. `backtest.py` marks exceptions and runs the Kupiec and Christoffersen tests.
-5. `multi_asset.py` and `evaluate.py` write the numbers and the charts. Raw data is never
+4. `pricing.py` prices the option, the swap and the forward. `options_book.py` tests that book.
+5. `backtest.py` marks exceptions and runs the Kupiec and Christoffersen tests.
+6. `multi_asset.py` and `evaluate.py` write the numbers and the charts. Raw data is never
    committed.
-6. `live.py` runs each weekday morning on GitHub and adds one line to the public record.
+7. `live.py` runs each weekday morning on GitHub and adds one line to the public record.
 
 ## What's weak
 
-1. The pass or fail calls sit close to the line. A few bad days more or less flip a
+1. The pass or fail calls sit close to the line. A few exceptions more or less flip a
    verdict, as the late dollar price showed.
-2. The weights, the risk limits and the scenarios are mine. No bank uses this exact book.
+2. The books, the risk limits and the scenarios are mine. The option uses one volatility for
+   all strikes, so a real crash would cost it more.
 3. The live record is young. It needs 250 scored days before it says anything about the
    model.
 4. The agent was tested on planted errors, one per table. Real errors can be messier. It

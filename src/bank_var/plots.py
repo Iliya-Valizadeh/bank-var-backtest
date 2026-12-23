@@ -290,3 +290,31 @@ def live(book: pd.Series, settled: list[dict[str, Any]], path: Path) -> None:
     ax.set_title("Return each day against the limit published before it", loc="left", fontsize=11)
     ax.legend(frameon=False, fontsize=8, loc="upper left", ncols=3)
     _save(fig, path)
+
+
+def options_book(table: pd.DataFrame, path: Path) -> None:
+    """Daily result of the options book with the simplest and the main model's limits."""
+    fig, ax = plt.subplots(figsize=(9, 4.4))
+    _style(ax)
+    result = table["result"] / 1000
+    ax.bar(table.index, result, color=PNL, width=2.0, label="Result of the day")
+    for name, colour, label in (
+        ("delta", "#f47230", "99% limit, delta only"),
+        ("full_scaled", "#257de0", "99% limit, full pricing scaled to today's volatility"),
+    ):
+        ax.plot(table.index, -table[f"{name}_var"] / 1000, color=colour, lw=1.2, label=label)
+    missed = table["result"] < -table["delta_var"]
+    ax.scatter(
+        table.index[missed], result[missed], s=9, color=CRITICAL, zorder=3,
+        label="Worse than the delta limit",
+    )  # fmt: skip
+    ax.axhline(0, color=AXIS, linewidth=1)
+    ax.set_ylabel("Thousand Canadian dollars", fontsize=8, color=INK_2)
+    ax.set_title(
+        "A sold option hides from a model that only sees small moves",
+        loc="left", fontsize=11, color=INK,
+    )  # fmt: skip
+    ax.legend(
+        frameon=False, fontsize=7.5, loc="upper center", ncols=4, bbox_to_anchor=(0.47, -0.08)
+    )
+    _save(fig, path)

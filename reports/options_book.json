@@ -1,0 +1,195 @@
+{
+  "data": {
+    "source": "Yahoo Finance, Bank of Canada and Federal Reserve, fetched at run time",
+    "sha256": {
+      "options_BD.CDN.2YR.DQ.YLD.csv": "fa4749e752c1a18b1d826b1de8f4ec412a699d8b1211cf5631d4c866379b6b25",
+      "options_BD.CDN.3YR.DQ.YLD.csv": "d6976ba3b6534e3768fb9f226c6699905dad83890c874a0528de02ce37576d78",
+      "options_BD.CDN.5YR.DQ.YLD.csv": "2545737a000d0569eccc14ad825378e9bcc28c568a3468eea3ba91c29ae2d676",
+      "options_DEXCAUS.csv": "bc01946fcb07c4a467d2f5ca6c6669dee7254ea2d0839465b92723174310a2bd",
+      "options_DGS3MO.csv": "ad8b886ce093ccbef0f8ad6245a0f31cf4d70dfe4d4f653cb49def876eaf81ea",
+      "options_index.csv": "d4e40f3fa846f3d632fb565d418436ab859962d839c0f46a26da8eda026224f0",
+      "options_TB.CDN.90D.MID.csv": "2f94c2af140b80f3227af37cb843da6f96ab1e9e7ab18ddd3d945b9a17c147e3",
+      "options_VIXCLS.csv": "4c7eaac64365e502387023cd91faf30646a26cf03c858388fe1070768f2ec34a"
+    },
+    "days_with_every_market": 5105
+  },
+  "book": {
+    "sold_put_on_index_usd": 10000000,
+    "swap_cad": 10000000,
+    "forward_usd": 2000000
+  },
+  "first_scored_date": "2008-02-21",
+  "last_scored_date": "2026-12-18",
+  "scored_days": 4604,
+  "kupiec_no_reject_range": [
+    34,
+    59
+  ],
+  "models": {
+    "delta": {
+      "exceptions": 167,
+      "expected": 46.0,
+      "exception_rate_pct": 3.63,
+      "kupiec_lr": 191.67,
+      "kupiec_p": 0.0,
+      "christoffersen_ind_p": 0.0,
+      "christoffersen_cc_p": 0.0,
+      "back_to_back_exceptions": 18,
+      "zone_days": {
+        "green": 1769,
+        "amber": 886,
+        "red": 1700
+      },
+      "max_250d_exceptions": 28,
+      "max_250d_window_end": "2021-03-03",
+      "latest_250d_exceptions": 14,
+      "latest_zone": "red",
+      "nonoverlapping_250d": {
+        "blocks": 18,
+        "green": 7,
+        "amber": 3,
+        "red": 8,
+        "worst": 24
+      },
+      "median_var": 60412,
+      "es_test": {
+        "statistic": -2.113,
+        "p": 0.0005
+      }
+    },
+    "delta_gamma_vega": {
+      "exceptions": 64,
+      "expected": 46.0,
+      "exception_rate_pct": 1.39,
+      "kupiec_lr": 6.31,
+      "kupiec_p": 0.012,
+      "christoffersen_ind_p": 0.073,
+      "christoffersen_cc_p": 0.0085,
+      "back_to_back_exceptions": 3,
+      "zone_days": {
+        "green": 2879,
+        "amber": 1413,
+        "red": 63
+      },
+      "max_250d_exceptions": 11,
+      "max_250d_window_end": "2009-02-25",
+      "latest_250d_exceptions": 3,
+      "latest_zone": "green",
+      "nonoverlapping_250d": {
+        "blocks": 18,
+        "green": 11,
+        "amber": 6,
+        "red": 1,
+        "worst": 11
+      },
+      "median_var": 82612,
+      "es_test": {
+        "statistic": -0.191,
+        "p": 0.0635
+      }
+    },
+    "full": {
+      "exceptions": 44,
+      "expected": 46.0,
+      "exception_rate_pct": 0.96,
+      "kupiec_lr": 0.09,
+      "kupiec_p": 0.7608,
+      "christoffersen_ind_p": 0.0084,
+      "christoffersen_cc_p": 0.0297,
+      "back_to_back_exceptions": 3,
+      "zone_days": {
+        "green": 3568,
+        "amber": 787,
+        "red": 0
+      },
+      "max_250d_exceptions": 9,
+      "max_250d_window_end": "2009-02-25",
+      "latest_250d_exceptions": 2,
+      "latest_zone": "green",
+      "nonoverlapping_250d": {
+        "blocks": 18,
+        "green": 14,
+        "amber": 4,
+        "red": 0,
+        "worst": 9
+      },
+      "median_var": 88402,
+      "es_test": {
+        "statistic": 0.06,
+        "p": 0.8381
+      }
+    },
+    "full_scaled": {
+      "exceptions": 44,
+      "expected": 46.0,
+      "exception_rate_pct": 0.96,
+      "kupiec_lr": 0.09,
+      "kupiec_p": 0.7608,
+      "christoffersen_ind_p": 0.0084,
+      "christoffersen_cc_p": 0.0297,
+      "back_to_back_exceptions": 3,
+      "zone_days": {
+        "green": 3563,
+        "amber": 792,
+        "red": 0
+      },
+      "max_250d_exceptions": 7,
+      "max_250d_window_end": "2018-02-05",
+      "latest_250d_exceptions": 4,
+      "latest_zone": "green",
+      "nonoverlapping_250d": {
+        "blocks": 18,
+        "green": 13,
+        "amber": 5,
+        "red": 0,
+        "worst": 7
+      },
+      "median_var": 85824,
+      "es_test": {
+        "statistic": 0.093,
+        "p": 0.9
+      }
+    }
+  },
+  "attribution": {
+    "delta": {
+      "blocks": 18,
+      "green": 11,
+      "amber": 4,
+      "red": 3,
+      "median_rank_correlation": 0.822,
+      "median_distance": 0.08
+    },
+    "delta_gamma_vega": {
+      "blocks": 18,
+      "green": 18,
+      "amber": 0,
+      "red": 0,
+      "median_rank_correlation": 0.993,
+      "median_distance": 0.042
+    }
+  },
+  "worst_day": {
+    "date": "2020-03-16",
+    "result": -548774,
+    "by_product": {
+      "option": -1140010,
+      "hedge": 587124,
+      "swap": 8992,
+      "forward": -4880
+    },
+    "by_cause": {
+      "rates_and_dollar": 3822,
+      "time": 21010,
+      "gamma": -222813,
+      "vega": -371737,
+      "left_over": 20944
+    },
+    "var": {
+      "delta": 36065,
+      "delta_gamma_vega": 231402,
+      "full": 229838,
+      "full_scaled": 803662
+    }
+  }
+}
