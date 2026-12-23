@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 from conftest import fake_prices
 
-from bank_var import live, markets, prices
+from bank_var import gaps, live, markets, prices
 from bank_var.multi_asset import WEIGHTS
 
 EVENING = datetime(2026, 12, 22, 18, 45, tzinfo=live.TORONTO)
@@ -95,6 +95,30 @@ def test_live_book_carries_a_late_rate_and_stops_on_a_real_gap() -> None:
     assert book.iloc[-1] == pytest.approx(want)
     with pytest.raises(ValueError, match="gap"):
         live.build_book(stocks, funds, rates | {"usd": rates["usd"].iloc[:20]})
+
+
+@pytest.mark.parametrize("market", ["Toronto", "New York"])
+def test_a_day_the_price_source_lost_stops_the_forecast(market: str) -> None:
+    """On December 23, 2026 Yahoo had no prices for the 22nd, so one return covered two days."""
+    stocks = fake_prices(days=40)
+    funds = fake_prices(days=40, tickers=tuple(markets.US_FUNDS.values()))
+    days = pd.DatetimeIndex(sorted(stocks["date"].unique()))
+    rates = {k: pd.Series(1.3, index=days) for k in ("usd", "eur", "yield")}
+    lost = next(day for day in days[-5:] if day in gaps.new_york_days(days[0], days[-1]))
+    if market == "Toronto":
+        stocks = stocks[stocks["date"] != lost]
+    else:
+        funds = funds[funds["date"] != lost]
+    with pytest.raises(ValueError, match=f"no {market} price for {lost.date()}"):
+        live.build_book(stocks, funds, rates)
+
+
+def test_new_york_holidays_are_not_missing_days() -> None:
+    days = gaps.new_york_days(pd.Timestamp("2024-12-20"), pd.Timestamp("2026-12-31"))
+    closed = ["2024-12-25", "2025-01-09", "2025-04-18", "2025-06-19", "2026-07-03", "2026-11-26"]
+    assert not days.isin(pd.DatetimeIndex(closed)).any()
+    # 250 trading days in 2025 and 251 in 2026.
+    assert days.year.value_counts().loc[[2025, 2026]].tolist() == [250, 251]
 
 
 def test_the_forecast_matches_the_backtest_model() -> None:
