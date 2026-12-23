@@ -90,8 +90,9 @@ The agent looks at the other series first and leaves those days alone. Its weak 
 single wrong price that comes straight back, where it found 1 of 7. Next I would let the
 rules flag and the agent decide.
 
-What helped most was making the agent write one line of evidence for each check before
-its verdict. On the practice cases that took it from 13 to 14 of 15.
+On the practice cases two changes took it from 10 to 14 of 15 errors. I made the
+instructions clearer, and I made it write one line of evidence for each check before its
+verdict.
 
 ### The first two books
 
