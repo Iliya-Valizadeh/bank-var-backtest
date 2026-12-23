@@ -283,12 +283,20 @@ def live(book: pd.Series, settled: list[dict[str, Any]], path: Path) -> None:
         if chosen:
             xs, ys = [x for x, _ in chosen], [y for _, y in chosen]
             ax.scatter(xs, ys, marker="_", s=90, lw=2.5, color=colour, label=name)
+    rival = [
+        (labels.index(r["day"] or "next"), -float(r["challenger_var_pct"]))
+        for r in settled
+        if r.get("challenger_var_pct") and (r["day"] or "next") in labels
+    ]
+    if rival:
+        xs, ys = [x for x, _ in rival], [y for _, y in rival]
+        ax.scatter(xs, ys, marker="_", s=90, lw=2.5, color="#f47230", label="Challenger's limit")
     step = max(len(labels) // 8, 1)
     ax.set_xticks(range(0, len(labels), step), labels[::step], fontsize=7)
     ax.axhline(0, color=AXIS, linewidth=1)
     ax.set_ylabel("Change in the book, %", fontsize=8, color=INK_2)
     ax.set_title("Return each day against the limit published before it", loc="left", fontsize=11)
-    ax.legend(frameon=False, fontsize=8, loc="upper left", ncols=3)
+    ax.legend(frameon=False, fontsize=8, loc="upper left", ncols=4)
     _save(fig, path)
 
 

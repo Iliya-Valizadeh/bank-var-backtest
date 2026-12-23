@@ -124,6 +124,27 @@ def settle(rows: list[dict[str, str]], book: pd.Series) -> list[dict[str, Any]]:
     return out
 
 
+def add_challenger(settled: list[dict[str, Any]], lines: list[dict[str, str]]) -> None:
+    """Put the challenger's limit beside the live model's on the days when it has one."""
+    limits = {line["data_through"]: line["var_pct"] for line in lines}
+    for row in settled:
+        limit = limits.get(row["data_through"])
+        row["challenger_var_pct"] = limit
+        known = limit is not None and row["day"] is not None
+        row["challenger_beaten"] = row["return_pct"] < -float(limit or 0) if known else None
+
+
+def head_to_head(settled: list[dict[str, Any]]) -> dict[str, int]:
+    """Days the challenger was published and scored, and limits beaten on those same days."""
+    both = [r for r in settled if r.get("challenger_beaten") is not None]
+    return {
+        "published": sum(r.get("challenger_var_pct") is not None for r in settled),
+        "scored": len(both),
+        "beaten": sum(bool(r["challenger_beaten"]) for r in both),
+        "live_model_beaten": sum(bool(r["beaten"]) for r in both),
+    }
+
+
 def scoreboard(settled: list[dict[str, Any]]) -> dict[str, Any]:
     """Days published and scored, limits beaten, and what a right model would give."""
     done = [r for r in settled if r["day"]]
@@ -135,6 +156,7 @@ def scoreboard(settled: list[dict[str, Any]]) -> dict[str, Any]:
         "simple_beaten": sum(bool(r["simple_beaten"]) for r in done),
         "expected": round(len(done) * (1 - VAR_LEVEL), 2),
         "enough_days_to_judge": len(done) >= backtest.BASEL_DAYS,
+        "challenger": head_to_head(settled),
     }
     if out["enough_days_to_judge"]:
         out["kupiec_p"] = round(backtest.kupiec_pof(beaten, len(done), VAR_LEVEL)[1], 4)
@@ -149,6 +171,8 @@ def page(settled: list[dict[str, Any]], board: dict[str, Any]) -> str:
         if board["enough_days_to_judge"]
         else f"That is too few to judge the model. The Basel check needs {backtest.BASEL_DAYS}."
     )
+    other, limit = board["challenger"], last.get("challenger_var_pct")
+    says = f"Its limit for the same day is {float(limit):.2f}%. " if limit else ""
     lines = [
         "# Live forecast",
         "",
@@ -158,22 +182,33 @@ def page(settled: list[dict[str, Any]], board: dict[str, Any]) -> str:
         f"Forecasts published: {board['published']}. Scored: {board['scored']}. "
         f"Limit beaten: {board['beaten']}. {verdict}",
         "",
+        "The challenger is the model that won the [64-market study](../../docs/study_results.md). "
+        f"{says}Published: {other['published']}. Scored: {other['scored']}. "
+        f"Limit beaten: {other['beaten']}, against {other['live_model_beaten']} for the live "
+        "model on the same days.",
+        "",
         "![Each day's return against the limit published before it](live.png)",
         "",
-        "| Published (UTC) | Data through | 99% limit | Next day | Return | Limit held? |",
-        "|---|---|---|---|---|---|",
+        "| Published (UTC) | Data through | 99% limit | Next day | Return | Limit held? "
+        "| Challenger's limit | Held? |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for row in settled[::-1][:20]:
         held = "waiting" if row["day"] is None else ("no" if row["beaten"] else "yes")
+        limit = row.get("challenger_var_pct")
+        theirs = f"-{float(limit):.2f}%" if limit else "none"
+        beaten = row.get("challenger_beaten")
+        kept = "" if not limit else "waiting" if beaten is None else "no" if beaten else "yes"
         change = "" if row["day"] is None else f"{row['return_pct']:.2f}%"
         lines.append(
             f"| {row['published_at']} | {row['data_through']} | -{float(row['var_pct']):.2f}% "
-            f"| {row['day'] or ''} | {change} | {held} |"
+            f"| {row['day'] or ''} | {change} | {held} | {theirs} | {kept} |"
         )
     lines += [
         "",
-        "Every line is in [forecasts.csv](forecasts.csv). Lines are added, never edited, and",
-        "each one is committed before the Toronto market opens. Not investment advice.",
+        "Every line is in [forecasts.csv](forecasts.csv) and [challenger.csv](challenger.csv).",
+        "Lines are added, never edited, and each one is committed before the Toronto market",
+        "opens. Not investment advice.",
         "",
     ]
     return "\n".join(lines)
@@ -186,6 +221,7 @@ def update(book: pd.Series, now: datetime, folder: Path = FOLDER) -> dict[str, A
     settled = settle(read(path), book)
     if not settled:
         return {"added": False, "published": 0}
+    add_challenger(settled, read(folder / "challenger.csv"))
     board = scoreboard(settled)
     (folder / "score.json").write_text(json.dumps(board, indent=2) + "\n", encoding="utf-8")
     (folder / "README.md").write_text(page(settled, board), encoding="utf-8")
