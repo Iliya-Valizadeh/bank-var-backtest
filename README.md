@@ -1,13 +1,8 @@
 # bank-var-backtest
 
-**Before the market opens each weekday, this repo publishes how much a book of seven assets could lose that day. The next morning it scores itself in public.**
+**Before the market opens each weekday, this repo publishes how much a book of seven assets could lose that day, and scores itself the next morning. Behind it are three trading books tested on every day since early 2008.**
 
-Newest forecast and the score so far: [reports/live](reports/live/README.md). It started on 2026-12-22, so the record is still short.
-
-![Each day's return against the limit published before it](reports/live/live.png)
-
-Three books were tested on every trading day since early 2008, with the crisis and the
-Covid crash in them. Here is what came out:
+The 2008 crisis and the Covid crash are both in those years. Here is what came out:
 
 - A sold option can hide its risk. I built a book with an S&P 500 option, an interest
   rate swap and a currency forward. [Delta](docs/glossary.md#delta) [VaR](docs/glossary.md#value-at-risk-var) had 167
@@ -21,6 +16,13 @@ Covid crash in them. Here is what came out:
   Reserve's 2026 market shock the swap pays back only 23.2% of what the bond loses on credit.
 - A crisis costs more than the weights suggest. A repeat of 2020 would cost the seven-asset
   book 15.81% of its value. Bank stocks are 35% of the money and 57.83% of the risk.
+
+## Live forecast
+
+It started on 2026-12-22, so the record is still short.
+[Newest forecast and the score so far](reports/live/README.md).
+
+![Each day's return against the limit published before it](reports/live/live.png)
 
 ## In plain words
 
