@@ -4,5 +4,11 @@
   "beaten": 0,
   "simple_beaten": 0,
   "expected": 0.0,
-  "enough_days_to_judge": false
+  "enough_days_to_judge": false,
+  "challenger": {
+    "published": 0,
+    "scored": 0,
+    "beaten": 0,
+    "live_model_beaten": 0
+  }
 }
