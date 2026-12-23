@@ -1,12 +1,15 @@
 name: Live forecast
 
-# Every weekday before the Toronto market opens, publish the next loss limit and score the
-# last one. The program refuses to publish while the market is open, so a late run adds
-# nothing. A failed download fails the run, and that day simply has no forecast.
+# Every weekday, publish the next loss limit and score the last one. The first try is in the
+# evening, once the day's prices are out. Two morning tries follow, because Yahoo sometimes
+# has no close for the last day overnight. A day that has a line never gets a second one, and
+# the program refuses to publish for a day that has already started.
 
 on:
   schedule:
+    - cron: "47 22 * * 1-5"
     - cron: "17 11 * * 1-5"
+    - cron: "23 13 * * 1-5"
   workflow_dispatch:
 
 permissions:
