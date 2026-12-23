@@ -219,7 +219,8 @@ flowchart LR
 5. `backtest.py` marks exceptions and runs the Kupiec and Christoffersen tests.
 6. `multi_asset.py` and `evaluate.py` write the numbers and the charts. Raw data is never
    committed.
-7. `live.py` runs each weekday morning on GitHub and adds one line to the public record.
+7. `live.py` runs each weekday on GitHub, before the next market open, and adds one line to
+   the public record.
 
 ## What's weak
 

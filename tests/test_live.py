@@ -35,6 +35,17 @@ def test_nothing_is_published_while_the_market_is_open(tmp_path: Path) -> None:
     assert not (tmp_path / "forecasts.csv").exists()
 
 
+def test_no_line_for_a_day_that_has_already_started(tmp_path: Path) -> None:
+    """The price source can miss the last close overnight. That must not date a line back."""
+    zone = live.TORONTO
+    old = _book().iloc[:-1]  # prices stop on Monday the 21st
+    for late in (EVENING, datetime(2026, 12, 23, 6, 17, tzinfo=zone)):
+        assert live.update(old, late, tmp_path) == {"added": False, "published": 0}
+    assert not (tmp_path / "forecasts.csv").exists()
+    # Before the open on the 22nd the same prices are the newest ones, so the line is fine.
+    assert live.update(old, datetime(2026, 12, 22, 6, 17, tzinfo=zone), tmp_path)["added"]
+
+
 def test_a_published_line_never_changes(tmp_path: Path) -> None:
     book = _book()
     assert live.update(book, EVENING, tmp_path)["added"]
