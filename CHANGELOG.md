@@ -66,6 +66,8 @@ git tag.
 
 ### Fixed
 
+- The live job stops when the price source has lost a trading day. On December 23, 2026 it had
+  not, and one published line is slightly too high ([row 28](docs/whats_weak.md)).
 - The live forecast can no longer add a line for a day that has already started. Yahoo
   sometimes has no close for the last day overnight, and a run at that hour would have dated
   a line back. The job now tries in the evening first and twice more in the morning.

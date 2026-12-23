@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from bank_var import backtest, boc, bonds, plots, prices
+from bank_var import backtest, boc, bonds, gaps, plots, prices
 from bank_var.markets import US_FUNDS
 from bank_var.multi_asset import MAIN_MODEL, weighted
 from bank_var.var_models import VAR_LEVEL, all_models
@@ -55,9 +55,15 @@ def build_book(stocks: pd.DataFrame, funds: pd.DataFrame, rates: dict[str, pd.Se
     """Daily return of the seven-asset book on days when stocks and funds both traded.
 
     A currency rate or yield that is not posted yet is carried forward for up to 5 days.
+    A trading day with no prices stops the run, because the next return would cover two days.
     """
     banks = prices.wide(stocks, "adj_close").dropna()
     fund = prices.wide(funds, "adj_close").dropna()
+    # The Bank of Canada posts a rate on every Toronto trading day but one or two a year.
+    toronto, new_york = pd.DatetimeIndex(banks.index), pd.DatetimeIndex(fund.index)
+    posted = pd.DatetimeIndex(rates["usd"].dropna().index)
+    gaps.stop_on_missing_day("Toronto", toronto, posted)
+    gaps.stop_on_missing_day("New York", new_york, gaps.new_york_days(new_york[0], new_york[-1]))
     days = banks.index.intersection(fund.index)
     filled = {k: v.reindex(v.index.union(days)).ffill(limit=5).loc[days] for k, v in rates.items()}
     levels = pd.DataFrame({name: fund.loc[days, t] * filled["usd"] for name, t in US_FUNDS.items()})
