@@ -110,7 +110,7 @@ US$3 million of default protection on it. I
 | 99% VaR for the next day | 404,567 |
 | 97.5% ES over ten days | 1,232,545 |
 | Loss in the Fed's 2026 severely adverse market shock | 2,415,738 |
-| Capital under OSFI's [standardized approach](docs/glossary.md#standardized-approach) | 2,501,851 |
+| Capital under OSFI's [standardized approach](docs/glossary.md#standardized-approach) (the FRTB rules) | 2,501,851 |
 
 - Before the run I wrote down the order I expected: ten bad days, then the Fed's shock, then
   the capital. It came out that way.
