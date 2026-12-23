@@ -10,9 +10,9 @@ Two books were tested on every trading day since early 2008, with the crisis and
 Covid crash in them. Here is what came out:
 
 - A sold option can hide its risk. I built a book with an S&P 500 option, an interest
-  rate swap and a currency forward. Delta VaR had 167
+  rate swap and a currency forward. [Delta](docs/glossary.md#delta) [VaR](docs/glossary.md#value-at-risk-var) had 167
   [exceptions](docs/glossary.md#exception) when 46 were expected. [Full revaluation](docs/glossary.md#full-pricing) had 44 and
-  passes the Kupiec and expected shortfall tests.
+  passes the Kupiec and [expected shortfall](docs/glossary.md#expected-shortfall-es) tests.
 - A bad price can hide a failure. Yahoo's US dollar price is filed a day late. On it, the
   best model for the seven assets passes with 56 exceptions. I checked it against the Bank of
   Canada, moved to the Federal Reserve's rates, and it had 61. The test allows 59.
@@ -42,8 +42,8 @@ make report   # fetches everything and rebuilds every number (slow)
 | | Options and swaps book | Seven-asset book |
 |---|---|---|
 | Positions | Sold S&P 500 put with a delta hedge, five-year receive-fixed swap, bought US dollar forward | 35% bank stocks, 15% US stocks, 25% bond, 10% US dollars, 5% each in euros, gold and commodities |
-| VaR and ES | 99% one-day VaR and 97.5% ES | The same |
-| Main model | Full revaluation of 500 past moves, scaled by EWMA volatility (decay 0.94) | GARCH(1,1) with a constant mean and normal errors on the book's return, refitted every 21 days, then 500 filtered past shocks | <!-- not-a-claim -->
+| VaR and [ES](docs/glossary.md#expected-shortfall-es) | 99% one-day VaR and 97.5% ES | The same |
+| Main model | Full revaluation of 500 past moves, scaled by EWMA volatility (decay 0.94) | [GARCH](docs/glossary.md#garch)(1,1) with a constant mean and normal errors on the book's return, refitted every 21 days, then 500 filtered past shocks | <!-- not-a-claim -->
 | Pricing | Black-Scholes for the put, a bootstrapped Canada curve for the swap, interest parity for the forward | A new 10-year par bond each day, priced from its yield. Funds and stocks at adjusted closes |
 | ES test | Acerbi and Szekely's second test, 2,000 simulations | Real loss over forecast ES | <!-- not-a-claim -->
 
