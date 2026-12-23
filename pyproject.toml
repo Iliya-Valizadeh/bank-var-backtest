@@ -19,7 +19,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "lightgbm>=4.7.0",
     "mypy>=1.10",
+    "numba>=0.68.1",
     "openpyxl>=3.1.5",
     "pandas-stubs>=3.1.0.261029",
     "pre-commit>=3.7",
@@ -56,6 +58,11 @@ files = ["src", "tests", "terminal"]
 
 [[tool.mypy.overrides]]
 module = ["yfinance", "openpyxl", "openpyxl.*", "scipy", "scipy.*"]
+ignore_missing_imports = true
+
+# The study folder is run as scripts, so its modules are not installed.
+[[tool.mypy.overrides]]
+module = ["classic", "features", "panel", "pooled", "scenario", "score", "stage", "summary"]
 ignore_missing_imports = true
 
 # python-pptx has inline types for only part of its code.

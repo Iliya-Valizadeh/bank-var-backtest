@@ -4,6 +4,9 @@
 
 The 2008 crisis and the Covid crash are both in those years. Here is what came out:
 
+- One model can learn from many markets. I taught it 64 of them and committed the
+  [plan](docs/study_plan.md) before the test. On 2010 to 2026 its 99% line scored 5.1% better than
+  [GARCH](docs/glossary.md#garch) and was crossed on 1.00% of days. [Results](docs/study_results.md).
 - A sold option can hide its risk. I built a book with an S&P 500 option, an interest
   rate swap and a currency forward. [Delta](docs/glossary.md#delta) [VaR](docs/glossary.md#value-at-risk-var) had 167
   [exceptions](docs/glossary.md#exception) when 46 were expected. [Full revaluation](docs/glossary.md#full-pricing) had 44 and
@@ -52,6 +55,22 @@ make report   # fetches everything and rebuilds every number (slow)
 | Main model | Full revaluation of 500 past moves, scaled by EWMA volatility (decay 0.94) | [GARCH](docs/glossary.md#garch)(1,1) with a constant mean and normal errors on the book's return, refitted every 21 days, then 500 filtered past shocks | <!-- not-a-claim -->
 | Pricing | Black-Scholes for the put, a bootstrapped Canada curve for the swap, interest parity for the forward | A new 10-year par bond each day, priced from its yield. Funds and stocks at adjusted closes |
 | ES test | Acerbi and Szekely's second test, 2,000 simulations | Real loss over forecast ES | <!-- not-a-claim -->
+
+### One model taught by 64 markets
+
+Stocks, currencies, bonds and oil teach one model how big tomorrow's move will be. The
+[plan and the code](docs/study_plan.md) were committed before the test years were scored,
+and the test ran once.
+
+| Against | Change in [quantile loss](docs/glossary.md#quantile-loss) | 95% interval |
+|---|---|---|
+| GARCH fitted to each market | 5.1% lower | 2.6% to 8.0% lower |
+| A stronger GARCH that sees the VIX | 2.7% lower | 1.5% to 3.9% lower |
+
+![Loss of each model against GARCH](reports/figures/study.png)
+
+The lead comes from rough years such as 2020 and 2011. In 2022 it was level with GARCH and
+in 2026 so far it is 1.2% worse. [Every model, year and limit](docs/study_results.md).
 
 ### Options and swaps
 
@@ -240,6 +259,7 @@ The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 | `r/` | An R program that recomputes the capital and the coverage tests |
 | `reports/` | Generated results, including metrics.json |
 | `src/` | The package code |
+| `study/` | A test of new models on 64 markets. The plan is in `docs/study_plan.md`, the results in `docs/study_results.md` |
 | `terminal/` | Code and formulas for the Bloomberg terminal test; no data |
 | `tests/` | Unit and data tests |
 | `tools/` | Checks for claims, readability, writing style and links |

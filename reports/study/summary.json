@@ -1,0 +1,245 @@
+{
+ "tests": {
+  "garch1000": {
+   "loss_change_percent": -5.1,
+   "interval": [
+    -8.0,
+    -2.6
+   ],
+   "without_spring_2020": -3.8
+  },
+  "gjrx2000": {
+   "loss_change_percent": -2.7,
+   "interval": [
+    -3.9,
+    -1.5
+   ],
+   "without_spring_2020": -2.3
+  }
+ },
+ "models": {
+  "average": {
+   "loss_vs_garch_percent": -5.2,
+   "breach_percent": 1.03,
+   "breach_975_percent": 2.51,
+   "series_passing": {
+    "kupiec": 61,
+    "christ": 62,
+    "dq": 57
+   }
+  },
+  "challenger": {
+   "loss_vs_garch_percent": -5.1,
+   "breach_percent": 1.0,
+   "breach_975_percent": 2.51,
+   "series_passing": {
+    "kupiec": 60,
+    "christ": 64,
+    "dq": 61
+   }
+  },
+  "gjrx1000": {
+   "loss_vs_garch_percent": -2.5,
+   "breach_percent": 1.23,
+   "breach_975_percent": 2.73,
+   "series_passing": {
+    "kupiec": 49,
+    "christ": 63,
+    "dq": 39
+   }
+  },
+  "gjrx2000": {
+   "loss_vs_garch_percent": -2.5,
+   "breach_percent": 1.18,
+   "breach_975_percent": 2.69,
+   "series_passing": {
+    "kupiec": 56,
+    "christ": 62,
+    "dq": 45
+   }
+  },
+  "gjrx_same_steps": {
+   "loss_vs_garch_percent": -2.5,
+   "breach_percent": 1.02,
+   "breach_975_percent": 2.52,
+   "series_passing": {
+    "kupiec": 57,
+    "christ": 63,
+    "dq": 50
+   }
+  },
+  "gjr1000": {
+   "loss_vs_garch_percent": -1.1,
+   "breach_percent": 1.15,
+   "breach_975_percent": 2.61,
+   "series_passing": {
+    "kupiec": 62,
+    "christ": 61,
+    "dq": 46
+   }
+  },
+  "garch1000": {
+   "loss_vs_garch_percent": 0.0,
+   "breach_percent": 1.14,
+   "breach_975_percent": 2.6,
+   "series_passing": {
+    "kupiec": 63,
+    "christ": 54,
+    "dq": 37
+   }
+  },
+  "betat1000": {
+   "loss_vs_garch_percent": 0.8,
+   "breach_percent": 1.15,
+   "breach_975_percent": 2.64,
+   "series_passing": {
+    "kupiec": 63,
+    "christ": 48,
+    "dq": 26
+   }
+  },
+  "garch500": {
+   "loss_vs_garch_percent": 1.4,
+   "breach_percent": 1.29,
+   "breach_975_percent": 2.8,
+   "series_passing": {
+    "kupiec": 39,
+    "christ": 55,
+    "dq": 16
+   }
+  },
+  "caviar1500": {
+   "loss_vs_garch_percent": 1.8,
+   "breach_percent": 1.22,
+   "breach_975_percent": 2.7,
+   "series_passing": {
+    "kupiec": 50,
+    "christ": 60,
+    "dq": 23
+   }
+  },
+  "ewma": {
+   "loss_vs_garch_percent": 2.5,
+   "breach_percent": 1.12,
+   "breach_975_percent": 2.61,
+   "series_passing": {
+    "kupiec": 64,
+    "christ": 52,
+    "dq": 23
+   }
+  },
+  "hist500": {
+   "loss_vs_garch_percent": 21.4,
+   "breach_percent": 1.28,
+   "breach_975_percent": 2.7,
+   "series_passing": {
+    "kupiec": 39,
+    "christ": 17,
+    "dq": 2
+   }
+  }
+ },
+ "chronos2": {
+  "loss_vs_garch_percent": 4.6,
+  "breach_percent": 1.37
+ },
+ "groups_vs_garch_percent": {
+  "bonds": -0.3,
+  "currencies": -3.4,
+  "oil": -2.0,
+  "stocks": -5.8
+ },
+ "years_vs_rivals_percent": {
+  "2010": {
+   "garch1000": -2.0,
+   "gjrx2000": -2.2
+  },
+  "2011": {
+   "garch1000": -12.9,
+   "gjrx2000": -6.9
+  },
+  "2012": {
+   "garch1000": -3.0,
+   "gjrx2000": 0.0
+  },
+  "2013": {
+   "garch1000": -1.5,
+   "gjrx2000": -1.7
+  },
+  "2014": {
+   "garch1000": -3.5,
+   "gjrx2000": -1.6
+  },
+  "2015": {
+   "garch1000": -6.2,
+   "gjrx2000": -2.3
+  },
+  "2016": {
+   "garch1000": -0.9,
+   "gjrx2000": 0.0
+  },
+  "2017": {
+   "garch1000": -2.4,
+   "gjrx2000": 0.0
+  },
+  "2018": {
+   "garch1000": -6.1,
+   "gjrx2000": -4.0
+  },
+  "2019": {
+   "garch1000": -3.2,
+   "gjrx2000": -1.4
+  },
+  "2020": {
+   "garch1000": -18.1,
+   "gjrx2000": -7.7
+  },
+  "2021": {
+   "garch1000": -4.2,
+   "gjrx2000": -3.9
+  },
+  "2022": {
+   "garch1000": 0.1,
+   "gjrx2000": -0.5
+  },
+  "2023": {
+   "garch1000": -5.0,
+   "gjrx2000": -1.4
+  },
+  "2024": {
+   "garch1000": -3.1,
+   "gjrx2000": -4.6
+  },
+  "2025": {
+   "garch1000": -5.7,
+   "gjrx2000": -1.1
+  },
+  "2026": {
+   "garch1000": 1.2,
+   "gjrx2000": -2.6
+  }
+ },
+ "years": {
+  "all": 17,
+  "better_than_garch": 15,
+  "better_than_second_rival": 14
+ },
+ "books": {
+  "average": {
+   "loss_vs_plain_replay_percent": -19.2,
+   "breach_percent": 1.15
+  },
+  "gjrx": {
+   "loss_vs_plain_replay_percent": -18.2,
+   "breach_percent": 1.13
+  },
+  "garch": {
+   "loss_vs_plain_replay_percent": -16.8,
+   "breach_percent": 1.07
+  },
+  "plain": {
+   "loss_vs_plain_replay_percent": 0.0,
+   "breach_percent": 1.31
+  }
+ }
+}
