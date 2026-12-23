@@ -1,8 +1,8 @@
 # Live forecast
 
-**After 2026-12-22, the book should lose no more than 1.15% on the next trading day, 99 times out of 100.**
+**After 2026-12-23, the book should lose no more than 1.20% on the next trading day, 99 times out of 100.**
 
-Forecasts published: 1. Scored: 0. Limit beaten: 0. That is too few to judge the model. The Basel check needs 250.
+Forecasts published: 2. Scored: 1. Limit beaten: 0. That is too few to judge the model. The Basel check needs 250.
 
 The challenger is the model that won the [64-market study](../../docs/study_results.md). Published: 0. Scored: 0. Limit beaten: 0, against 0 for the live model on the same days.
 
@@ -10,7 +10,8 @@ The challenger is the model that won the [64-market study](../../docs/study_resu
 
 | Published (UTC) | Data through | 99% limit | Next day | Return | Limit held? | Challenger's limit | Held? |
 |---|---|---|---|---|---|---|---|
-| 2026-12-22T23:44:58Z | 2026-12-22 | -1.15% |  |  | waiting | none |  |
+| 2026-12-23T23:16:13Z | 2026-12-23 | -1.20% |  |  | waiting | none |  |
+| 2026-12-22T23:44:58Z | 2026-12-22 | -1.15% | 2026-12-23 | 0.43% | yes | none |  |
 
 Every line is in [forecasts.csv](forecasts.csv) and [challenger.csv](challenger.csv).
 Lines are added, never edited, and each one is committed before the Toronto market
