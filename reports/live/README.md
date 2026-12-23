@@ -2,7 +2,7 @@
 
 **After 2026-12-22, the book should lose no more than 1.15% on the next trading day, 99 times out of 100.**
 
-1 forecasts published, 0 scored, 0 beaten. That is too few to judge the model. The Basel check needs 250.
+Forecasts published: 1. Scored: 0. Limit beaten: 0. That is too few to judge the model. The Basel check needs 250.
 
 ![Each day's return against the limit published before it](live.png)
 
