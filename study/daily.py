@@ -1,13 +1,11 @@
-"""The challenger's limit for the live book, published each weekday next to the live model's.
+"""The study's challenger with inputs that arrive every evening, for the live book.
 
-`daily_train.py` teaches the study's models once a year and saves them in study/daily_model/.
-This script shows them the book's newest days and adds one line to reports/live/challenger.csv.
-A line is written only while the Toronto market is closed and is never changed afterwards.
+`daily_train.py` teaches the models once a year and saves them in study/daily_model/.
+`daily_publish.py` shows them the book's newest days each weekday.
 """
 
 import json
 import pathlib
-from datetime import datetime
 
 import features
 import lightgbm as lgb
@@ -18,11 +16,7 @@ import pooled
 import stage
 from run import SETTINGS, challenger
 
-from bank_var import live, prices
-
 MODEL = pathlib.Path(__file__).parent / "daily_model"
-OUT = live.FOLDER / "challenger.csv"
-MARKET = "SPY"
 # The book is one series, so its 1% line comes from its own past days and not from a group.
 BOOK = SETTINGS | {"class_share": 0.0}
 MEMBERS = ("line", "trees", "net")
@@ -147,30 +141,3 @@ def vix_now():
     """Every VIX close so far. The exchange posts the newest one the same evening."""
     table = pd.read_csv(panel.VIX, storage_options={"User-Agent": "Mozilla/5.0"})
     return pd.Series(table.CLOSE.to_numpy(float), index=pd.to_datetime(table.DATE))
-
-
-def main(now=None):
-    now = now or datetime.now(live.TORONTO)
-    if live.market_is_open(now):
-        print("The market is open, so nothing is published.")
-        return
-    old = past()
-    end = str((pd.Timestamp.now() + pd.Timedelta(days=1)).date())
-    book = live.fetch_book(fetch=lambda tickers, start: prices.fetch_yahoo(tickers, start, end))
-    start = str((old.index[-1] - pd.Timedelta(days=700)).date())
-    spy = prices.wide(prices.fetch_yahoo((MARKET,), start, end), "adj_close")[MARKET]
-    if now.time() < live.CLOSE:  # a half-finished day must never be treated as a closed one
-        today = pd.Timestamp(now.date())
-        book, spy = book[book.index < today], spy[spy.index < today]
-    last, line = forecast(book, 100 * spy.pct_change().dropna(), vix_now())
-    row = {
-        "published_at": pd.Timestamp(now).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "data_through": str(last.date()),
-        "var_pct": f"{-line[0]:.3f}",
-        "es_pct": f"{-line[2]:.3f}",
-    }
-    print({"added": live.add(OUT, row), **row})
-
-
-if __name__ == "__main__":
-    main()
