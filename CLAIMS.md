@@ -51,6 +51,27 @@ red-zone windows and [ES](docs/glossary.md#expected-shortfall-es) ratio. Each va
 | Days with the yield carried forward | 23 | `reports/metrics.json#data.days_yield_carried_forward` | `make report` |
 | Adjustment check tolerance | 5 basis points | `reports/metrics.json#data.adjustment_check_tolerance_bp` | `make report` |
 | Daily move treated as a data error | 25% | `src/bank_var/prices.py` | none (a setting) |
+| Seven assets: days scored | 4,613 | `reports/multi_asset.json#scored_days` | `make multi` |
+| Seven assets: bad days expected | 46.1 | `reports/multi_asset.json#models.fhs500.expected` | `make multi` |
+| Seven assets: count the Kupiec test accepts | 34, 59 | `reports/multi_asset.json#kupiec_no_reject_range` | `make multi` |
+| Seven assets, historical 250: bad days, most in 250 days, red-zone days, ES ratio | 78, 13, 430, 1.09, 0.0000 | `reports/multi_asset.json#models.hs250` | `make multi` |
+| Seven assets, historical 500 | 72, 0.0004, 19, 440, 1.07, 0.0000 | `reports/multi_asset.json#models.hs500` | `make multi` |
+| Seven assets, normal 250 | 104, 0.0000, 15, 697, 1.22 | `reports/multi_asset.json#models.normal250` | `make multi` |
+| Seven assets, GARCH filtered 500 | 61, 0.036, 0.2555, 8, 1.04 | `reports/multi_asset.json#models.fhs500` | `make multi` |
+| Seven assets, GARCH filtered on Yahoo's late dollar price | 56, 0.1523 | `reports/multi_asset.json#data.us_dollar_check.main_model_on_yahoo_usd` | `make multi` |
+| US dollar moves: Federal Reserve against the Bank of Canada | 0.953 | `reports/multi_asset.json#data.us_dollar_check.bank_of_canada_same_day` | `make multi` |
+| US dollar moves: Federal Reserve against Yahoo, same day and pulled back a day | 0.242, 0.747 | `reports/multi_asset.json#data.us_dollar_check` | `make multi` |
+| Loss in a repeat of the 2020 crash | 15.81% | `reports/multi_asset.json#stress.Covid crash, 2020` | `make multi` |
+| Bank stocks: share of money | 35% | `reports/multi_asset.json#weights.bank_stocks` | `make multi` |
+| Bank stocks: share of risk | 57.83% | `reports/multi_asset.json#latest.risk_share_pct.bank_stocks` | `make multi` |
+| Simulated 10-day limit: periods and expected | 411, 4.1 | `reports/multi_asset.json#simulated_10_day` | `make multi` |
+| Agent practice cases | 20 | `reports/agent_tune.json#agent.cases` | `python -m bank_var.data_agent --split tune` |
+| Agent test cases | 48 | `reports/agent_test.json#agent.cases` | `make agent` |
+| Agent: errors found, planted, false alarms | 27, 35, 1 | `reports/agent_test.json#agent` | `make agent` |
+| Agent: clean tables left alone, clean tables | 12, 13 | `reports/agent_test.json#agent` | `make agent` |
+| Fixed rules: errors found, planted, false alarms | 33, 35, 17 | `reports/agent_test.json#rules` | `make agent` |
+| Fixed rules: clean tables left alone, clean tables | 11, 13 | `reports/agent_test.json#rules` | `make agent` |
+| Agent on the practice cases: errors found and planted | 14, 15 | `reports/agent_tune.json#agent` | `python -m bank_var.data_agent --split tune` |
 
 Example row, for the format only:
 `| Test AUC | 0.58 (0.55 to 0.61) | reports/metrics.json#auc | make eval |`

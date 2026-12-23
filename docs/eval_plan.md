@@ -50,6 +50,15 @@ every model, but it is a description, not a pass rule, because the windows overl
   10-year Government of Canada bond. These were in the project plan before any code.
   A model now passes only if both its Kupiec p-value and its Christoffersen conditional
   coverage p-value are 0.05 or more. <!-- not-a-claim -->
+- 2026-12-22: added a seven-asset book, scored from 2008-02-20. The same four models and
+  pass rule apply. The weights were fixed first. The currency source changed after the
+  first run, because Yahoo's dollar price turned out to be a day late
+  ([ADR 0006](decisions/0006-seven-assets-and-currency-source.md)). That change made the
+  result worse.
+- 2026-12-22: added a data agent. Its prompt and the fixed rules were set on 20 practice
+  cases. Both were then scored once on 48 test cases drawn with another seed.
+- 2026-12-22: added a live forecast. It is judged by the same Kupiec test, after 250
+  scored days and not before ([ADR 0007](decisions/0007-live-forecast.md)).
 - 2026-12-02, third change set, before any Bloomberg data was seen: planned a fifth
   model that scales past returns by [implied volatility](glossary.md#implied-volatility),
   for the bank book only. It runs only on a Bloomberg terminal ([terminal/](../terminal/README.md))

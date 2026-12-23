@@ -3,3 +3,5 @@
 *.jpg binary
 *.parquet binary
 Makefile linguist-detectable=false
+*.xlsx binary
+*.pptx binary

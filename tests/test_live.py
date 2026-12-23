@@ -1,0 +1,96 @@
+from __future__ import annotations
+
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+from conftest import fake_prices
+
+from bank_var import live, markets, prices
+from bank_var.multi_asset import WEIGHTS
+
+EVENING = datetime(2026, 12, 22, 18, 45, tzinfo=live.TORONTO)
+
+
+def _book(days: int = 520) -> pd.Series:
+    rng = np.random.default_rng(4)
+    index = pd.bdate_range(end="2026-12-22", periods=days)
+    return pd.Series(rng.normal(0, 0.01, days), index=index, name="multi_asset")
+
+
+def test_market_hours_follow_toronto_time() -> None:
+    zone = live.TORONTO
+    assert not live.market_is_open(datetime(2026, 12, 22, 9, 29, tzinfo=zone))
+    assert live.market_is_open(datetime(2026, 12, 22, 9, 30, tzinfo=zone))
+    assert live.market_is_open(datetime(2026, 12, 22, 16, 29, tzinfo=zone))
+    assert not live.market_is_open(EVENING)
+    assert not live.market_is_open(datetime(2026, 12, 26, 12, 0, tzinfo=zone))  # a Saturday
+
+
+def test_nothing_is_published_while_the_market_is_open(tmp_path: Path) -> None:
+    noon = datetime(2026, 12, 22, 12, 0, tzinfo=live.TORONTO)
+    assert live.update(_book(), noon, tmp_path) == {"added": False, "published": 0}
+    assert not (tmp_path / "forecasts.csv").exists()
+
+
+def test_a_published_line_never_changes(tmp_path: Path) -> None:
+    book = _book()
+    assert live.update(book, EVENING, tmp_path)["added"]
+    first = (tmp_path / "forecasts.csv").read_text(encoding="utf-8")
+    # The data source corrects an old price: the line that is already out stays as it was.
+    fixed = book.copy()
+    fixed.iloc[-3] = -0.2
+    assert not live.update(fixed, EVENING, tmp_path)["added"]
+    assert (tmp_path / "forecasts.csv").read_text(encoding="utf-8") == first
+
+
+def test_the_forecast_is_scored_on_the_next_trading_day_only(tmp_path: Path) -> None:
+    book = _book()
+    live.update(book, EVENING, tmp_path)
+    crash = pd.Series([-0.30], index=[pd.Timestamp("2026-12-23")])
+    longer = pd.concat([book, crash]).rename("multi_asset")
+    noon = datetime(2026, 12, 24, 12, 0, tzinfo=live.TORONTO)
+    board = live.update(longer, noon, tmp_path)
+    assert (board["published"], board["scored"], board["beaten"]) == (1, 1, 1)
+    assert not board["enough_days_to_judge"]
+    text = (tmp_path / "README.md").read_text(encoding="utf-8")
+    assert "| 2026-12-23 | -30.00% | no |" in text
+    assert (tmp_path / "live.png").stat().st_size > 0
+
+
+def test_verdict_waits_for_a_full_basel_year() -> None:
+    row = {"day": "x", "beaten": False, "simple_beaten": False}
+    assert "kupiec_p" not in live.scoreboard([row] * 249)
+    assert "kupiec_p" in live.scoreboard([row] * 250)
+
+
+def test_live_book_carries_a_late_rate_and_stops_on_a_real_gap() -> None:
+    stocks = fake_prices(days=40)
+    funds = fake_prices(days=40, tickers=tuple(markets.US_FUNDS.values()))
+    days = pd.DatetimeIndex(sorted(stocks["date"].unique()))
+    rates = {k: pd.Series(1.3, index=days) for k in ("usd", "eur")}
+    rates["yield"] = pd.Series(3.0, index=days)
+    late = rates | {"yield": rates["yield"].iloc[:-1]}
+    book = live.build_book(stocks, funds, late)
+    assert len(book) == 39
+    assert book.name == "multi_asset"
+    # Flat currencies earn nothing, so the last day is only stocks, funds and a coupon.
+    banks = prices.wide(stocks, "adj_close").pct_change().iloc[-1].mean()
+    fund = prices.wide(funds, "adj_close").pct_change().iloc[-1]
+    want = WEIGHTS["bank_stocks"] * banks + WEIGHTS["bond"] * 0.03 / 365
+    want += sum(WEIGHTS[name] * fund[t] for name, t in markets.US_FUNDS.items())
+    assert book.iloc[-1] == pytest.approx(want)
+    with pytest.raises(ValueError, match="gap"):
+        live.build_book(stocks, funds, rates | {"usd": rates["usd"].iloc[:20]})
+
+
+def test_the_forecast_matches_the_backtest_model() -> None:
+    from bank_var.var_models import all_models
+
+    book = _book()
+    row = live.next_day_forecast(book.iloc[:-1], EVENING)
+    table = all_models(book)["fhs500"]
+    assert row["data_through"] == str(book.index[-2].date())
+    assert float(row["var_pct"]) == pytest.approx(100 * float(table["var"].iloc[-1]), abs=0.001)

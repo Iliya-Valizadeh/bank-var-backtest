@@ -11,13 +11,18 @@ Facts to look up: commands, files and settings.
 | `make test` | Runs pytest with a coverage report for `src/` |
 | `make eval` | Fetches data if needed, runs the [backtest](glossary.md#backtest) and writes `reports/` |
 | `make robustness` | Runs the simulations and sensitivity checks and writes `reports/robustness.json`. Slow: about half an hour |
-| `make verify` | Rebuilds the flag-based numbers in `reports/metrics.json` from `reports/exceptions.csv`. No download, a few seconds |
-| `make report` | `make eval`, then `make robustness` |
+| `make multi` | Backtests the seven-asset book, runs the stress scenarios and writes `reports/multi_asset.json` |
+| `make pack` | Builds the Excel workbook and the slides from the seven-asset results |
+| `make agent` | Scores the data agent on the test cases. Needs `GEMINI_API_KEY` and takes about a quarter of an hour |
+| `make live` | Publishes the next trading day's limit and scores the last one |
+| `make verify` | Rebuilds the flag-based numbers of all three books from the committed CSV files. No download, a few seconds |
+| `make report` | `make eval`, `make robustness`, `make multi` and `make pack` |
 | `make demo` | Runs the backtest on simulated returns, with no downloads or keys |
 | `make check-docs` | Runs the claims, readability, writing style, link and README checks |
 | `make all` | Runs every step above in order |
 
-To fetch prices and yields again, run `uv run python -m bank_var.evaluate --refresh`.
+To fetch prices and yields again, run `uv run python -m bank_var.evaluate --refresh` or
+`uv run python -m bank_var.multi_asset --refresh`.
 
 ## Output files
 
@@ -29,6 +34,13 @@ To fetch prices and yields again, run `uv run python -m bank_var.evaluate --refr
 | `reports/figures/headline.png` | Exceptions per model and book against the range the [Kupiec test](glossary.md#kupiec-test) accepts |
 | `reports/figures/banks.png`, `banks_bond.png` | Daily return against [VaR](glossary.md#value-at-risk-var), and [exception](glossary.md#exception) counts, for each book |
 | `reports/figures/banks_2020.png`, `banks_bond_2020.png` | Every model's VaR from February to April 2020 |
+| `reports/multi_asset.json` | Every seven-asset number: tests, latest risk, stress losses and the currency check |
+| `reports/multi_asset_exceptions.csv` | The same 0 or 1 flags for the seven-asset book |
+| `reports/multi_asset_last_year.csv` | The last 250 days of returns, VaR and [ES](glossary.md#expected-shortfall-es), for the workbook |
+| `reports/risk_pack.xlsx`, `risk_pack.pptx` | The risk pack, with [key risk indicators](glossary.md#key-risk-indicator) |
+| `reports/figures/stress.png` | Loss in each [stress scenario](glossary.md#stress-scenario), split by asset |
+| `reports/agent_tune.json`, `agent_test.json` | What the data agent and the fixed rules found on each case |
+| `reports/live/forecasts.csv` | One line per published forecast. Lines are added and never edited |
 | `data/raw/prices_yahoo.csv`, `yields_boc.csv` | The fetched data. Not committed. |
 
 ## Package
@@ -43,6 +55,13 @@ To fetch prices and yields again, run `uv run python -m bank_var.evaluate --refr
 | `evaluate.py` | Builds both books, runs the backtest for `make eval` and writes the files above |
 | `verify.py` | Rebuilds the published test results from `exceptions.csv` for `make verify` |
 | `robustness.py` | Simulates the tests, and reruns the models with other settings, for `make robustness` |
+| `markets.py` | Fetches the seven assets and turns them into Canadian dollar returns |
+| `multi_asset.py` | Backtests the seven-asset book and measures where its risk comes from |
+| `scenarios.py` | The stress scenarios and the simulated 10-day losses |
+| `risk_pack.py` | Writes the workbook and the slides |
+| `data_cases.py` | Plants known errors in real price tables and scores what was found |
+| `data_agent.py` | The AI agent, its tools and the fixed rules it is compared with |
+| `live.py` | The public forecast and its score |
 | `plots.py` | Draws the charts |
 | `demo.py` | Runs the same backtest on simulated returns for `make demo` |
 

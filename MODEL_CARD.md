@@ -21,8 +21,8 @@ It is not a risk system, and its numbers should not guide real trades or capital
 
 ## Factors
 
-Results differ by period (calm years, 2015, March 2020, 2022) and by book: the bank
-stocks alone, or with a bond.
+Results differ by period (calm years, 2008, 2015, March 2020, 2022) and by book: the bank
+stocks alone, with a bond, or seven assets.
 
 ## Metrics
 
@@ -36,7 +36,8 @@ stocks alone, or with a bond.
 
 Daily returns of two books, scored on each day from 2012-01-03 to 2026-12-01: six TSX
 bank stocks at equal weight, and the same stocks with a 10-year Government of Canada
-bond.
+bond. A third book of seven assets is scored from 2008-02-20 to 2026-12-18, and one more
+forecast is published each weekday in [reports/live](reports/live/README.md).
 
 ## Training data
 
@@ -45,7 +46,8 @@ refitted on the last 500 days every 21 trading days.
 
 ## Results
 
-See the tables in the [README](README.md#result).
+See the tables in the [README](README.md#result) and in
+[docs/first_two_books.md](docs/first_two_books.md).
 
 ## Ethical considerations
 

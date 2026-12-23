@@ -5,7 +5,7 @@ PKG := bank_var
 RUN := uv run
 DOCS := README.md CLAIMS.md CHANGELOG.md $(wildcard MODEL_CARD.md DATASHEET.md) docs
 
-.PHONY: setup lint test eval robustness verify report demo check-docs all
+.PHONY: setup lint test eval robustness multi pack agent live verify report demo check-docs all
 
 setup:
 	uv sync
@@ -25,11 +25,26 @@ eval:
 robustness:
 	$(RUN) python -m $(PKG).robustness
 
+# Seven assets: backtest, stress scenarios, then the Excel and PowerPoint risk pack.
+multi:
+	$(RUN) python -m $(PKG).multi_asset
+
+pack:
+	$(RUN) python -m $(PKG).risk_pack
+
+# Score the data quality agent on the test cases. Needs GEMINI_API_KEY and `make multi` first.
+agent:
+	$(RUN) python -m $(PKG).data_agent --split test
+
+# Publish the next trading day's loss limit and score the last one. CI runs it on weekdays.
+live:
+	$(RUN) python -m $(PKG).live
+
 # Rebuild the published flag-based numbers from reports/exceptions.csv. No download.
 verify:
 	$(RUN) python -m $(PKG).verify
 
-report: eval robustness
+report: eval robustness multi pack
 
 demo:
 	$(RUN) python -m $(PKG).demo

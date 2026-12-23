@@ -8,6 +8,14 @@ git tag.
 
 ### Added
 
+- A live forecast: each weekday before the market opens, a GitHub job publishes the next
+  loss limit for the seven-asset book and scores the last one ([ADR 0007](docs/decisions/0007-live-forecast.md)).
+- A third book of seven assets in Canadian dollars, scored from 2008 on, with ten
+  [stress scenarios](docs/glossary.md#stress-scenario), simulated 10-day losses and the share of risk from each asset
+  ([ADR 0006](docs/decisions/0006-seven-assets-and-currency-source.md)).
+- A risk pack: an Excel workbook and four slides with five [key risk indicators](docs/glossary.md#key-risk-indicator).
+- An AI agent that checks market data for errors, scored against fixed rules on planted
+  errors.
 - `reports/exceptions.csv`, a 0 or 1 for each day, book and model, and `make verify`,
   which rebuilds the [exception](docs/glossary.md#exception) counts, [Kupiec](docs/glossary.md#kupiec-test) and Christoffersen p-values and Basel zones
   in `reports/metrics.json` from it with no download. CI runs it.

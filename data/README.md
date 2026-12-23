@@ -14,5 +14,9 @@ Three things make the published numbers repeatable without the raw files:
 - Each run writes the SHA-256 hash of each raw file to `reports/metrics.json`.
   `make verify` compares them with the files in `raw/` when they exist.
 
+The seven-asset book has its own files, named `markets_*.csv`, and its own end date in
+`markets.py`. Its flags are in `reports/multi_asset_exceptions.csv`. The live forecast
+always uses the newest data and keeps nothing here.
+
 Yahoo can correct old prices. A fresh download that does not match the hash may give
 slightly different results.
