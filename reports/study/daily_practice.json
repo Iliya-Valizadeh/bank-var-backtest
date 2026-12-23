@@ -1,0 +1,14 @@
+{
+ "years": "2000 to 2009",
+ "days": 2568,
+ "rows": 157630,
+ "daily_loss_vs_study_percent": 0.6916182373050583,
+ "study_loss_vs_garch_percent": -5.152689765483487,
+ "daily_loss_vs_garch_percent": -4.496708470308263,
+ "breach_percent": {
+  "garch1000": 1.2116982807841146,
+  "gjrx2000": 1.2472245131002981,
+  "study": 1.0201103850789823,
+  "daily": 0.9972720928757216
+ }
+}

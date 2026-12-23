@@ -23,6 +23,7 @@ The 2008 crisis and the Covid crash are both in those years. Here is what came o
 ## Live forecast
 
 It started on 2026-12-22, so the record is still short.
+The challenger that won the [64-market study](docs/study_results.md) has its own limit there too.
 [Newest forecast and the score so far](reports/live/README.md).
 
 ![Each day's return against the limit published before it](reports/live/live.png)
@@ -220,7 +221,7 @@ flowchart LR
 6. `multi_asset.py` and `evaluate.py` write the numbers and the charts. Raw data is never
    committed.
 7. `live.py` runs each weekday on GitHub, before the next market open, and adds one line to
-   the public record.
+   the public record. `study/daily_publish.py` adds the challenger's line first.
 
 ## What's weak
 

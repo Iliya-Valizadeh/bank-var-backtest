@@ -37,7 +37,8 @@ stocks alone, with a bond, or seven assets.
 Daily returns of two books, scored on each day from 2012-01-03 to 2026-12-01: six TSX
 bank stocks at equal weight, and the same stocks with a 10-year Government of Canada
 bond. A third book of seven assets is scored from 2008-02-20 to 2026-12-18, and one more
-forecast is published each weekday in [reports/live](reports/live/README.md).
+forecast is published each weekday in [reports/live](reports/live/README.md). The challenger from
+the [64-market study](docs/study_results.md) publishes one there too.
 
 ## Training data
 

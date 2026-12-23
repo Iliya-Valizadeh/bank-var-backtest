@@ -105,3 +105,29 @@ def test_the_forecast_matches_the_backtest_model() -> None:
     table = all_models(book)["fhs500"]
     assert row["data_through"] == str(book.index[-2].date())
     assert float(row["var_pct"]) == pytest.approx(100 * float(table["var"].iloc[-1]), abs=0.001)
+
+
+def test_the_challenger_is_scored_beside_the_live_model(tmp_path: Path) -> None:
+    book = _book()
+    line = {"published_at": "x", "data_through": "2026-12-22", "var_pct": "40.000", "es_pct": "50"}
+    assert live.add(tmp_path / "challenger.csv", line)
+    assert not live.add(tmp_path / "challenger.csv", line | {"var_pct": "1.000"})
+    live.update(book, EVENING, tmp_path)
+    assert "Its limit for the same day is 40.00%." in (tmp_path / "README.md").read_text("utf-8")
+    crash = pd.Series([-0.30], index=[pd.Timestamp("2026-12-23")])
+    noon = datetime(2026, 12, 24, 12, 0, tzinfo=live.TORONTO)
+    board = live.update(pd.concat([book, crash]).rename("multi_asset"), noon, tmp_path)
+    # A 30% fall breaks the live model's limit but not the challenger's 40%.
+    want = {"published": 1, "scored": 1, "beaten": 0, "live_model_beaten": 1}
+    assert board["challenger"] == want
+    assert "| no | -40.00% | yes |" in (tmp_path / "README.md").read_text("utf-8")
+
+
+def test_days_without_a_challenger_line_are_left_out() -> None:
+    rows: list[dict[str, object]] = [
+        {"data_through": "a", "day": "b", "return_pct": -9.0, "beaten": True},
+        {"data_through": "b", "day": None, "return_pct": None, "beaten": None},
+    ]
+    live.add_challenger(rows, [{"data_through": "b", "var_pct": "1.0"}])
+    want = {"published": 1, "scored": 0, "beaten": 0, "live_model_beaten": 0}
+    assert live.head_to_head(rows) == want

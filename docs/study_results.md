@@ -92,7 +92,19 @@ little.
 ## What happens next
 
 The plan said a challenger that passes both tests gets published every weekday next to the
-live model. That is the next change here.
+live model. It now does, in [reports/live](../reports/live/README.md).
+
+The daily version needs data that is there every evening, so it leaves out two inputs. On the
+practice years that made its loss 0.7% higher than the study's version. The limit I set
+first was 1%. <!-- not-a-claim -->
+
+Then I scored it once on the live model's own seven-asset book, from January 2016 to December
+18, 2026. Its loss was 5.6% lower over 2,678 days. The 95% range runs from 11.9% lower to
+0.04% lower, so the lead is only just clear of zero. It had 28 bad days and the live model had
+34, with 26.8 expected.
+
+Those years are also inside the study's test. So this shows the daily version works on this
+book, and it is not a second proof.
 
 ## Check it yourself
 

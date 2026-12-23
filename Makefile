@@ -49,7 +49,9 @@ agent:
 	$(RUN) python -m $(PKG).data_agent --split test
 
 # Publish the next trading day's loss limit and score the last one. CI runs it on weekdays.
+# The challenger goes first. If it fails, the live model's line still goes out.
 live:
+	-$(RUN) python study/daily_publish.py
 	$(RUN) python -m $(PKG).live
 
 # Rebuild the published flag-based numbers from reports/exceptions.csv. No download.
