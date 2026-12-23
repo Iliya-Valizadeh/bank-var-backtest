@@ -97,6 +97,14 @@ red-zone windows and [ES](docs/glossary.md#expected-shortfall-es) ratio. Each va
 | Fixed rules: errors found, planted, false alarms | 33, 35, 17 | `reports/agent_test.json#rules` | `make agent` |
 | Fixed rules: clean tables left alone, clean tables | 11, 13 | `reports/agent_test.json#rules` | `make agent` |
 | Agent on the practice cases: errors found and planted | 14, 15 | `reports/agent_tune.json#agent` | `python -m bank_var.data_agent --split tune` |
+| Study: industries, series, bond terms in years | 49, 64, 10 | `study/panel.py` | `python study/run.py RAW OUT --practice` |
+| Study: trees, days of surprises, books | 200, 500, 100 | `study/run.py` | `python study/run.py RAW OUT --practice` |
+| Study: average days in a redrawn block | 60 | `study/score.py` | `python study/run.py RAW OUT --practice` |
+| Study: level of the interval, share beyond the lower line | 95%, 2.5% | `docs/study_plan.md` | set in the plan |
+| Study, practice: challenger's loss against the second rival, share of days past the line | 3.8%, 1.02% | `reports/study/practice.json#rows.challenger` | `python study/run.py RAW OUT --practice` |
+| Study, practice: second rival's share of days past the line | 1.29% | `reports/study/practice.json#rows.second_rival` | `python study/run.py RAW OUT --practice` |
+| Study, practice: GARCH's loss against the second rival, share of days past the line | 1.7%, 1.21% | `reports/study/practice.json#rows.garch` | `python study/run.py RAW OUT --practice` |
+| Study, practice: Chronos-2's loss against the second rival, share of days past the line | 3.3%, 1.31% | `reports/study/practice.json#rows.chronos2` | `python study/run.py RAW OUT --practice` |
 
 Example row, for the format only:
 `| Test AUC | 0.58 (0.55 to 0.61) | reports/metrics.json#auc | make eval |`

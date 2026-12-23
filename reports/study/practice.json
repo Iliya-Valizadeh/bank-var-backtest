@@ -1,0 +1,26 @@
+{
+ "years": "2000 to 2009",
+ "source": "practice runs of study/, before the plan was committed",
+ "rows": {
+  "challenger": {
+   "loss_vs_second_rival_percent": -3.781,
+   "breach_percent": 1.022,
+   "t": -3.91,
+   "kupiec_pass_percent": 93.75
+  },
+  "second_rival": {
+   "loss_vs_second_rival_percent": 0,
+   "breach_percent": 1.286,
+   "kupiec_pass_percent": 67.188
+  },
+  "garch": {
+   "loss_vs_second_rival_percent": 1.666,
+   "breach_percent": 1.21,
+   "kupiec_pass_percent": 87.5
+  },
+  "chronos2": {
+   "loss_vs_second_rival_percent": 3.25,
+   "breach_percent": 1.31
+  }
+ }
+}

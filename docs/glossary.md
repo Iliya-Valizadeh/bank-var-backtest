@@ -129,3 +129,19 @@ The extra loss an option takes in a big move, on top of what its [delta](#delta)
 ## Default risk charge
 
 Capital for the chance that a company fails overnight, which daily price moves don't show.
+
+## Quantile loss
+
+A score for a line that should be crossed on 1% of days. Crossing it costs 99 times more
+than sitting the same distance above it. The lowest average score goes to the line that
+is right, so nobody can win by drawing it far away. <!-- not-a-claim -->
+
+## Decision trees
+
+A model made of yes or no questions, such as "was yesterday a big fall?". Hundreds of
+small trees are added up, and each one fixes part of what the others missed.
+
+## Neural network
+
+A model that mixes its inputs through layers of simple steps, so it can learn curves
+that a straight line can't.
