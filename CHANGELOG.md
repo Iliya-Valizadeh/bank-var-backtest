@@ -61,6 +61,12 @@ git tag.
 - Results are reported per book. The bank-only numbers for the first three models are
   unchanged.
 
+### Fixed
+
+- The live forecast can no longer add a line for a day that has already started. Yahoo
+  sometimes has no close for the last day overnight, and a run at that hour would have dated
+  a line back. The job now tries in the evening first and twice more in the morning.
+
 ## First commit, 2026-12-02 (not tagged)
 
 ### Added

@@ -42,6 +42,16 @@ def market_is_open(now: datetime) -> bool:
     return local.weekday() < 5 and OPEN <= local.time() < CLOSE
 
 
+def too_late(last_day: pd.Timestamp, now: datetime) -> bool:
+    """True when the day after `last_day` has already started, so its limit can't be published.
+
+    This happens when the price source has not posted the newest close yet.
+    """
+    local = now.astimezone(TORONTO)
+    target = (last_day + pd.offsets.BDay(1)).date()
+    return target < local.date() or (target == local.date() and local.time() >= OPEN)
+
+
 def build_book(stocks: pd.DataFrame, funds: pd.DataFrame, rates: dict[str, pd.Series]) -> pd.Series:
     """Daily return of the seven-asset book on days when stocks and funds both traded.
 
@@ -183,7 +193,8 @@ def page(settled: list[dict[str, Any]], board: dict[str, Any]) -> str:
 def update(book: pd.Series, now: datetime, folder: Path = FOLDER) -> dict[str, Any]:
     """Publish the next forecast if the market is closed, then rescore everything."""
     path = folder / "forecasts.csv"
-    added = False if market_is_open(now) else add(path, next_day_forecast(book, now))
+    closed = not market_is_open(now) and not too_late(book.index[-1], now)
+    added = add(path, next_day_forecast(book, now)) if closed else False
     settled = settle(read(path), book)
     if not settled:
         return {"added": False, "published": 0}
