@@ -54,6 +54,28 @@ def check_flags(metrics: dict[str, Any], flags: pd.DataFrame) -> list[str]:
     return problems
 
 
+def as_book(multi: dict[str, Any]) -> dict[str, Any]:
+    """The seven-asset results in the shape `check_flags` reads."""
+    return {
+        "backtest": {
+            "scored_days": multi["scored_days"],
+            "kupiec_no_reject_range": multi["kupiec_no_reject_range"],
+            "books": {"multi_asset": {"models": multi["models"]}},
+        }
+    }
+
+
+def check_multi_asset(reports: Path) -> list[str]:
+    """Rebuild the seven-asset test results, when that run has been published."""
+    results = reports / "multi_asset.json"
+    if not results.exists():
+        return []
+    multi = json.loads(results.read_text(encoding="utf-8"))
+    flags = read_flags(reports / "multi_asset_exceptions.csv")
+    print(f"flags: rebuilt {flags.shape[1]} columns over {len(flags)} days, seven-asset book")
+    return check_flags(as_book(multi), flags)
+
+
 def check_hashes(metrics: dict[str, Any], price_file: Path, yield_file: Path) -> list[str]:
     """Compare local raw files with the hashes the published run recorded."""
     problems = []
@@ -71,6 +93,7 @@ def main(reports: Path = REPORTS) -> int:
     flags = read_flags(reports / evaluate.EXCEPTIONS_FILE)
     problems = check_flags(metrics, flags)
     print(f"flags: rebuilt {flags.shape[1]} columns over {len(flags)} days from exceptions.csv")
+    problems += check_multi_asset(reports)
     present = [p for p in (prices.CACHE, boc.CACHE) if p.exists()]
     problems += check_hashes(metrics, prices.CACHE, boc.CACHE)
     if present:

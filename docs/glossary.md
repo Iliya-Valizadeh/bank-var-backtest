@@ -62,6 +62,16 @@ more likely tomorrow. A small p-value means they cluster.
 The Basel rule that sorts a bank's last 250 days by exception count: green for 0 to
 4, amber for 5 to 9 and red for 10 or more.
 
+## Key risk indicator
+
+One number a risk team watches against a limit. It turns amber when it gets close and
+red when it goes past.
+
+## Stress scenario
+
+A set of market moves applied to the book in one step to see what it would lose. A replay
+uses moves that really happened. A set shock uses round numbers chosen by hand.
+
 ## Implied volatility
 
 The size of future daily moves that option prices imply, quoted as a yearly

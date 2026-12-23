@@ -1,0 +1,352 @@
+{
+  "data": {
+    "source": "Yahoo Finance, Bank of Canada and Federal Reserve, fetched at run time",
+    "tickers": [
+      "SPY",
+      "GLD",
+      "DBC"
+    ],
+    "sha256": {
+      "markets_bank_stocks.csv": "ff8dbdf9e26dfa68fdb1610916bdd6ec7c96540dac62c1c5898bdcdb58be8fc8",
+      "markets_BD.CDN.10YR.DQ.YLD.csv": "6cb806b10208ef05b9eab5e586bb423ab9cc53e5bb8f783073b0cd63c0553602",
+      "markets_DEXCAUS.csv": "bc01946fcb07c4a467d2f5ca6c6669dee7254ea2d0839465b92723174310a2bd",
+      "markets_DEXUSEU.csv": "f70a603be040088839f897132fac2d2697950c31aec744fb81f0314bc541ef28",
+      "markets_funds.csv": "e6c3057b68665438f491c0302b58753fe0755470bda5803e8269b08b4215a281",
+      "markets_FXUSDCAD.csv": "27a93cd3696894b1a600d802ded52be92ea2aeecb7abeb4b7231e6a3af7c73b9"
+    },
+    "fetch_start": "2006-02-06",
+    "fetch_end_exclusive": "2026-12-19",
+    "first_return_date": "2006-02-07",
+    "return_days": 5113,
+    "common_days": 5114,
+    "bank_stock_days_without_other_markets": 126,
+    "us_dollar_check": {
+      "bank_of_canada_same_day": 0.953,
+      "yahoo_same_day_since_2012": 0.242,
+      "yahoo_a_day_late_since_2012": 0.747,
+      "main_model_on_yahoo_usd": {
+        "exceptions": 56,
+        "expected": 46.0,
+        "kupiec_p": 0.1523
+      }
+    }
+  },
+  "weights": {
+    "bank_stocks": 0.35,
+    "us_stocks": 0.15,
+    "bond": 0.25,
+    "usd": 0.1,
+    "eur": 0.05,
+    "gold": 0.05,
+    "commodities": 0.05
+  },
+  "var_level": 0.99,
+  "first_scored_date": "2008-02-20",
+  "last_scored_date": "2026-12-18",
+  "scored_days": 4613,
+  "kupiec_no_reject_range": [
+    34,
+    59
+  ],
+  "models": {
+    "hs250": {
+      "exceptions": 78,
+      "expected": 46.1,
+      "exception_rate_pct": 1.69,
+      "kupiec_lr": 18.42,
+      "kupiec_p": 0.0,
+      "christoffersen_ind_p": 0.0,
+      "christoffersen_cc_p": 0.0,
+      "back_to_back_exceptions": 12,
+      "zone_days": {
+        "green": 2678,
+        "amber": 1256,
+        "red": 430
+      },
+      "max_250d_exceptions": 13,
+      "max_250d_window_end": "2022-10-11",
+      "latest_250d_exceptions": 5,
+      "latest_zone": "amber",
+      "nonoverlapping_250d": {
+        "blocks": 18,
+        "green": 11,
+        "amber": 5,
+        "red": 2,
+        "worst": 10
+      },
+      "es_tail_days": 158,
+      "es_ratio": 1.09,
+      "mean_var_pct": 1.31
+    },
+    "hs500": {
+      "exceptions": 72,
+      "expected": 46.1,
+      "exception_rate_pct": 1.56,
+      "kupiec_lr": 12.52,
+      "kupiec_p": 0.0004,
+      "christoffersen_ind_p": 0.0,
+      "christoffersen_cc_p": 0.0,
+      "back_to_back_exceptions": 11,
+      "zone_days": {
+        "green": 3159,
+        "amber": 765,
+        "red": 440
+      },
+      "max_250d_exceptions": 19,
+      "max_250d_window_end": "2009-02-24",
+      "latest_250d_exceptions": 3,
+      "latest_zone": "green",
+      "nonoverlapping_250d": {
+        "blocks": 18,
+        "green": 14,
+        "amber": 2,
+        "red": 2,
+        "worst": 19
+      },
+      "es_tail_days": 146,
+      "es_ratio": 1.07,
+      "mean_var_pct": 1.35
+    },
+    "normal250": {
+      "exceptions": 104,
+      "expected": 46.1,
+      "exception_rate_pct": 2.25,
+      "kupiec_lr": 54.09,
+      "kupiec_p": 0.0,
+      "christoffersen_ind_p": 0.0,
+      "christoffersen_cc_p": 0.0,
+      "back_to_back_exceptions": 15,
+      "zone_days": {
+        "green": 1950,
+        "amber": 1717,
+        "red": 697
+      },
+      "max_250d_exceptions": 15,
+      "max_250d_window_end": "2022-10-11",
+      "latest_250d_exceptions": 9,
+      "latest_zone": "amber",
+      "nonoverlapping_250d": {
+        "blocks": 18,
+        "green": 7,
+        "amber": 9,
+        "red": 2,
+        "worst": 12
+      },
+      "es_tail_days": 170,
+      "es_ratio": 1.22,
+      "mean_var_pct": 1.13
+    },
+    "fhs500": {
+      "exceptions": 61,
+      "expected": 46.1,
+      "exception_rate_pct": 1.32,
+      "kupiec_lr": 4.4,
+      "kupiec_p": 0.036,
+      "christoffersen_ind_p": 0.2555,
+      "christoffersen_cc_p": 0.0582,
+      "back_to_back_exceptions": 2,
+      "zone_days": {
+        "green": 3306,
+        "amber": 1058,
+        "red": 0
+      },
+      "max_250d_exceptions": 8,
+      "max_250d_window_end": "2015-08-24",
+      "latest_250d_exceptions": 3,
+      "latest_zone": "green",
+      "nonoverlapping_250d": {
+        "blocks": 18,
+        "green": 13,
+        "amber": 5,
+        "red": 0,
+        "worst": 6
+      },
+      "es_tail_days": 120,
+      "es_ratio": 1.04,
+      "mean_var_pct": 1.18
+    }
+  },
+  "latest": {
+    "model": "fhs500",
+    "var_pct": 1.53,
+    "es_pct": 1.58,
+    "median_var_pct": 0.94,
+    "highest_var_pct": 11.19,
+    "highest_var_date": "2020-03-18",
+    "standalone_var_pct": {
+      "bank_stocks": 1.04,
+      "us_stocks": 0.83,
+      "bond": 0.27,
+      "usd": 0.08,
+      "eur": 0.03,
+      "gold": 0.22,
+      "commodities": 0.16
+    },
+    "sum_standalone_var_pct": 2.63,
+    "diversification_cut_pct": 40.9,
+    "var_share_of_past_days_below_pct": 85.0,
+    "risk_share_pct": {
+      "bank_stocks": 57.83,
+      "us_stocks": 26.96,
+      "bond": 6.83,
+      "usd": 0.98,
+      "eur": 0.61,
+      "gold": 6.16,
+      "commodities": 0.63
+    },
+    "exceptions_250d": 3,
+    "zone": "green",
+    "capital_multiplier": 1.5
+  },
+  "stress": {
+    "Financial crisis, 2008": {
+      "kind": "replay",
+      "from": "2008-09-12",
+      "to": "2008-11-20",
+      "parts_pct": {
+        "bank_stocks": -10.92,
+        "us_stocks": -4.06,
+        "bond": 0.67,
+        "usd": 2.12,
+        "eur": 0.35,
+        "gold": 0.89,
+        "commodities": -1.21
+      },
+      "total_pct": -12.16
+    },
+    "US downgrade, 2011": {
+      "kind": "replay",
+      "from": "2011-07-22",
+      "to": "2011-08-08",
+      "parts_pct": {
+        "bank_stocks": -3.68,
+        "us_stocks": -1.98,
+        "bond": 1.05,
+        "usd": 0.41,
+        "eur": 0.16,
+        "gold": 0.57,
+        "commodities": -0.3
+      },
+      "total_pct": -3.77
+    },
+    "Oil slump, 2016": {
+      "kind": "replay",
+      "from": "2015-12-01",
+      "to": "2016-01-20",
+      "parts_pct": {
+        "bank_stocks": -4.82,
+        "us_stocks": -0.49,
+        "bond": 0.85,
+        "usd": 0.91,
+        "eur": 0.6,
+        "gold": 0.62,
+        "commodities": -0.48
+      },
+      "total_pct": -2.81
+    },
+    "Covid crash, 2020": {
+      "kind": "replay",
+      "from": "2020-02-20",
+      "to": "2020-03-23",
+      "parts_pct": {
+        "bank_stocks": -13.81,
+        "us_stocks": -4.05,
+        "bond": 1.27,
+        "usd": 0.97,
+        "eur": 0.46,
+        "gold": 0.26,
+        "commodities": -0.91
+      },
+      "total_pct": -15.81
+    },
+    "Rate rise, 2022": {
+      "kind": "replay",
+      "from": "2022-01-04",
+      "to": "2022-10-14",
+      "parts_pct": {
+        "bank_stocks": -5.1,
+        "us_stocks": -2.58,
+        "bond": -3.4,
+        "usd": 0.93,
+        "eur": -0.29,
+        "gold": -0.07,
+        "commodities": 1.51
+      },
+      "total_pct": -9.0
+    },
+    "Tariff shock, 2025": {
+      "kind": "replay",
+      "from": "2025-04-02",
+      "to": "2025-04-08",
+      "parts_pct": {
+        "bank_stocks": -2.83,
+        "us_stocks": -1.91,
+        "bond": -0.33,
+        "usd": -0.08,
+        "eur": -0.02,
+        "gold": -0.26,
+        "commodities": -0.58
+      },
+      "total_pct": -6.01
+    },
+    "Stocks fall 30%": {
+      "kind": "set",
+      "parts_pct": {
+        "bank_stocks": -10.5,
+        "us_stocks": -4.5,
+        "bond": 0.0,
+        "usd": 0.0,
+        "eur": 0.0,
+        "gold": 0.0,
+        "commodities": 0.0
+      },
+      "total_pct": -15.0
+    },
+    "Yields rise 2 points": {
+      "kind": "set",
+      "parts_pct": {
+        "bank_stocks": 0.0,
+        "us_stocks": 0.0,
+        "bond": -3.77,
+        "usd": 0.0,
+        "eur": 0.0,
+        "gold": 0.0,
+        "commodities": 0.0
+      },
+      "total_pct": -3.77
+    },
+    "Commodities fall 40%, gold 10%": {
+      "kind": "set",
+      "parts_pct": {
+        "bank_stocks": 0.0,
+        "us_stocks": 0.0,
+        "bond": 0.0,
+        "usd": 0.0,
+        "eur": 0.0,
+        "gold": -0.5,
+        "commodities": -2.0
+      },
+      "total_pct": -2.5
+    },
+    "Canadian dollar gains 10%": {
+      "kind": "set",
+      "parts_pct": {
+        "bank_stocks": 0.0,
+        "us_stocks": -1.5,
+        "bond": 0.0,
+        "usd": -1.0,
+        "eur": -0.5,
+        "gold": -0.5,
+        "commodities": -0.5
+      },
+      "total_pct": -4.0
+    }
+  },
+  "simulated_10_day": {
+    "periods": 411,
+    "exceeded": 6,
+    "expected": 4.1,
+    "kupiec_p": 0.3806,
+    "latest_limit_pct": 3.24
+  }
+}

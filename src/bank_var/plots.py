@@ -223,3 +223,70 @@ def headline(metrics: dict[str, Any], path: Path) -> None:
         fontsize=9,
     )
     _save(fig, path)
+
+
+ASSETS = {
+    "bank_stocks": ("Bank stocks", "#257de0"),
+    "us_stocks": ("US stocks", "#8cbdf2"),
+    "bond": ("Canada bond", "#f47230"),
+    "usd": ("US dollar", "#00b894"),
+    "eur": ("Euro", "#8fdcc9"),
+    "gold": ("Gold", "#f2a600"),
+    "commodities": ("Commodities", "#8a5a2b"),
+}
+
+
+def stress(table: dict[str, dict[str, Any]], path: Path) -> None:
+    """One bar per scenario, split by asset. Losses go left of zero."""
+    names = list(table)[::-1]
+    fig, ax = plt.subplots(figsize=(9, 5))
+    _style(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID, linewidth=0.6)
+    left_neg = [0.0] * len(names)
+    left_pos = [0.0] * len(names)
+    for key, (label, colour) in ASSETS.items():
+        values = [table[n]["parts_pct"].get(key, 0.0) for n in names]
+        lefts = [
+            neg if v < 0 else pos for v, neg, pos in zip(values, left_neg, left_pos, strict=True)
+        ]
+        ax.barh(names, values, left=lefts, color=colour, label=label, height=0.62)
+        left_neg = [a + min(v, 0) for a, v in zip(left_neg, values, strict=True)]
+        left_pos = [a + max(v, 0) for a, v in zip(left_pos, values, strict=True)]
+    for i, name in enumerate(names):
+        ax.text(
+            max(left_pos[i], 0) + 0.3, i, f"{table[name]['total_pct']:.1f}%",
+            va="center", fontsize=8, color=INK,
+        )  # fmt: skip
+    ax.axvline(0, color=AXIS, linewidth=1)
+    ax.set_xlabel("Change in the value of the book, %", fontsize=8, color=INK_2)
+    ax.set_title("What each scenario does to the book", loc="left", fontsize=11, color=INK)
+    ax.legend(ncols=4, fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.4, -0.12))
+    _save(fig, path)
+
+
+def live(book: pd.Series, settled: list[dict[str, Any]], path: Path) -> None:
+    """Recent daily returns, with each published limit on the day it was made for."""
+    fig, ax = plt.subplots(figsize=(9, 4))
+    _style(ax)
+    days = [str(pd.Timestamp(d).date()) for d in book.index]
+    waiting = [r for r in settled if r["day"] is None]
+    labels = [*days, *(["next"] if waiting else [])]
+    ax.bar(range(len(days)), 100 * book.to_numpy(), color=PNL, width=0.7, label="Daily return")
+    spots = [
+        (labels.index(r["day"] or "next"), -float(r["var_pct"]), bool(r["beaten"]))
+        for r in settled
+        if (r["day"] or "next") in labels
+    ]
+    for ok, colour, name in ((False, "#257de0", "Published limit"), (True, CRITICAL, "Beaten")):
+        chosen = [(x, y) for x, y, beaten in spots if beaten == ok]
+        if chosen:
+            xs, ys = [x for x, _ in chosen], [y for _, y in chosen]
+            ax.scatter(xs, ys, marker="_", s=90, lw=2.5, color=colour, label=name)
+    step = max(len(labels) // 8, 1)
+    ax.set_xticks(range(0, len(labels), step), labels[::step], fontsize=7)
+    ax.axhline(0, color=AXIS, linewidth=1)
+    ax.set_ylabel("Change in the book, %", fontsize=8, color=INK_2)
+    ax.set_title("Return each day against the limit published before it", loc="left", fontsize=11)
+    ax.legend(frameon=False, fontsize=8, loc="upper left", ncols=3)
+    _save(fig, path)

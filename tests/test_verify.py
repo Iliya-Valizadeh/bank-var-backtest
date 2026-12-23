@@ -69,3 +69,14 @@ def test_main_fails_when_a_published_number_is_wrong(
     flags.rename_axis("date").to_csv(tmp_path / evaluate.EXCEPTIONS_FILE)
     assert verify.main(tmp_path) == 1
     assert "MISMATCH banks_hs250.kupiec_p" in capsys.readouterr().out
+
+
+def test_a_changed_seven_asset_flag_is_caught(tmp_path: Path) -> None:
+    assert verify.check_multi_asset(tmp_path) == []
+    assert verify.check_multi_asset(verify.REPORTS) == []
+    text = (verify.REPORTS / "multi_asset.json").read_text(encoding="utf-8")
+    (tmp_path / "multi_asset.json").write_text(text, encoding="utf-8")
+    flags = pd.read_csv(verify.REPORTS / "multi_asset_exceptions.csv")
+    flags["multi_asset_fhs500"] = 1 - flags["multi_asset_fhs500"]
+    flags.to_csv(tmp_path / "multi_asset_exceptions.csv", index=False)
+    assert any("multi_asset_fhs500" in line for line in verify.check_multi_asset(tmp_path))

@@ -10,7 +10,9 @@ dependencies = [
     "arch>=9.0.0",
     "matplotlib>=3.8",
     "numpy>=1.26",
+    "openpyxl>=3.1.5",
     "pandas>=3.1.2",
+    "python-pptx>=1.0",
     "yfinance>=1.8.0",
 ]
 
@@ -54,3 +56,8 @@ files = ["src", "tests", "terminal"]
 [[tool.mypy.overrides]]
 module = ["yfinance", "openpyxl", "openpyxl.*"]
 ignore_missing_imports = true
+
+# python-pptx has inline types for only part of its code.
+[[tool.mypy.overrides]]
+module = ["bank_var.risk_pack"]
+disallow_untyped_calls = false
