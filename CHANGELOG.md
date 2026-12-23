@@ -8,6 +8,9 @@ git tag.
 
 ### Added
 
+- The challenger from the study now publishes its own limit each weekday, next to the live
+  model's ([ADR 0010](docs/decisions/0010-daily-challenger.md)). Its two checks were set before
+  they were run.
 - A study of one [VaR](docs/glossary.md#value-at-risk-var) model taught by 64 markets, scored
   once on 2010 to 2026 after its
   [plan](docs/study_plan.md) was committed. It beat [GARCH](docs/glossary.md#garch) and a stronger

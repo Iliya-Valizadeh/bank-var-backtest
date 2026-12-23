@@ -33,6 +33,15 @@ Each line goes into `reports/live/challenger.csv` before Toronto opens. It is ne
    once next to the live model. The result is published whatever it is, and nothing is
    changed because of it.
 
+## What the checks said
+
+Both ran on December 23, 2026.
+
+1. The daily version's loss was 0.7% above the study's challenger, so it passed.
+2. On the book's past its loss was 5.6% lower than the live model's over 2,678 days. The 95%
+   range runs from 11.9% lower to 0.04% lower. It had 28 bad days against 26.8 expected, and
+   the live model had 34.
+
 ## Consequences
 
 A failed download leaves a gap in the challenger's file. It never stops the live model's

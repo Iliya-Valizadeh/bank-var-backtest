@@ -124,6 +124,9 @@ red-zone windows and [ES](docs/glossary.md#expected-shortfall-es) ratio. Each va
 | Study, test: books: loss under plain replay with GARCH, the second rival and the challenger | 16.8%, 18.2%, 19.2% | `reports/study/summary.json#books` | `python study/summary.py reports/study` |
 | Study, test: books: share of days past the line for plain replay, GARCH, the second rival and the challenger | 1.31%, 1.07%, 1.13%, 1.15% | `reports/study/summary.json#books` | `python study/summary.py reports/study` |
 | Study, test: Chronos-2's loss against GARCH, share of days past the line | 4.6%, 1.37% | `reports/study/summary.json#chronos2` | `python study/summary.py reports/study` |
+| Daily challenger, practice: loss above the study's challenger | 0.7% | `reports/study/daily_practice.json#daily_loss_vs_study_percent` | `python study/daily_train.py RAW BOOK_FILE OUT_FOLDER` |
+| Daily challenger, live book's past: days, loss against the live model, ends of the 95% interval | 2,678, 5.6%, 11.9%, 0.04% | `reports/study/daily_check.json` | `python study/daily_check.py` |
+| Daily challenger, live book's past: bad days, live model's bad days, bad days expected | 28, 34, 26.8 | `reports/study/daily_check.json` | `python study/daily_check.py` |
 
 Example row, for the format only:
 `| Test AUC | 0.58 (0.55 to 0.61) | reports/metrics.json#auc | make eval |`

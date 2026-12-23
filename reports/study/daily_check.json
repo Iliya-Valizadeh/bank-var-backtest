@@ -1,0 +1,21 @@
+{
+ "days": 2678,
+ "breaches_expected": 26.8,
+ "challenger": {
+  "breaches": 28,
+  "kupiec_p": 0.8141,
+  "christoffersen_p": 0.2991
+ },
+ "live_model": {
+  "breaches": 34,
+  "kupiec_p": 0.1783,
+  "christoffersen_p": 0.0762
+ },
+ "challenger_loss_vs_live_model_percent": -5.62,
+ "range_95_percent": [
+  -11.92,
+  -0.04
+ ],
+ "first_day": "2016-01-04",
+ "last_day": "2026-12-18"
+}
