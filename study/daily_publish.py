@@ -28,6 +28,9 @@ def main(now=None):
     if now.time() < live.CLOSE:  # a half-finished day must never be treated as a closed one
         today = pd.Timestamp(now.date())
         book, spy = book[book.index < today], spy[spy.index < today]
+    if live.too_late(book.index[-1], now):
+        print("The newest close is not in yet, so nothing is published.")
+        return
     last, line = daily.forecast(book, 100 * spy.pct_change().dropna(), daily.vix_now())
     row = {
         "published_at": pd.Timestamp(now).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"),
