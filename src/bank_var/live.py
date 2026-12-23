@@ -25,7 +25,6 @@ from bank_var.multi_asset import MAIN_MODEL, weighted
 from bank_var.var_models import VAR_LEVEL, all_models
 
 FOLDER = Path("reports/live")
-FIELDS = ["published_at", "data_through", "var_pct", "es_pct", "simple_var_pct"]
 TORONTO = ZoneInfo("America/Toronto")
 OPEN, CLOSE = time(9, 30), time(16, 30)
 # Enough calendar days to fill the 500-day window. The Bank of Canada's currency rates are
@@ -100,7 +99,7 @@ def add(path: Path, row: dict[str, str]) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     new = not path.exists()
     with path.open("a", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, FIELDS, lineterminator="\n")
+        writer = csv.DictWriter(handle, list(row), lineterminator="\n")
         if new:
             writer.writeheader()
         writer.writerow(row)
