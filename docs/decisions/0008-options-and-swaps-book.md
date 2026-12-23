@@ -5,7 +5,7 @@ Date: 2026-12-22. Status: accepted. Written and committed before any result was 
 ## Context
 
 Every book so far moves in a straight line with its prices. A bank's trading book does
-not. An [option](../glossary.md#option) that was sold can lose little on a normal day and
+not. A [put option](../glossary.md#put-option) that was sold can lose little on a normal day and
 a lot on a bad one, so a risk model that only looks at small moves can miss it.
 
 ## Decision
@@ -21,11 +21,11 @@ The book holds three positions, set up again at the same size every evening:
 Four ways to get the next day's 99% [value at risk (VaR)](../glossary.md#value-at-risk-var),
 each from the last 500 days of market moves:
 
-1. **Delta.** The first-order effect of each move.
-2. **Delta-gamma-vega.** Adds the curve of the option and the change in volatility.
-3. **Full pricing.** Every position is priced again under each of the 500 moves.
-4. **Full pricing, scaled.** The same, with old moves scaled to today's volatility
-   (Hull and White, 1998, decay 0.94).
+1. Delta: the first-order effect of each move.
+2. Delta-gamma-vega: adds the curve of the option and the change in volatility.
+3. [Full pricing](../glossary.md#full-pricing): every position is priced again under each of the 500 moves.
+4. Full pricing, scaled: the same, with old moves scaled to today's volatility
+   (Hull and White, 1998, decay 0.94). <!-- not-a-claim -->
 
 The real result for the day is the full price of last night's book at today's market.
 
@@ -34,8 +34,8 @@ seven-asset book. I expect number 1 to fail badly.
 
 Each model is judged with the Kupiec and Christoffersen tests, the Basel zones and a formal
 test of [expected shortfall](../glossary.md#expected-shortfall-es) (Acerbi and Szekely, 2014, second test),
-with p-values from 2,000 simulated histories. The first two models are also compared with
-full pricing using the Basel profit and loss attribution test (MAR32), in separate blocks of
+with p-values from 2,000 simulated histories. The first two models are also compared with <!-- not-a-claim -->
+full pricing using the Basel [profit and loss attribution](../glossary.md#profit-and-loss-attribution) test (MAR32), in separate blocks of
 250 days.
 
 ## Consequences

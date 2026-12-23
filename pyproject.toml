@@ -1,7 +1,7 @@
 [project]
 name = "bank-var-backtest"
 version = "0.1.0"
-description = "Daily value at risk for a book of six Canadian bank stocks, backtested against the losses that followed."
+description = "Daily market risk for books of stocks, bonds, currencies, options and swaps, backtested and published live."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Iliya Valizadeh" }]
@@ -13,6 +13,7 @@ dependencies = [
     "openpyxl>=3.1.5",
     "pandas>=3.1.2",
     "python-pptx>=1.0",
+    "scipy>=1.11",
     "yfinance>=1.8.0",
 ]
 
@@ -54,7 +55,7 @@ strict = true
 files = ["src", "tests", "terminal"]
 
 [[tool.mypy.overrides]]
-module = ["yfinance", "openpyxl", "openpyxl.*"]
+module = ["yfinance", "openpyxl", "openpyxl.*", "scipy", "scipy.*"]
 ignore_missing_imports = true
 
 # python-pptx has inline types for only part of its code.

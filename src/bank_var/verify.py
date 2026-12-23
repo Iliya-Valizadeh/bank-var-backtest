@@ -19,7 +19,7 @@ from typing import Any
 
 import pandas as pd
 
-from bank_var import backtest, boc, evaluate, prices
+from bank_var import backtest, boc, evaluate, options_book, prices
 from bank_var.var_models import VAR_LEVEL
 
 REPORTS = Path("reports")
@@ -76,6 +76,32 @@ def check_multi_asset(reports: Path) -> list[str]:
     return check_flags(as_book(multi), flags)
 
 
+def check_options_book(reports: Path) -> list[str]:
+    """Rebuild the options book results from its daily file. The simulated p-value is skipped."""
+    results = reports / "options_book.json"
+    if not results.exists():
+        return []
+    published = json.loads(results.read_text(encoding="utf-8"))
+    table = pd.read_csv(reports / "options_book_daily.csv", index_col="date", parse_dates=True)
+    print(f"options book: rebuilt {len(options_book.MODELS)} models over {len(table)} days")
+    for body in published["models"].values():
+        body.pop("es_test")
+    rebuilt = {
+        "scored_days": len(table),
+        "models": options_book.judge(table),
+        "worst_day": options_book.worst_day(table),
+        "attribution": {
+            name: options_book.attribution(table["result"].to_numpy(), simple)
+            for name, simple in options_book.explained(table).items()
+        },
+    }
+    return [
+        f"options book: {key} does not match a rebuild"
+        for key, value in rebuilt.items()
+        if published[key] != value
+    ]
+
+
 def check_hashes(metrics: dict[str, Any], price_file: Path, yield_file: Path) -> list[str]:
     """Compare local raw files with the hashes the published run recorded."""
     problems = []
@@ -94,6 +120,7 @@ def main(reports: Path = REPORTS) -> int:
     problems = check_flags(metrics, flags)
     print(f"flags: rebuilt {flags.shape[1]} columns over {len(flags)} days from exceptions.csv")
     problems += check_multi_asset(reports)
+    problems += check_options_book(reports)
     present = [p for p in (prices.CACHE, boc.CACHE) if p.exists()]
     problems += check_hashes(metrics, prices.CACHE, boc.CACHE)
     if present:
