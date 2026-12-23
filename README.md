@@ -10,11 +10,11 @@ Two books were tested on every trading day since early 2008, with the crisis and
 Covid crash in them. Here is what came out:
 
 - A sold option can hide its risk. I built a book with an S&P 500 option, an interest
-  rate swap and a currency forward. A model that only looks at small moves was beaten on
-  167 days when 46 were expected. Pricing everything again under each past move was beaten
-  on 44, and passes.
+  rate swap and a currency forward. Delta VaR had 167
+  [exceptions](docs/glossary.md#exception) when 46 were expected. [Full revaluation](docs/glossary.md#full-pricing) had 44 and
+  passes the Kupiec and expected shortfall tests.
 - A bad price can hide a failure. Yahoo's US dollar price is filed a day late. On it, the
-  best model for the seven assets passes with 56 bad days. I checked it against the Bank of
+  best model for the seven assets passes with 56 exceptions. I checked it against the Bank of
   Canada, moved to the Federal Reserve's rates, and it had 61. The test allows 59.
 - A crisis costs more than the weights suggest. A repeat of 2020 would cost the seven-asset
   book 15.81% of its value. Bank stocks are 35% of the money and 57.83% of the risk.
@@ -39,6 +39,14 @@ make report   # fetches everything and rebuilds every number (slow)
 
 ## Result
 
+| | Options and swaps book | Seven-asset book |
+|---|---|---|
+| Positions | Sold S&P 500 put with a delta hedge, five-year receive-fixed swap, bought US dollar forward | 35% bank stocks, 15% US stocks, 25% bond, 10% US dollars, 5% each in euros, gold and commodities |
+| VaR and ES | 99% one-day VaR and 97.5% ES | The same |
+| Main model | Full revaluation of 500 past moves, scaled by EWMA volatility (decay 0.94) | GARCH(1,1) with a constant mean and normal errors on the book's return, refitted every 21 days, then 500 filtered past shocks | <!-- not-a-claim -->
+| Pricing | Black-Scholes for the put, a bootstrapped Canada curve for the swap, interest parity for the forward | A new 10-year par bond each day, priced from its yield. Funds and stocks at adjusted closes |
+| ES test | Acerbi and Szekely's second test, 2,000 simulations | Real loss over forecast ES | <!-- not-a-claim -->
+
 ### Options and swaps
 
 Each evening the book sells a one-month S&P 500 put on US$10 million of index and
@@ -48,41 +56,39 @@ design was [committed](docs/decisions/0008-options-and-swaps-book.md) before the
 
 ![Daily result of the options book against two 99% limits](reports/figures/options_book.png)
 
-| Model | Bad days (46 expected) | Kupiec p | Bunching p | Shortfall test p | Red-zone days |
+| Model | Exceptions (46 expected) | Kupiec p | Christoffersen p | ES test p | Red-zone days |
 |---|---|---|---|---|---|
-| Delta only ([baseline](docs/glossary.md#baseline)) | 167 | 0.0000 | 0.0000 | 0.0005 | 1,700 |
+| Delta ([baseline](docs/glossary.md#baseline)) | 167 | 0.0000 | 0.0000 | 0.0005 | 1,700 |
 | Delta plus [gamma and vega](docs/glossary.md#gamma-and-vega) | 64 | 0.0120 | 0.0730 | 0.0635 | 63 |
-| [Full pricing](docs/glossary.md#full-pricing) | 44 | 0.7608 | 0.0084 | 0.8381 | 0 |
-| Full pricing, moves scaled to today's volatility | 44 | 0.7608 | 0.0084 | 0.9000 | 0 |
+| Full revaluation, 500-day historical | 44 | 0.7608 | 0.0084 | 0.8381 | 0 |
+| Full revaluation, scaled to current volatility (main model) | 44 | 0.7608 | 0.0084 | 0.9000 | 0 |
 
-- On 2020-03-16 the book lost C$548,774. The delta limit that day was C$36,065, and the scaled
-  full pricing limit was C$803,662. Most of the loss came from volatility (C$371,737) and
-  gamma (C$222,813), which a delta model cannot see.
+- On 2020-03-16 the book lost C$548,774. Delta VaR that day was C$36,065, and the main
+  model's was C$803,662. Most of the loss came from volatility (C$371,737) and
+  gamma (C$222,813), which delta cannot see.
 - The Basel [attribution test](docs/glossary.md#profit-and-loss-attribution) agrees. Delta alone
   is green in 11 of 18 blocks of 250 days. With gamma and vega it is green in all 18.
-- Full pricing gets the count right but not the timing. Its bad days still bunch, so in a
-  sudden sell-off it is a day late.
-- The two full pricing rows have the same count by chance. They share only 23 of those days.
+- Full revaluation gets the count right but not the timing. Its exceptions still cluster, so
+  in a sudden sell-off it is a day late.
+- The last two rows have the same count by chance. They share only 23 of those days.
 
 ### Seven assets
 
 Seven assets, all in Canadian dollars, scored from 2008-02-20 to 2026-12-18. Each day's
 99% limit uses only the days before it.
 
-| Model | Bad days | Kupiec p | Bunching p | Most in 250 days | Red-zone days | Tail ratio |
+| Model | Exceptions | Kupiec p | Christoffersen p | Most in 250 days | Red-zone days | ES ratio |
 |---|---|---|---|---|---|---|
 | Historical, 250 days | 78 | 0.0000 | 0.0000 | 13 | 430 | 1.09 |
 | Historical, 500 days | 72 | 0.0004 | 0.0000 | 19 | 440 | 1.07 |
 | Normal, 250 days (baseline) | 104 | 0.0000 | 0.0000 | 15 | 697 | 1.22 |
 | [GARCH](docs/glossary.md#garch) filtered, 500 days | 61 | 0.036 | 0.2555 | 8 | 0 | 1.04 |
 
-- "Bad days" are [exceptions](docs/glossary.md#exception), days when the loss beat the
-  limit. The [Kupiec test](docs/glossary.md#kupiec-test) accepts 34 to 59 of them.
-- "Bunching p" is the [Christoffersen test](docs/glossary.md#christoffersen-test). A small
-  value means bad days come in clusters.
+- The [Kupiec test](docs/glossary.md#kupiec-test) checks the number of exceptions and accepts 34 to 59.
+  The [Christoffersen test](docs/glossary.md#christoffersen-test) checks that they do not cluster.
 - "Red-zone days" sat in the red [traffic light zone](docs/glossary.md#traffic-light-zones),
   where Basel adds the most capital.
-- "Tail ratio" compares the real loss on the worst days with the forecast
+- "ES ratio" compares the real loss on the worst days with the forecast
   [expected shortfall (ES)](docs/glossary.md#expected-shortfall-es). Above 1 means the
   forecast was too small.
 
@@ -101,26 +107,9 @@ formulas and four PowerPoint slides, both built by `make pack`.
 
 ### An AI agent that checks the prices
 
-The late dollar price made me ask who checks the data. So I built an agent that does. It is
-a small Gemini model with six read-only tools. It picks what to look at, writes down what
-it saw for each kind of error, and then files a report.
-
-I planted errors in real price tables and scored it once on 48 cases it had never seen,
-next to fixed rules on the same tables:
-
-| | Errors found | False alarms | Clean tables left alone |
-|---|---|---|---|
-| AI agent | 27 of 35 | 1 | 12 of 13 |
-| Fixed rules | 33 of 35 | 17 | 11 of 13 |
-
-The rules catch more, but they also call normal days errors, most of all in March 2020.
-The agent looks at the other series first and leaves those days alone. Its weak spot is a
-single wrong price that comes straight back, where it found 1 of 7. Next I would let the
-rules flag and the agent decide.
-
-On the practice cases two changes took it from 10 to 14 of 15 errors. I made the
-instructions clearer, and I made it write one line of evidence for each check before its
-verdict.
+The late dollar price made me ask who checks the data, so I built an agent that does. On 48
+unseen price tables it found 27 of 35 planted errors with 1 false alarm. Fixed rules found
+33 with 17 false alarms. How it works and where it fails: [docs/data_agent.md](docs/data_agent.md).
 
 ### The first two books
 
@@ -159,7 +148,7 @@ flowchart LR
     B[Central bank yields and currencies] --> C
     C --> D[Four books]
     D --> E[VaR and ES from the days before]
-    E --> F[Bad days and tests]
+    E --> F[Exceptions and tests]
     D --> S[Stress scenarios]
     F --> G[Reports, Excel and slides]
     S --> G
@@ -178,7 +167,7 @@ flowchart LR
 
 ## What's weak
 
-1. The pass or fail calls sit close to the line. A few bad days more or less flip a
+1. The pass or fail calls sit close to the line. A few exceptions more or less flip a
    verdict, as the late dollar price showed.
 2. The books, the risk limits and the scenarios are mine. The option uses one volatility for
    all strikes, so a real crash would cost it more.

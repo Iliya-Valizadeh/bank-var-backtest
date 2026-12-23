@@ -104,7 +104,7 @@ fixed rate gains when rates fall.
 
 ## Full pricing
 
-Working out a position's value again from scratch under each market move, instead of
+Also called full revaluation. Working out a position's value again from scratch under each market move, instead of
 estimating it from a few sensitivities.
 
 ## Profit and loss attribution
