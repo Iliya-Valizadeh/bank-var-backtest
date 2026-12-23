@@ -1,0 +1,25 @@
+# 0007: Publish the forecast before the day starts
+
+Date: 2026-12-22. Status: accepted.
+
+## Context
+
+A backtest is run after the fact. Even an honest one was built by someone who had seen the
+history. A forecast that is public before the market opens cannot be adjusted later.
+
+## Decision
+
+A scheduled job runs each weekday at 11:17 UTC, before Toronto opens. It adds one line to
+`reports/live/forecasts.csv` with the next trading day's 99% [value at risk
+(VaR)](../glossary.md#value-at-risk-var) for the seven-asset book. Then it scores the
+line before it.
+
+- The program refuses to add a line while the market is open.
+- A line is never edited, even if the data source corrects an old price.
+- No verdict is given before 250 scored days, the length of the Basel check.
+- Currencies come from the Bank of Canada, which posts them the same afternoon. The
+  Federal Reserve's come out weekly, too late for a daily forecast.
+
+## Consequences
+
+If a download fails, that day has no forecast. The gap stays visible in the file.

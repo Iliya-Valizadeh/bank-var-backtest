@@ -1,0 +1,46 @@
+name: Live forecast
+
+# Every weekday before the Toronto market opens, publish the next loss limit and score the
+# last one. The program refuses to publish while the market is open, so a late run adds
+# nothing. A failed download fails the run, and that day simply has no forecast.
+
+on:
+  schedule:
+    - cron: "17 11 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install pinned packages
+        run: uv sync --locked
+
+      - name: Publish the next forecast and score the last one
+        run: make live
+
+      - name: Commit the new line
+        run: |
+          git add reports/live
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Live forecast $(date -u +%Y-%m-%d)"
+          git push || (git pull --rebase && git push)
