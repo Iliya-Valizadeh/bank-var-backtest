@@ -6,7 +6,7 @@ Newest forecast and the score so far: [reports/live](reports/live/README.md). It
 
 ![Each day's return against the limit published before it](reports/live/live.png)
 
-Two books were tested on every trading day since early 2008, with the crisis and the
+Three books were tested on every trading day since early 2008, with the crisis and the
 Covid crash in them. Here is what came out:
 
 - A sold option can hide its risk. I built a book with an S&P 500 option, an interest
@@ -16,6 +16,9 @@ Covid crash in them. Here is what came out:
 - A bad price can hide a failure. Yahoo's US dollar price is filed a day late. On it, the
   best model for the seven assets passes with 56 exceptions. I checked it against the Bank of
   Canada, moved to the Federal Reserve's rates, and it had 61. The test allows 59.
+- A hedge can fail when it is needed. I added a corporate bond with a
+  [credit default swap](docs/glossary.md#credit-default-swap) covering 60% of it. In the Federal
+  Reserve's 2026 market shock the swap pays back only 23.2% of what the bond loses on credit.
 - A crisis costs more than the weights suggest. A repeat of 2020 would cost the seven-asset
   book 15.81% of its value. Bank stocks are 35% of the money and 57.83% of the risk.
 
@@ -25,7 +28,8 @@ A bank must say how much it could lose tomorrow on a bad day. That number is cal
 [value at risk (VaR)](docs/glossary.md#value-at-risk-var). This repo works it out four
 ways for two sample books: one of stocks, a bond, currencies, gold and commodities, and one
 with an option, a swap and a currency forward. Then it counts how often the real loss was worse. A good model is beaten
-about once in a hundred days, and those days should not come in a row.
+about once in a hundred days, and those days should not come in a row. A third book adds
+credit. For that one it also works out the capital a Canadian bank would have to hold.
 
 ## Try it
 
@@ -71,6 +75,33 @@ design was [committed](docs/decisions/0008-options-and-swaps-book.md) before the
 - Full revaluation gets the count right but not the timing. Its exceptions still cluster, so
   in a sudden sell-off it is a day late.
 - The last two rows have the same count by chance. They share only 23 of those days.
+
+### A desk with credit risk: capital and the Fed's shock
+
+The desk holds the options and swaps book plus US$5 million of a Baa corporate bond and
+US$3 million of default protection on it. I
+[wrote the design down](docs/decisions/0009-capital-and-credit.md) and committed it before the first run.
+
+![Capital, the Fed's shock, ten bad days and one bad day for the same desk](reports/figures/desk_capital.png)
+
+| On 2026-12-18, in Canadian dollars | |
+|---|---|
+| 99% VaR for the next day | 404,567 |
+| 97.5% ES over ten days | 1,232,545 |
+| Loss in the Fed's 2026 severely adverse market shock | 2,415,738 |
+| Capital under OSFI's [standardized approach](docs/glossary.md#standardized-approach) | 2,501,851 |
+
+- Before the run I wrote down the order I expected: ten bad days, then the Fed's shock, then
+  the capital. It came out that way.
+- The option is delta hedged, so its delta charge is zero. Its
+  [curvature](docs/glossary.md#curvature) is still 42.5% of all the capital.
+- The daily limit had 44 exceptions in 4,604 days, with 46.0 expected. It passes both Kupiec
+  (p = 0.7608) and Christoffersen (p = 0.4428).
+- The rule barely reacts to a crisis. Over 220 dates since 2008 the highest capital was 1.5
+  times the lowest. The daily VaR went up 30.9 times and peaked on 2020-03-17.
+- The capital code gives the same answers as the examples printed in OSFI's guideline. A
+  separate program [written in R](r/challenger.R) works out the capital and the coverage tests
+  again on every commit.
 
 ### Seven assets
 
@@ -146,12 +177,14 @@ tables are in [docs/first_two_books.md](docs/first_two_books.md).
 flowchart LR
     A[Stock and fund prices] --> C[Daily returns in Canadian dollars]
     B[Central bank yields and currencies] --> C
-    C --> D[Four books]
+    C --> D[Five books]
     D --> E[VaR and ES from the days before]
     E --> F[Exceptions and tests]
     D --> S[Stress scenarios]
+    D --> K[Regulatory capital, checked in R]
     F --> G[Reports, Excel and slides]
     S --> G
+    K --> G
     E --> L[Live forecast each weekday]
 ```
 
@@ -160,6 +193,8 @@ flowchart LR
 2. `bonds.py` prices a 10-year bond from the yield each day to get its return.
 3. `var_models.py` makes each day's VaR and ES from the 250 or 500 days before it.
 4. `pricing.py` prices the option, the swap and the forward. `options_book.py` tests that book.
+   `credit.py` prices the bond and the default swap. `desk.py` tests the whole desk, and
+   `capital.py` holds the regulator's rule.
 5. `backtest.py` marks exceptions and runs the Kupiec and Christoffersen tests.
 6. `multi_asset.py` and `evaluate.py` write the numbers and the charts. Raw data is never
    committed.
@@ -170,7 +205,8 @@ flowchart LR
 1. The pass or fail calls sit close to the line. A few exceptions more or less flip a
    verdict, as the late dollar price showed.
 2. The books, the risk limits and the scenarios are mine. The option uses one volatility for
-   all strikes, so a real crash would cost it more.
+   all strikes, so a real crash would cost it more. The credit spread comes from an index of
+   long bonds, because daily default swap prices are not free.
 3. The live record is young. It needs 250 scored days before it says anything about the
    model.
 4. The agent was tested on planted errors, one per table. Real errors can be messier. It
@@ -199,6 +235,7 @@ The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 | `data/` | Small data files, or scripts that download the data |
 | `docs/` | Evaluation plan, decisions, glossary and the four kinds of docs |
 | `Makefile` | One command for each step: setup, lint, test, eval, demo |
+| `r/` | An R program that recomputes the capital and the coverage tests |
 | `reports/` | Generated results, including metrics.json |
 | `src/` | The package code |
 | `terminal/` | Code and formulas for the Bloomberg terminal test; no data |

@@ -318,3 +318,43 @@ def options_book(table: pd.DataFrame, path: Path) -> None:
         frameon=False, fontsize=7.5, loc="upper center", ncols=4, bbox_to_anchor=(0.47, -0.08)
     )
     _save(fig, path)
+
+
+def desk_capital(evening: dict[str, Any], path: Path) -> None:
+    """How much each measure asks for, and what the capital number is made of."""
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    _style(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID, linewidth=0.6)
+    capital = evening["capital"]
+    simple = {
+        "Loss limit for one day (99% VaR)": evening["next_day"]["var"],
+        "Average bad ten days (97.5% ES)": evening["ten_day_es"],
+        "Loss in the Fed's 2026 shock": -evening["fed_shock"]["result"],
+    }
+    for name, value in simple.items():
+        ax.barh(name, value / 1000, color=PNL, height=0.6)
+    names = {
+        "index_curvature": ("Big index moves", "#f47230"),
+        "credit_delta": ("Credit spreads", "#257de0"),
+        "default": ("A default", "#dc3c3d"),
+        "index_vega": ("Volatility", "#f2a600"),
+        "dollar_delta": ("Dollar", "#00b894"),
+        "rates_delta": ("Interest rates", "#7a5cc9"),
+    }
+    left = 0.0
+    parts = sorted(names, key=lambda n: -capital["by_part"][n])
+    for part in parts:
+        label, colour = names[part]
+        size = capital["by_part"][part] / 1000
+        ax.barh("Capital the rule asks for", size, left=left, color=colour, label=label, height=0.6)
+        left += size
+    for row, value in enumerate([*simple.values(), capital["total"]]):
+        ax.text(value / 1000, row, f"  {value / 1000:,.0f}", va="center", fontsize=8, color=INK)
+    ax.set_xlabel("Thousand Canadian dollars", fontsize=8, color=INK_2)
+    ax.set_title(
+        f"The same desk on {evening['date']}, measured four ways",
+        loc="left", fontsize=11, color=INK,
+    )  # fmt: skip
+    ax.legend(frameon=False, fontsize=7.5, loc="upper center", ncols=6, bbox_to_anchor=(0.4, -0.2))
+    _save(fig, path)

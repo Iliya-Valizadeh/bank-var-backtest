@@ -104,20 +104,20 @@ class Book:
         value = pricing.forward(market[:, 2], self.forward_rate, time, market[:, 4], market[:, 3])
         return FORWARD_USD * value
 
-    def full(self, change: np.ndarray) -> np.ndarray:
-        """Gain of each product one trading day later, every position priced again.
+    def full(self, change: np.ndarray, aged: float = pricing.DAY) -> np.ndarray:
+        """Gain of each product after `aged` years, every position priced again.
 
         Rows are market moves, columns follow `PRODUCTS`, in Canadian dollars.
         """
         market = shift(self.state, change)
-        option = -self.units * (self._put(market, OPTION_TIME - pricing.DAY) - self.premium)
+        option = -self.units * (self._put(market, OPTION_TIME - aged) - self.premium)
         hedge = self.units * self.greeks.delta * (market[:, 0] - self.state[0])
         return np.column_stack(
             [
                 option * market[:, 2],
                 hedge * market[:, 2],
-                self._swap(market, pricing.DAY),
-                self._forward(market, FORWARD_TIME - pricing.DAY),
+                self._swap(market, aged),
+                self._forward(market, FORWARD_TIME - aged),
             ]
         )
 

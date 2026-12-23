@@ -36,6 +36,17 @@ jobs:
       - name: Demo runs with no downloads or keys
         run: make demo
 
+  r-challenger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install R
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq r-base-core r-cran-jsonlite
+
+      - name: Recompute the desk's capital and the coverage tests in R
+        run: make r-check
+
   web-links:
     runs-on: ubuntu-latest
     steps:

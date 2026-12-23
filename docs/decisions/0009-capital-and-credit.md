@@ -4,7 +4,7 @@ Date: 2026-12-22. Status: accepted. Written and committed before any result was 
 
 ## Context
 
-A bank's trading book does not get its capital from VaR alone. Canadian banks follow
+A bank's trading book does not get its capital from [VaR](../glossary.md#value-at-risk-var) alone. Canadian banks follow
 chapter 9 of OSFI's Capital Adequacy Requirements (2027 version used here). Royal Bank's
 [third-quarter 2026 report](https://www.rbc.com/investor-relations/_assets-custom/pdf/2026q3pillar3.pdf)
 (table MR1) shows it uses the [standardized approach](../glossary.md#standardized-approach), and that
@@ -27,19 +27,19 @@ so only their profit or loss carries currency risk.
 
 Three things are measured:
 
-1. **VaR.** The same 99% VaR and 97.5% expected shortfall as the main model of 0008 (full
+1. The daily limit: the same 99% VaR and 97.5% [expected shortfall](../glossary.md#expected-shortfall-es) as the main model of 0008 (full
    pricing of 500 past moves, scaled to today's volatility), with the same tests. <!-- not-a-claim -->
-2. **Capital.** The standardized approach on the last day and on every 21st day before it:
-   delta, vega and [curvature](../glossary.md#curvature) for interest rates, credit spreads,
+2. The capital: the standardized approach on the last day and on every 21st day before it:
+   [delta](../glossary.md#delta), vega and [curvature](../glossary.md#curvature) for interest rates, credit spreads,
    shares and currencies, under the low, medium and high correlation cases, plus the
    [default risk charge](../glossary.md#default-risk-charge). The residual risk add-on is zero, because
-   plain options, swaps and default swaps are outside it (paragraphs 262 and 264).
-3. **The Fed's shock.** The 2026 severely adverse market shock, applied to the last day's
+   plain options, swaps and default swaps are outside it (paragraphs 262 and 264). <!-- not-a-claim -->
+3. The Fed's shock: the 2026 severely adverse market shock, applied to the last day's
    desk and split by cause. The Fed gives bonds and default swaps different spread moves, and
    both are used as given.
 
 Choices the rule leaves open: rate and dollar weights are divided by the square root of two
-(paragraphs 156 and 200), curvature covers the option only (paragraph 114), the bond's issuer
+(paragraphs 156 and 200), curvature covers the option only (paragraph 114), the bond's issuer <!-- not-a-claim -->
 is an industrial company (bucket 4), and the index is spread over 500 equal names for default risk. <!-- not-a-claim -->
 
 What I expect: the delta hedge will remove the option's delta charge and leave curvature as

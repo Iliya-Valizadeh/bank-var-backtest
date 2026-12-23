@@ -1,0 +1,123 @@
+{
+  "data": {
+    "source": "Yahoo Finance, Bank of Canada and Federal Reserve, fetched at run time",
+    "sha256": {
+      "desk_DBAA.csv": "1ffa8494b98ed9bfd9cc455df789d938c6718cca5465295b529e3e51c8326fd0",
+      "desk_DGS10.csv": "1d341b4cafd1ff6201f8b5d494a796bd636e76ad6ce3632a7c1cd8df898d09ec",
+      "desk_DGS2.csv": "c6a301a5588023fbd4aee3a31b2336b82e0fb47b77f2f6c9d2125ea20585d007",
+      "desk_DGS3.csv": "ed495beb6046ece31defa78d026a5a40663c9fde1e277aaf112f2dc1a346d41a",
+      "desk_DGS5.csv": "9e3273ef38b3cc7024b736ee94cef6aa72f39dac7e674a25e194fc3ce661cefd",
+      "options_BD.CDN.2YR.DQ.YLD.csv": "fa4749e752c1a18b1d826b1de8f4ec412a699d8b1211cf5631d4c866379b6b25",
+      "options_BD.CDN.3YR.DQ.YLD.csv": "d6976ba3b6534e3768fb9f226c6699905dad83890c874a0528de02ce37576d78",
+      "options_BD.CDN.5YR.DQ.YLD.csv": "2545737a000d0569eccc14ad825378e9bcc28c568a3468eea3ba91c29ae2d676",
+      "options_DEXCAUS.csv": "bc01946fcb07c4a467d2f5ca6c6669dee7254ea2d0839465b92723174310a2bd",
+      "options_DGS3MO.csv": "ad8b886ce093ccbef0f8ad6245a0f31cf4d70dfe4d4f653cb49def876eaf81ea",
+      "options_index.csv": "d4e40f3fa846f3d632fb565d418436ab859962d839c0f46a26da8eda026224f0",
+      "options_TB.CDN.90D.MID.csv": "2f94c2af140b80f3227af37cb843da6f96ab1e9e7ab18ddd3d945b9a17c147e3",
+      "options_VIXCLS.csv": "4c7eaac64365e502387023cd91faf30646a26cf03c858388fe1070768f2ec34a"
+    },
+    "days_with_every_market": 5105
+  },
+  "desk": {
+    "bond_usd": 5000000,
+    "protection_usd": 3000000
+  },
+  "first_scored_date": "2008-02-21",
+  "last_scored_date": "2026-12-18",
+  "scored_days": 4604,
+  "kupiec_no_reject_range": [
+    34,
+    59
+  ],
+  "daily": {
+    "exceptions": 44,
+    "expected": 46.0,
+    "exception_rate_pct": 0.96,
+    "kupiec_lr": 0.09,
+    "kupiec_p": 0.7608,
+    "christoffersen_ind_p": 0.4428,
+    "christoffersen_cc_p": 0.7112,
+    "back_to_back_exceptions": 1,
+    "zone_days": {
+      "green": 3765,
+      "amber": 590,
+      "red": 0
+    },
+    "max_250d_exceptions": 7,
+    "max_250d_window_end": "2013-06-07",
+    "latest_250d_exceptions": 4,
+    "latest_zone": "green",
+    "nonoverlapping_250d": {
+      "blocks": 18,
+      "green": 15,
+      "amber": 3,
+      "red": 0,
+      "worst": 6
+    },
+    "median_var": 105235,
+    "es_test": {
+      "statistic": 0.098,
+      "p": 0.913
+    }
+  },
+  "last_evening": {
+    "date": "2026-12-18",
+    "next_day": {
+      "var": 404567,
+      "es": 389765
+    },
+    "ten_day_es": 1232545,
+    "capital": {
+      "correlation_case": "high",
+      "by_part": {
+        "rates_delta": 494803,
+        "credit_delta": 383983,
+        "index_delta": 0,
+        "dollar_delta": 302491,
+        "index_vega": 124190,
+        "index_curvature": 1064177,
+        "rates_curvature": 33,
+        "default": 132174
+      },
+      "residual_add_on": 0,
+      "total": 2501851
+    },
+    "fed_shock": {
+      "source": "https://www.federalreserve.gov/supervisionreg/files/2026_Final_Severely_Adverse_Market_Shock_simplified-shocks.xlsx",
+      "result": -2415738,
+      "by_product": {
+        "option": -1488211,
+        "hedge": 311842,
+        "swap": -305474,
+        "forward": 119890,
+        "bond": -1294402,
+        "default_swap": 240617
+      },
+      "by_cause": {
+        "index": -1064177,
+        "volatility": -186684,
+        "dollar": 121927,
+        "rates": -575752,
+        "credit": -777173,
+        "moving_together": 66121
+      },
+      "credit_only": {
+        "bond": -1012283,
+        "default_swap": 235111
+      }
+    },
+    "index_curvature_share_pct": 42.5,
+    "protection_share_of_bond_pct": 60,
+    "protection_paid_back_pct": 23.2
+  },
+  "through_time": {
+    "capital_dates": 220,
+    "capital_lowest": 1723316,
+    "capital_highest": 2600857,
+    "capital_highest_over_lowest": 1.5,
+    "var_lowest": 36633,
+    "var_highest": 1130410,
+    "var_highest_over_lowest": 30.9,
+    "var_highest_date": "2020-03-17"
+  }
+}
