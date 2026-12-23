@@ -115,6 +115,8 @@ def main(raw_folder, out_folder, practice=False):
 def save(use, table, names, s, kind, folder, practice, left_out):
     """Write the scores, the daily losses and every number the write-up needs."""
     table.to_csv(folder / "scores.csv")
+    keep = ["date", "sid", "ret", "scale"] + [n + c for n in names for c in ("_q1", "_q2", "_es")]
+    use[keep].astype({c: "float32" for c in keep[2:]}).to_parquet(folder / "forecasts.parquet")
     L = pd.DataFrame(
         {n: score.daily(use, score.tick(use.ret, use[n + "_q1"]) / use.scale) for n in names}
     )

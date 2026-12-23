@@ -1,26 +1,44 @@
 {
  "years": "2000 to 2009",
- "source": "practice runs of study/, before the plan was committed",
+ "days": 2558,
+ "rows_scored": 156625,
+ "source": "full practice run of study/run.py --practice, before the plan was made public. Chronos-2 was scored on the same rows",
  "rows": {
   "challenger": {
-   "loss_vs_second_rival_percent": -3.781,
-   "breach_percent": 1.022,
-   "t": -3.91,
-   "kupiec_pass_percent": 93.75
+   "loss_vs_second_rival_percent": -3.342,
+   "breach_percent": 1.018,
+   "t": -4.24,
+   "kupiec_pass_percent": 95.313
   },
   "second_rival": {
    "loss_vs_second_rival_percent": 0,
-   "breach_percent": 1.286,
-   "kupiec_pass_percent": 67.188
+   "breach_percent": 1.248,
+   "kupiec_pass_percent": 79.688
+  },
+  "second_rival_with_steps_2_and_3": {
+   "loss_vs_second_rival_percent": -0.563,
+   "breach_percent": 1.002,
+   "kupiec_pass_percent": 81.25
   },
   "garch": {
-   "loss_vs_second_rival_percent": 1.666,
-   "breach_percent": 1.21,
+   "loss_vs_second_rival_percent": 1.984,
+   "breach_percent": 1.209,
    "kupiec_pass_percent": 87.5
   },
   "chronos2": {
-   "loss_vs_second_rival_percent": 3.25,
-   "breach_percent": 1.31
+   "loss_vs_second_rival_percent": 3.614,
+   "breach_percent": 1.318
   }
+ },
+ "books": {
+  "years": "2005 to 2009",
+  "days": 1259,
+  "loss_vs_plain_replay_percent": {
+   "garch": -22.417,
+   "second_rival": -24.13,
+   "challenger": -25.493
+  },
+  "plain_breach_percent": 2.257,
+  "challenger_breach_percent": 1.041
  }
 }

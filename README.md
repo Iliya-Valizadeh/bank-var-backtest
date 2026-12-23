@@ -240,6 +240,7 @@ The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 | `r/` | An R program that recomputes the capital and the coverage tests |
 | `reports/` | Generated results, including metrics.json |
 | `src/` | The package code |
+| `study/` | A test of new models on 64 markets. The plan is in `docs/study_plan.md` |
 | `terminal/` | Code and formulas for the Bloomberg terminal test; no data |
 | `tests/` | Unit and data tests |
 | `tools/` | Checks for claims, readability, writing style and links |

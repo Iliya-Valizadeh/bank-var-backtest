@@ -66,7 +66,8 @@ and 3. What is left between them comes from the learning.
 The main score is the [quantile loss](glossary.md#quantile-loss) of the 99% VaR, divided
 by the size of a normal day for that series so that oil and bonds count the same. Losses
 are added up for each day first, because markets fall together. A holiday when only one
-market is open then counts for little. That leaves about 4,200 separate days, not 260,000 separate rows. <!-- not-a-claim -->
+market is open then counts for little. That leaves
+about 4,300 separate days, not 270,000 separate rows. <!-- not-a-claim -->
 
 The challenger is tested in this order. A later test counts only if the one before it
 passed.
@@ -103,19 +104,29 @@ These numbers picked the settings, so they flatter the challenger. The test deci
 
 | 2000 to 2009 | Loss against the second rival | Days past the 1% line |
 |---|---|---|
-| Challenger | 3.8% lower | 1.02% |
-| Second rival | | 1.29% |
-| GARCH | 1.7% higher | 1.21% |
-| Chronos-2 | 3.3% higher | 1.31% |
+| Challenger | 3.3% lower | 1.02% |
+| Second rival with steps 2 and 3 | 0.6% lower | 1.00% |
+| Second rival | | 1.25% |
+| GARCH | 2.0% higher | 1.21% |
+| Chronos-2 | 3.6% higher | 1.32% |
+
+For the made-up books, rescaling cut the loss of plain replay by 22% with GARCH, 24% with
+the second rival and 25% with the challenger.
 
 Most settings I tried scored within half a point of each other. I kept small models,
 because bigger trees did worse and bigger networks did no better.
 
-## What changed from the first draft
+## What changed before the test
 
-The first draft had three problems, fixed before any score. US stocks alone say little
-about a bank, so I added currencies, bonds and oil. Plain GARCH was too easy a rival, so
-I added one that sees the VIX. Chronos-2 was part of the average, so I took it out.
+The first draft had three problems. US stocks alone say little about a bank, so I added
+currencies, bonds and oil. Plain GARCH was too easy a rival, so I added one that sees the
+VIX. Chronos-2 was part of the average, so I took it out.
+
+A last check of the code then found timing mistakes. Step 3 mixed markets that are priced
+at different hours, so a stock crash could reach a currency forecast hours too early.
+Around holidays a few forecasts saw a stock close they shouldn't have. I fixed both, gave
+the second rival eight years to learn from instead of four, and ran practice again. The
+challenger's lead over it went from 3.8% to 3.3%. <!-- not-a-claim -->
 
 ## If it loses
 

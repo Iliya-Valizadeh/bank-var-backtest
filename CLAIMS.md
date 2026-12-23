@@ -101,10 +101,12 @@ red-zone windows and [ES](docs/glossary.md#expected-shortfall-es) ratio. Each va
 | Study: trees, days of surprises, books | 200, 500, 100 | `study/run.py` | `python study/run.py RAW OUT --practice` |
 | Study: average days in a redrawn block | 60 | `study/score.py` | `python study/run.py RAW OUT --practice` |
 | Study: level of the interval, share beyond the lower line | 95%, 2.5% | `docs/study_plan.md` | set in the plan |
-| Study, practice: challenger's loss against the second rival, share of days past the line | 3.8%, 1.02% | `reports/study/practice.json#rows.challenger` | `python study/run.py RAW OUT --practice` |
-| Study, practice: second rival's share of days past the line | 1.29% | `reports/study/practice.json#rows.second_rival` | `python study/run.py RAW OUT --practice` |
-| Study, practice: GARCH's loss against the second rival, share of days past the line | 1.7%, 1.21% | `reports/study/practice.json#rows.garch` | `python study/run.py RAW OUT --practice` |
-| Study, practice: Chronos-2's loss against the second rival, share of days past the line | 3.3%, 1.31% | `reports/study/practice.json#rows.chronos2` | `python study/run.py RAW OUT --practice` |
+| Study, practice: challenger's loss against the second rival, share of days past the line | 3.3%, 1.02% | `reports/study/practice.json#rows.challenger` | `python study/run.py RAW OUT --practice` |
+| Study, practice: second rival's share of days past the line | 1.25% | `reports/study/practice.json#rows.second_rival` | `python study/run.py RAW OUT --practice` |
+| Study, practice: GARCH's loss against the second rival, share of days past the line | 2.0%, 1.21% | `reports/study/practice.json#rows.garch` | `python study/run.py RAW OUT --practice` |
+| Study, practice: Chronos-2's loss against the second rival, share of days past the line | 3.6%, 1.32% | `reports/study/practice.json#rows.chronos2` | `python study/run.py RAW OUT --practice` |
+| Study, practice: second rival with the challenger's last two steps, loss and share of days past the line | 0.6%, 1.00% | `reports/study/practice.json#rows.second_rival_with_steps_2_and_3` | `python study/run.py RAW OUT --practice` |
+| Study, practice: books, loss under plain replay with GARCH, the second rival and the challenger | 22%, 24%, 25% | `reports/study/practice.json#books.loss_vs_plain_replay_percent` | `python study/run.py RAW OUT --practice` |
 
 Example row, for the format only:
 `| Test AUC | 0.58 (0.55 to 0.61) | reports/metrics.json#auc | make eval |`
