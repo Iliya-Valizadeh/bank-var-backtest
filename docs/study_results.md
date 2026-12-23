@@ -3,6 +3,11 @@
 The question was whether one [VaR](glossary.md#value-at-risk-var) model taught by 64
 markets can beat a [GARCH](glossary.md#garch) model fitted to each market alone. It can.
 
+The challenger is an average of four parts: a straight line, small
+[decision trees](glossary.md#decision-trees) and small
+[neural networks](glossary.md#neural-network) that learn from all 64 series, and the second
+rival below, which is a stronger GARCH.
+
 The [plan](study_plan.md), the settings and the code were committed before the test years
 were scored. The test ran once, on January 2010 to October 2026.
 

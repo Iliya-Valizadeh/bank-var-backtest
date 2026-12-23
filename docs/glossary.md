@@ -121,6 +121,7 @@ company defaults. It gains value when the market gets more worried about that co
 
 The fixed recipe regulators give banks for working out market risk capital. The rule sets the
 size of every shock and every correlation, so two banks with the same positions get the same number.
+It comes from Basel's Fundamental Review of the Trading Book, which most banks call FRTB.
 
 ## Curvature
 
