@@ -8,7 +8,8 @@ git tag.
 
 ### Added
 
-- A study of one VaR model taught by 64 markets, scored once on 2010 to 2026 after its
+- A study of one [VaR](docs/glossary.md#value-at-risk-var) model taught by 64 markets, scored
+  once on 2010 to 2026 after its
   [plan](docs/study_plan.md) was committed. It beat [GARCH](docs/glossary.md#garch) and a stronger
   rival ([results](docs/study_results.md)).
 - A desk with credit risk: a corporate bond and a [credit default swap](docs/glossary.md#credit-default-swap) join the options and
