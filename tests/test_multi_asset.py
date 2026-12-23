@@ -187,6 +187,8 @@ def test_run_and_risk_pack(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     from pptx import Presentation
 
     book = load_workbook(reports / "risk_pack.xlsx")
+    assert len(book["VaR history"]._charts[0].series) == 2  # the return and the VaR
+    assert len(book["Stress"]._charts[0].series) == len(multi_asset.WEIGHTS)
     assert book.sheetnames == ["Indicators", "VaR history", "Stress", "Model checks"]
     assert str(book["Indicators"]["F5"].value).startswith("=IF(B5>D5")
     with (reports / "multi_asset_last_year.csv").open(encoding="utf-8") as handle:

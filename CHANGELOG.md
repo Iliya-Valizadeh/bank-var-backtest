@@ -86,3 +86,9 @@ git tag.
 
 - The template's worked example and its ML Test Score page, which described that
   example and not this project.
+
+### Fixed
+
+- The two charts in the Excel risk pack. Each row was drawn as its own line, so the return
+  and the VaR could not be read. The numbers in the sheets were right.
+

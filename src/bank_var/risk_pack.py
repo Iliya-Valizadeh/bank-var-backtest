@@ -40,6 +40,17 @@ def status(value: float, amber: float, red: float) -> str:
     return "Red" if value > red else "Amber" if value > amber else "Green"
 
 
+def tidy(chart: Any) -> None:
+    """Put the title and legend outside the plot, and fill bars below zero."""
+    chart.x_axis.delete = chart.y_axis.delete = False
+    chart.x_axis.tickLblPos = "low"
+    chart.title.overlay = chart.legend.overlay = False
+    chart.legend.position = "b"
+    for series in chart.series:
+        series.smooth = False
+        series.invertIfNegative = False
+
+
 def build_workbook(metrics: dict[str, Any], history: list[dict[str, str]], path: Path) -> None:
     """Four sheets: indicators, VaR history, stress and model checks, with native charts."""
     from openpyxl import Workbook
@@ -93,8 +104,13 @@ def build_workbook(metrics: dict[str, Any], history: list[dict[str, str]], path:
     days["F1"], days["F2"] = "Exceptions", f"=SUM(D2:D{end})"
     line = LineChart()
     line.title, line.height, line.width = "Daily return against the 99% VaR", 8, 20
-    line.add_data(Reference(days, min_col=2, max_col=3, min_row=1, max_row=end), True)
+    line.y_axis.number_format = "0%"
+    line.x_axis.tickLblSkip = line.x_axis.tickMarkSkip = 42
+    line.add_data(
+        Reference(days, min_col=2, max_col=3, min_row=1, max_row=end), titles_from_data=True
+    )
     line.set_categories(Reference(days, min_col=1, min_row=2, max_row=end))
+    tidy(line)
     days.add_chart(line, "F4")
 
     stress = book.create_sheet("Stress")
@@ -110,9 +126,12 @@ def build_workbook(metrics: dict[str, Any], history: list[dict[str, str]], path:
     bars = BarChart()
     bars.type, bars.grouping, bars.overlap = "bar", "stacked", 100
     bars.title, bars.height, bars.width = "Change in the book by scenario, %", 10, 24
-    bars.add_data(Reference(stress, min_col=2, max_col=len(keys) + 1, min_row=1, max_row=bottom),
-                  True)  # fmt: skip
+    bars.add_data(
+        Reference(stress, min_col=2, max_col=len(keys) + 1, min_row=1, max_row=bottom),
+        titles_from_data=True,
+    )
     bars.set_categories(Reference(stress, min_col=1, min_row=2, max_row=bottom))
+    tidy(bars)
     stress.add_chart(bars, f"A{bottom + 3}")
 
     checks = book.create_sheet("Model checks")
