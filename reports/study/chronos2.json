@@ -1,0 +1,10 @@
+{
+ "rows": 270625,
+ "breach_percent": 1.370161662817552,
+ "loss_vs_garch1000_percent": 4.619755471474218,
+ "t_vs_garch1000": 4.046177107323126,
+ "loss_vs_gjrx2000_percent": 7.29130620281202,
+ "t_vs_gjrx2000": 4.186948846429428,
+ "loss_vs_challenger_percent": 10.219713351873372,
+ "t_vs_challenger": 4.288704389883196
+}

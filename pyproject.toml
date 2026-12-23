@@ -62,7 +62,7 @@ ignore_missing_imports = true
 
 # The study folder is run as scripts, so its modules are not installed.
 [[tool.mypy.overrides]]
-module = ["classic", "features", "panel", "pooled", "scenario", "score", "stage"]
+module = ["classic", "features", "panel", "pooled", "scenario", "score", "stage", "summary"]
 ignore_missing_imports = true
 
 # python-pptx has inline types for only part of its code.

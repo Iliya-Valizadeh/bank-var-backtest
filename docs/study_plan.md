@@ -1,7 +1,7 @@
 # Plan for the 64-market study
 
 This page and the code in `study/` were committed before any model was scored on the
-test years. The commit date shows it. The results page was written later.
+test years. The commit date shows it. The [results page](study_results.md) was written later.
 
 ## Two questions
 

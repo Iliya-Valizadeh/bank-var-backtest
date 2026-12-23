@@ -8,7 +8,8 @@
    "loss_vs_second_rival_percent": -3.342,
    "breach_percent": 1.018,
    "t": -4.24,
-   "kupiec_pass_percent": 95.313
+   "kupiec_pass_percent": 95.313,
+   "loss_vs_garch_percent": -5.223
   },
   "second_rival": {
    "loss_vs_second_rival_percent": 0,

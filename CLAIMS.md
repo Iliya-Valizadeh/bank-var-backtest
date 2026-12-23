@@ -107,6 +107,23 @@ red-zone windows and [ES](docs/glossary.md#expected-shortfall-es) ratio. Each va
 | Study, practice: Chronos-2's loss against the second rival, share of days past the line | 3.6%, 1.32% | `reports/study/practice.json#rows.chronos2` | `python study/run.py RAW OUT --practice` |
 | Study, practice: second rival with the challenger's last two steps, loss and share of days past the line | 0.6%, 1.00% | `reports/study/practice.json#rows.second_rival_with_steps_2_and_3` | `python study/run.py RAW OUT --practice` |
 | Study, practice: books, loss under plain replay with GARCH, the second rival and the challenger | 22%, 24%, 25% | `reports/study/practice.json#books.loss_vs_plain_replay_percent` | `python study/run.py RAW OUT --practice` |
+| Study, practice: challenger's loss against GARCH | 5.2% | `reports/study/practice.json#rows.challenger` | `python study/run.py RAW OUT --practice` |
+| Study, test: challenger's loss against GARCH, ends of the 95% interval | 5.1%, 2.6%, 8.0% | `reports/study/summary.json#tests.garch1000` | `python study/summary.py reports/study` |
+| Study, test: challenger's loss against the second rival, ends of the interval | 2.7%, 1.5%, 3.9% | `reports/study/summary.json#tests.gjrx2000` | `python study/summary.py reports/study` |
+| Study, test: challenger's lead over GARCH without spring 2020 | 3.8% | `reports/study/summary.json#tests.garch1000` | `python study/summary.py reports/study` |
+| Study, test: challenger against GARCH in 2020, 2011 and 2026 | 18.1%, 12.9%, 1.2% | `reports/study/summary.json#years_vs_rivals_percent` | `python study/summary.py reports/study` |
+| Study, test: years with a lower loss than GARCH and than the second rival, years | 15, 14, 17 | `reports/study/summary.json#years` | `python study/summary.py reports/study` |
+| Study, test: challenger against GARCH on stocks, currencies, oil and bonds | 5.8%, 3.4%, 2.0%, 0.3% | `reports/study/summary.json#groups_vs_garch_percent` | `python study/summary.py reports/study` |
+| Study, test: share of days past the 1% line: challenger, without step 3, second rival, second rival with steps 2 and 3, GARCH | 1.00%, 1.03%, 1.18%, 1.02%, 1.14% | `reports/study/summary.json#models` | `python study/summary.py reports/study` |
+| Study, test: share of days past the 1% line: direct line, running average, plain history | 1.22%, 1.12%, 1.28% | `reports/study/summary.json#models` | `python study/summary.py reports/study` |
+| Study, test: loss against GARCH: without step 3, second rival, direct line, running average, plain history | 5.2%, 2.5%, 1.8%, 2.5%, 21.4% | `reports/study/summary.json#models` | `python study/summary.py reports/study` |
+| Study, test: series that pass Kupiec, in table order | 60, 56, 57, 63, 50, 64, 39 | `reports/study/summary.json#models` | `python study/summary.py reports/study` |
+| Study, test: series that pass Christoffersen, in table order | 64, 62, 63, 54, 60, 52, 17 | `reports/study/summary.json#models` | `python study/summary.py reports/study` |
+| Study, test: series that pass the dynamic quantile test, in table order | 61, 45, 50, 37, 23, 23, 2 | `reports/study/summary.json#models` | `python study/summary.py reports/study` |
+| Study, test: challenger's share of days past the 97.5% line | 2.51% | `reports/study/summary.json#models` | `python study/summary.py reports/study` |
+| Study, test: books: loss under plain replay with GARCH, the second rival and the challenger | 16.8%, 18.2%, 19.2% | `reports/study/summary.json#books` | `python study/summary.py reports/study` |
+| Study, test: books: share of days past the line for plain replay, GARCH, the second rival and the challenger | 1.31%, 1.07%, 1.13%, 1.15% | `reports/study/summary.json#books` | `python study/summary.py reports/study` |
+| Study, test: Chronos-2's loss against GARCH, share of days past the line | 4.6%, 1.37% | `reports/study/summary.json#chronos2` | `python study/summary.py reports/study` |
 
 Example row, for the format only:
 `| Test AUC | 0.58 (0.55 to 0.61) | reports/metrics.json#auc | make eval |`
