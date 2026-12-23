@@ -8,6 +8,11 @@ git tag.
 
 ### Added
 
+- A desk with credit risk: a corporate bond and a [credit default swap](docs/glossary.md#credit-default-swap) join the options and
+  swaps book. It gets a daily limit, capital under OSFI's [standardized approach](docs/glossary.md#standardized-approach) and
+  the Fed's 2026 market shock. The design was committed before the first run
+  ([ADR 0009](docs/decisions/0009-capital-and-credit.md)).
+- A second calculation of that capital and of the coverage tests, written in R. CI runs it.
 - A book with a sold [put option](docs/glossary.md#put-option), an [interest rate swap](docs/glossary.md#interest-rate-swap) and a
   US dollar forward, under four risk models, with a formal test of [expected shortfall](docs/glossary.md#expected-shortfall-es) and
   the Basel attribution test. The design was committed before the first run

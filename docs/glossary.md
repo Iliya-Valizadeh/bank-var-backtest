@@ -111,3 +111,21 @@ estimating it from a few sensitivities.
 
 A Basel test that asks if the risk model explains the desk's daily results. It compares
 the two sets of results with a rank correlation and the largest gap between their curves.
+
+## Credit default swap
+
+Insurance on a company's debt. The buyer pays a premium each quarter and is paid out if the
+company defaults. It gains value when the market gets more worried about that company.
+
+## Standardized approach
+
+The fixed recipe regulators give banks for working out market risk capital. The rule sets the
+size of every shock and every correlation, so two banks with the same positions get the same number.
+
+## Curvature
+
+The extra loss an option takes in a big move, on top of what its [delta](#delta) already explains.
+
+## Default risk charge
+
+Capital for the chance that a company fails overnight, which daily price moves don't show.

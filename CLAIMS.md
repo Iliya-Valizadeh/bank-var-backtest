@@ -84,6 +84,14 @@ red-zone windows and [ES](docs/glossary.md#expected-shortfall-es) ratio. Each va
 | Options book, worst day by cause: gamma, vega | 222,813 and 371,737 | `reports/options_book.json#worst_day.by_cause` | `make options` |
 | Attribution test, delta: green, amber and red blocks of 18 | 11, 4, 3 | `reports/options_book.json#attribution.delta` | `make options` |
 | Attribution test, delta-gamma-vega: green blocks of 18 | 18 | `reports/options_book.json#attribution.delta_gamma_vega` | `make options` |
+| Desk: days scored | 4,604 | `reports/desk.json#scored_days` | `make desk` |
+| Desk: bad days, expected, Kupiec p, bunching p | 44, 46.0, 0.7608, 0.4428 | `reports/desk.json#daily` | `make desk` |
+| Desk: limit for the next day and ten-day shortfall, in Canadian dollars | 404,567 and 1,232,545 | `reports/desk.json#last_evening` | `make desk` |
+| Desk: loss in the Fed's 2026 shock, in Canadian dollars | 2,415,738 | `reports/desk.json#last_evening.fed_shock.result` | `make desk` |
+| Desk: capital, in Canadian dollars | 2,501,851 | `reports/desk.json#last_evening.capital.total` | `make desk` |
+| Desk: share of the capital from [curvature](docs/glossary.md#curvature) | 42.5% | `reports/desk.json#last_evening.index_curvature_share_pct` | `make desk` |
+| Desk: share of the bond covered, and share of its credit loss paid back in the Fed's shock | 60%, 23.2% | `reports/desk.json#last_evening` | `make desk` |
+| Desk: dates with capital, highest over lowest capital, highest over lowest daily limit | 220, 1.5, 30.9 | `reports/desk.json#through_time` | `make desk` |
 | Agent: errors found, planted, false alarms | 27, 35, 1 | `reports/agent_test.json#agent` | `make agent` |
 | Agent: clean tables left alone, clean tables | 12, 13 | `reports/agent_test.json#agent` | `make agent` |
 | Fixed rules: errors found, planted, false alarms | 33, 35, 17 | `reports/agent_test.json#rules` | `make agent` |

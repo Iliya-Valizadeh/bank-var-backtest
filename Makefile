@@ -5,7 +5,7 @@ PKG := bank_var
 RUN := uv run
 DOCS := README.md CLAIMS.md CHANGELOG.md $(wildcard MODEL_CARD.md DATASHEET.md) docs
 
-.PHONY: setup lint test eval robustness multi options pack agent live verify report demo check-docs all
+.PHONY: setup lint test eval robustness multi options desk r-check pack agent live verify report demo check-docs all
 
 setup:
 	uv sync
@@ -33,6 +33,14 @@ multi:
 options:
 	$(RUN) python -m $(PKG).options_book
 
+# The desk with credit risk: daily limit, OSFI capital and the Fed's market shock.
+desk:
+	$(RUN) python -m $(PKG).desk
+
+# Recompute the desk's capital and tests in R and compare. Needs R with jsonlite.
+r-check:
+	Rscript r/challenger.R reports
+
 pack:
 	$(RUN) python -m $(PKG).risk_pack
 
@@ -48,7 +56,7 @@ live:
 verify:
 	$(RUN) python -m $(PKG).verify
 
-report: eval robustness multi options pack
+report: eval robustness multi options desk pack
 
 demo:
 	$(RUN) python -m $(PKG).demo

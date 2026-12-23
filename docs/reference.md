@@ -12,11 +12,14 @@ Facts to look up: commands, files and settings.
 | `make eval` | Fetches data if needed, runs the [backtest](glossary.md#backtest) and writes `reports/` |
 | `make robustness` | Runs the simulations and sensitivity checks and writes `reports/robustness.json`. Slow: about half an hour |
 | `make multi` | Backtests the seven-asset book, runs the stress scenarios and writes `reports/multi_asset.json` |
+| `make options` | Backtests the options and swaps book and writes `reports/options_book.json` |
+| `make desk` | Runs the desk with credit risk: daily limit, regulatory capital and the Fed's shock. About a minute |
+| `make r-check` | Works the desk's capital and every coverage test out again in R. Needs R with `jsonlite` |
 | `make pack` | Builds the Excel workbook and the slides from the seven-asset results |
 | `make agent` | Scores the data agent on the test cases. Needs `GEMINI_API_KEY` and takes about a quarter of an hour |
 | `make live` | Publishes the next trading day's limit and scores the last one |
-| `make verify` | Rebuilds the flag-based numbers of all three books from the committed CSV files. No download, a few seconds |
-| `make report` | `make eval`, `make robustness`, `make multi` and `make pack` |
+| `make verify` | Rebuilds the flag-based numbers of every book from the committed CSV files. No download, a few seconds |
+| `make report` | `make eval`, `make robustness`, `make multi`, `make options`, `make desk` and `make pack` |
 | `make demo` | Runs the backtest on simulated returns, with no downloads or keys |
 | `make check-docs` | Runs the claims, readability, writing style, link and README checks |
 | `make all` | Runs every step above in order |

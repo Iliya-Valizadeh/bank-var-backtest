@@ -19,7 +19,7 @@ from typing import Any
 
 import pandas as pd
 
-from bank_var import backtest, boc, evaluate, options_book, prices
+from bank_var import backtest, boc, desk, evaluate, options_book, prices
 from bank_var.var_models import VAR_LEVEL
 
 REPORTS = Path("reports")
@@ -102,6 +102,30 @@ def check_options_book(reports: Path) -> list[str]:
     ]
 
 
+def check_desk(reports: Path) -> list[str]:
+    """Rebuild the desk's daily tests and its capital. The simulated p-value is skipped."""
+    results = reports / "desk.json"
+    if not results.exists():
+        return []
+    published = json.loads(results.read_text(encoding="utf-8"))
+    table = pd.read_csv(reports / "desk_daily.csv", index_col="date", parse_dates=True)
+    history = pd.read_csv(reports / "desk_capital.csv", index_col="date")
+    inputs = pd.read_csv(reports / "desk_sensitivities.csv")
+    print(f"desk: rebuilt {len(table)} days and the capital from {len(inputs)} sensitivities")
+    published["daily"].pop("es_test")
+    rebuilt = {
+        "daily": (published["daily"], desk.judge(table)),
+        "capital": (
+            published["last_evening"]["capital"],
+            desk.rounded(desk.capital_from(inputs)),
+        ),
+        "through_time": (published["through_time"], desk.compare_through_time(history, table)),
+    }
+    return [
+        f"desk: {k} does not match a rebuild" for k, (old, new) in rebuilt.items() if old != new
+    ]
+
+
 def check_hashes(metrics: dict[str, Any], price_file: Path, yield_file: Path) -> list[str]:
     """Compare local raw files with the hashes the published run recorded."""
     problems = []
@@ -121,6 +145,7 @@ def main(reports: Path = REPORTS) -> int:
     print(f"flags: rebuilt {flags.shape[1]} columns over {len(flags)} days from exceptions.csv")
     problems += check_multi_asset(reports)
     problems += check_options_book(reports)
+    problems += check_desk(reports)
     present = [p for p in (prices.CACHE, boc.CACHE) if p.exists()]
     problems += check_hashes(metrics, prices.CACHE, boc.CACHE)
     if present:
