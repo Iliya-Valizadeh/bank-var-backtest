@@ -6,7 +6,7 @@
   "expected": 0.01,
   "enough_days_to_judge": false,
   "challenger": {
-    "published": 0,
+    "published": 1,
     "scored": 0,
     "beaten": 0,
     "live_model_beaten": 0
