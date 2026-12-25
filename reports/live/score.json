@@ -1,13 +1,13 @@
 {
-  "published": 2,
-  "scored": 1,
+  "published": 3,
+  "scored": 2,
   "beaten": 0,
   "simple_beaten": 0,
-  "expected": 0.01,
+  "expected": 0.02,
   "enough_days_to_judge": false,
   "challenger": {
-    "published": 1,
-    "scored": 0,
+    "published": 2,
+    "scored": 1,
     "beaten": 0,
     "live_model_beaten": 0
   }

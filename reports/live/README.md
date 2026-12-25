@@ -1,16 +1,17 @@
 # Live forecast
 
-**After 2026-12-23, the book should lose no more than 1.20% on the next trading day, 99 times out of 100.**
+**After 2026-12-24, the book should lose no more than 1.07% on the next trading day, 99 times out of 100.**
 
-Forecasts published: 2. Scored: 1. Limit beaten: 0. That is too few to judge the model. The Basel check needs 250.
+Forecasts published: 3. Scored: 2. Limit beaten: 0. That is too few to judge the model. The Basel check needs 250.
 
-The challenger is the model that won the [64-market study](../../docs/study_results.md). Its limit for the same day is 1.21%. Published: 1. Scored: 0. Limit beaten: 0, against 0 for the live model on the same days.
+The challenger is the model that won the [64-market study](../../docs/study_results.md). Its limit for the same day is 1.16%. Published: 2. Scored: 1. Limit beaten: 0, against 0 for the live model on the same days.
 
 ![Each day's return against the limit published before it](live.png)
 
 | Published (UTC) | Data through | 99% limit | Next day | Return | Limit held? | Challenger's limit | Held? |
 |---|---|---|---|---|---|---|---|
-| 2026-12-23T23:16:13Z | 2026-12-23 | -1.20% |  |  | waiting | -1.21% | waiting |
+| 2026-12-25T02:47:10Z | 2026-12-24 | -1.07% |  |  | waiting | -1.16% | waiting |
+| 2026-12-23T23:16:13Z | 2026-12-23 | -1.20% | 2026-12-24 | 0.17% | yes | -1.21% | yes |
 | 2026-12-22T23:44:58Z | 2026-12-22 | -1.15% | 2026-12-23 | 0.52% | yes | none |  |
 
 Every line is in [forecasts.csv](forecasts.csv) and [challenger.csv](challenger.csv).
