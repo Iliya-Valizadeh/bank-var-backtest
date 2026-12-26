@@ -11,6 +11,7 @@ The 2008 crisis and the Covid crash are both in those years. Here is what came o
   rate swap and a currency forward. [Delta](docs/glossary.md#delta) [VaR](docs/glossary.md#value-at-risk-var) had 167
   [exceptions](docs/glossary.md#exception) when 46 were expected. [Full revaluation](docs/glossary.md#full-pricing) had 44 and
   passes the Kupiec and [expected shortfall](docs/glossary.md#expected-shortfall-es) tests.
+  It fails a third one, because its bad days still come in bunches.
 - A bad price can hide a failure. Yahoo's US dollar price is filed a day late. On it, the
   best model for the seven assets passes with 56 exceptions. I checked it against the Bank of
   Canada, moved to the Federal Reserve's rates, and it had 61. The test allows 59.
